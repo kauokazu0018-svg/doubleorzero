@@ -372,7 +372,7 @@
     <h1 class="game-logo">DOUBLE OR<br>ZERO</h1>
     <div class="rule-box">
       ・AIの<strong>解析ヒントと過去履歴</strong>を読んで当たりを選べ<br>
-      ・ヒントは<strong>70%が真実、30%がブラフ（罠）</strong><br>
+      ・ヒントは<strong>約70%が真実、残りはブラフ（罠）</strong><br>
       ・1勝負に1回だけ<strong>「完全透視スキャン」</strong>が使用可能<br>
       ・<strong>「降りる」</strong>でスコア確定、外すと<strong>0pt</strong>
     </div>
@@ -400,7 +400,7 @@
       </div>
       <div class="hint-text" id="hintText">解析中...</div>
       <div class="history-bar">
-        <span id="historyText">直近の正解：なし</span>
+        <span id="historyText">直近：まだなし</span>
         <span id="biasText">偏り：50% / 50%</span>
       </div>
     </div>
@@ -459,7 +459,9 @@
 </div>
 
 <script>
+  // Stripe Payment Links のURL（例: "https://buy.stripe.com/test_xxxxx"）を設定してください
   const STRIPE_PAYMENT_URL = "";
+  const REVIVE_STORAGE_KEY = "doz_revive_state_v1";
 
   let streak = 0;
   let score = 0;
@@ -468,13 +470,12 @@
   let isLocked = false;
   let audioCtx = null;
 
-  // ヒント・心理戦用ステート
   let currentWinningSide = 0;
   let currentHintSuggestsSide = 0;
   let isCurrentHintBluff = false;
   let scanCount = 1;
   let isScanActive = false;
-  let winHistory = []; // 0: LEFT, 1: RIGHT
+  let winHistory = [];
 
   function playTone(freq, type, duration) {
     try {
@@ -493,12 +494,19 @@
     } catch (e) {}
   }
 
-  function prepareRound() {
+  function refreshReviveNote() {
+    document.getElementById("reviveNote").textContent = STRIPE_PAYMENT_URL
+      ? "スマホ決済ページへ移動します"
+      : "（決済URL未設定のためテスト復活中）";
+  }
+
+  function prepareRound(presetWinningSide = null) {
     isScanActive = false;
     resetCards();
 
-    // 1. 正解の決定（直近が3連続同じなら少し反対が出やすい程度の自然な揺らぎ）
-    if (winHistory.length >= 3) {
+    if (presetWinningSide === 0 || presetWinningSide === 1) {
+      currentWinningSide = presetWinningSide;
+    } else if (winHistory.length >= 3) {
       const last3 = winHistory.slice(-3);
       if (last3.every(v => v === 0)) {
         currentWinningSide = Math.random() < 0.62 ? 1 : 0;
@@ -511,12 +519,10 @@
       currentWinningSide = Math.random() < 0.5 ? 0 : 1;
     }
 
-    // 2. ヒントが真実かブラフかを決定（連勝するほどブラフ率微増：基本28%〜最大42%）
     const bluffChance = Math.min(0.28 + streak * 0.02, 0.42);
     isCurrentHintBluff = Math.random() < bluffChance;
     currentHintSuggestsSide = isCurrentHintBluff ? (1 - currentWinningSide) : currentWinningSide;
 
-    // 3. ヒント文面の生成
     const sideLabel = currentHintSuggestsSide === 0 ? "LEFT（左）" : "RIGHT（右）";
     const trustPercent = Math.round((1 - bluffChance) * 100);
     const patterns = [
@@ -533,7 +539,6 @@
     trustBadge.textContent = `信頼度 ${trustPercent}%`;
     document.getElementById("hintText").textContent = hintMsg;
 
-    // 推奨カードにうっすら枠とタグを表示
     const targetCard = document.getElementById(currentHintSuggestsSide === 0 ? "card0" : "card1");
     targetCard.classList.add("hint-glow");
     const tag = document.createElement("div");
@@ -549,7 +554,7 @@
     const histEl = document.getElementById("historyText");
     const biasEl = document.getElementById("biasText");
     if (winHistory.length === 0) {
-      histEl.textContent = "直近の正解：まだなし";
+      histEl.textContent = "直近：まだなし";
       biasEl.textContent = "偏り：50% / 50%";
       return;
     }
@@ -602,9 +607,7 @@
   function startGame() {
     document.getElementById("startScreen").classList.add("hidden");
     document.getElementById("gameScreen").classList.add("active");
-    document.getElementById("reviveNote").textContent = STRIPE_PAYMENT_URL
-      ? "外部決済ページへ移動します"
-      : "（決済URL未設定のためテスト復活中）";
+    refreshReviveNote();
     resetGame();
   }
 
@@ -717,19 +720,79 @@
     document.getElementById("cashoutModal").classList.add("show");
   }
 
-  function onReviveClick() {
-    if (STRIPE_PAYMENT_URL) {
-      window.open(STRIPE_PAYMENT_URL, "_blank", "noopener,noreferrer");
+  function savePendingReviveState() {
+    const state = {
+      score,
+      streak,
+      winHistory,
+      currentWinningSide,
+      savedAt: Date.now()
+    };
+    try {
+      sessionStorage.setItem(REVIVE_STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function applyRevive(restoredState = null) {
+    if (restoredState) {
+      score = Number(restoredState.score) || 100;
+      streak = Number(restoredState.streak) || 1;
+      winHistory = Array.isArray(restoredState.winHistory) ? restoredState.winHistory : [];
+      scanCount = 1; // 透視スキャンを1回回復
+      closeAllModals();
+      updateUI();
+      prepareRound(restoredState.currentWinningSide);
+      isLocked = false;
+      playTone(660, "sine", 0.28);
       return;
     }
+
+    // テスト用（決済URL未設定時）：そのまま復活＋透視1回回復
+    scanCount = 1;
     closeAllModals();
-    scanCount = 1; // 復活特典で透視スキャンも1回回復
-    prepareRound();
+    updateUI();
+    prepareRound(currentWinningSide);
     isLocked = false;
     playTone(660, "sine", 0.28);
   }
 
+  function onReviveClick() {
+    savePendingReviveState();
+    if (STRIPE_PAYMENT_URL) {
+      window.location.href = STRIPE_PAYMENT_URL;
+      return;
+    }
+    applyRevive(null);
+  }
+
+  function checkReviveFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("revive") !== "1") return false;
+
+    let saved = null;
+    try {
+      const raw = sessionStorage.getItem(REVIVE_STORAGE_KEY);
+      if (raw) {
+        saved = JSON.parse(raw);
+        sessionStorage.removeItem(REVIVE_STORAGE_KEY);
+      }
+    } catch (e) {}
+
+    // URLから ?revive=1 を除去して再読み込み時の二重復活を防止
+    const cleanUrl = window.location.pathname + window.location.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+
+    if (!saved || !saved.score) return false;
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.add("active");
+    refreshReviveNote();
+    applyRevive(saved);
+    return true;
+  }
+
   function resetGame() {
+    try { sessionStorage.removeItem(REVIVE_STORAGE_KEY); } catch (e) {}
     streak = 0;
     score = 0;
     scanCount = 1;
@@ -741,7 +804,7 @@
 
   function buildShareText() {
     const targetScore = lastSecuredScore > 0 ? lastSecuredScore : bestScore;
-    const url = window.location.href;
+    const url = window.location.origin + window.location.pathname;
     return `【DOUBLE OR ZERO】AIのブラフを見破って ${targetScore.toLocaleString()} pt 達成！ヒントを信じるか、裏をかくか… ${url}`;
   }
 
@@ -755,7 +818,9 @@
     window.open(`https://social-plugins.line.me/lineit/share?text=${text}`, "_blank", "noopener,noreferrer");
   }
 
+  refreshReviveNote();
   updateUI();
+  checkReviveFromQuery();
 </script>
 </body>
 </html>
