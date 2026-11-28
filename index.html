@@ -13,6 +13,7 @@
     --gold: #fbbf24;
     --danger: #ef4444;
     --success: #22c55e;
+    --purple: #a855f7;
     --text: #f8fafc;
     --muted: #94a3b8;
   }
@@ -31,13 +32,13 @@
     align-items: center;
     justify-content: center;
     min-height: 100dvh;
-    padding: 18px;
+    padding: 16px;
     overflow: hidden;
   }
   .app {
     width: 100%;
     max-width: 420px;
-    min-height: 88dvh;
+    min-height: 90dvh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -46,10 +47,10 @@
   /* タイトル画面 */
   .start-screen {
     margin: auto 0;
-    background: rgba(19, 27, 46, 0.9);
+    background: rgba(19, 27, 46, 0.92);
     border: 1px solid #334155;
     border-radius: 28px;
-    padding: 36px 24px;
+    padding: 32px 22px;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
   }
@@ -75,12 +76,12 @@
     -webkit-text-fill-color: transparent;
   }
   .rule-box {
-    background: rgba(15, 23, 42, 0.75);
+    background: rgba(15, 23, 42, 0.8);
     border: 1px solid #1e293b;
     border-radius: 18px;
     padding: 16px;
-    margin: 20px 0 24px;
-    font-size: 14px;
+    margin: 18px 0 22px;
+    font-size: 13.5px;
     line-height: 1.7;
     color: #cbd5e1;
     text-align: left;
@@ -103,44 +104,89 @@
     align-items: center;
     font-size: 13px;
     color: var(--muted);
-    padding: 4px 2px;
   }
   .title-mini { font-weight: 800; color: #e2e8f0; letter-spacing: 1px; }
   .best-score { color: var(--gold); font-weight: 800; }
 
   .status-box {
     text-align: center;
-    margin: 12px 0;
+    margin: 6px 0;
   }
   .streak {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--accent);
-    letter-spacing: 1px;
   }
   .score {
-    font-size: 58px;
+    font-size: 52px;
     font-weight: 900;
-    margin: 6px 0;
+    margin: 4px 0;
     line-height: 1;
     text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
     transition: transform 0.12s ease, color 0.12s ease;
   }
   .score.pop { transform: scale(1.22); color: var(--gold); }
   .next-reward {
-    font-size: 14px;
+    font-size: 13px;
     color: #cbd5e1;
+  }
+
+  /* ヒント・解析パネル */
+  .hint-panel {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid #334155;
+    border-left: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: 8px 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  }
+  .hint-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+  .trust-badge {
+    background: rgba(56, 189, 248, 0.15);
+    padding: 2px 8px;
+    border-radius: 999px;
+    color: #7dd3fc;
+  }
+  .trust-badge.high {
+    background: rgba(168, 85, 247, 0.25);
+    color: #e9d5ff;
+  }
+  .hint-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f1f5f9;
+    line-height: 1.45;
+  }
+  .history-bar {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #1e293b;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
   }
 
   .cards-container {
     display: flex;
     gap: 14px;
     width: 100%;
-    height: 230px;
+    height: 200px;
     margin: auto 0;
   }
   .card {
     flex: 1;
+    position: relative;
     background: linear-gradient(150deg, var(--panel-light), var(--panel));
     border: 2px solid #334155;
     border-radius: 24px;
@@ -148,13 +194,21 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 52px;
+    font-size: 48px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
   }
   .card:active { transform: scale(0.95); }
+  .card.hint-glow {
+    border-color: rgba(56, 189, 248, 0.75);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+  }
+  .card.scan-target {
+    border-color: var(--purple);
+    box-shadow: 0 0 26px rgba(168, 85, 247, 0.55);
+  }
   .card.win {
     background: linear-gradient(150deg, #22c55e, #15803d);
     border-color: #86efac;
@@ -167,22 +221,32 @@
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    margin-top: 10px;
+    margin-top: 8px;
     opacity: 0.85;
+  }
+  .card-tag {
+    position: absolute;
+    top: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.2);
+    color: #7dd3fc;
   }
 
   .controls {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 12px;
+    gap: 8px;
+    margin-top: 10px;
   }
   button {
     width: 100%;
-    padding: 15px 16px;
+    padding: 14px 16px;
     border: none;
     border-radius: 16px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 800;
     cursor: pointer;
     transition: transform 0.1s ease, opacity 0.2s ease;
@@ -194,6 +258,19 @@
     color: #fff;
     font-size: 18px;
     box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+  }
+  .btn-scan {
+    background: linear-gradient(90deg, #7e22ce, #a855f7);
+    color: #fff;
+    font-size: 14px;
+    padding: 12px;
+    box-shadow: 0 4px 15px rgba(168, 85, 247, 0.35);
+  }
+  .btn-scan:disabled {
+    background: #1e293b;
+    color: #64748b;
+    box-shadow: none;
+    cursor: not-allowed;
   }
   .btn-cashout {
     background: var(--gold);
@@ -214,17 +291,17 @@
     background: #0f172a;
     border: 1px solid #475569;
     color: #fff;
-    font-size: 14px;
-    padding: 12px;
+    font-size: 13px;
+    padding: 11px;
   }
   .btn-line {
     background: #16a34a;
     color: #fff;
-    font-size: 14px;
-    padding: 12px;
+    font-size: 13px;
+    padding: 11px;
   }
 
-  /* 確定・ゲームオーバーモーダル */
+  /* モーダル */
   .overlay {
     position: fixed;
     inset: 0;
@@ -242,20 +319,20 @@
     background: var(--panel);
     border: 1px solid #334155;
     border-radius: 26px;
-    padding: 28px 22px;
+    padding: 26px 20px;
     width: 100%;
     max-width: 380px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
   }
   .modal-title.crash { color: var(--danger); font-size: 30px; font-weight: 900; margin: 0 0 8px; }
   .modal-title.win { color: var(--gold); font-size: 28px; font-weight: 900; margin: 0 0 8px; }
-  .modal-sub { font-size: 16px; color: #cbd5e1; margin-bottom: 20px; line-height: 1.5; }
+  .modal-sub { font-size: 15px; color: #cbd5e1; margin-bottom: 18px; line-height: 1.5; }
   .modal-sub strong { color: var(--gold); font-size: 24px; }
 
   .btn-revive {
     background: linear-gradient(90deg, #f59e0b, #ef4444);
     color: #fff;
-    font-size: 16px;
+    font-size: 15px;
     margin-bottom: 10px;
     box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
     animation: pulse 1.6s infinite;
@@ -270,8 +347,8 @@
     border: 1px solid #334155;
     color: var(--muted);
     margin-top: 8px;
-    font-size: 14px;
-    padding: 12px;
+    font-size: 13px;
+    padding: 11px;
   }
 
   @keyframes pulse {
@@ -291,14 +368,15 @@
 
   <!-- タイトル画面 -->
   <section class="start-screen" id="startScreen">
-    <div class="badge">50 / 50 SURVIVAL</div>
+    <div class="badge">PSYCHOLOGICAL 50/50</div>
     <h1 class="game-logo">DOUBLE OR<br>ZERO</h1>
     <div class="rule-box">
-      ・左右どちらかをタップして<strong>50%の当たり</strong>を引け<br>
-      ・成功するたびにスコアが<strong>2倍</strong>（100 → 200 → 400…）<br>
-      ・<strong>「降りる」</strong>を押せば確定、外すと<strong>0pt</strong>
+      ・AIの<strong>解析ヒントと過去履歴</strong>を読んで当たりを選べ<br>
+      ・ヒントは<strong>70%が真実、30%がブラフ（罠）</strong><br>
+      ・1勝負に1回だけ<strong>「完全透視スキャン」</strong>が使用可能<br>
+      ・<strong>「降りる」</strong>でスコア確定、外すと<strong>0pt</strong>
     </div>
-    <button class="btn-start" onclick="startGame()">勝負を始める</button>
+    <button class="btn-start" onclick="startGame()">心理戦を始める</button>
   </section>
 
   <!-- ゲーム画面 -->
@@ -314,12 +392,28 @@
       <div class="next-reward" id="nextText">次の成功で → 100 pt</div>
     </div>
 
+    <!-- ヒント・解析エリア -->
+    <div class="hint-panel">
+      <div class="hint-header">
+        <span>📡 AI解析ヒント</span>
+        <span class="trust-badge" id="trustBadge">信頼度 72%</span>
+      </div>
+      <div class="hint-text" id="hintText">解析中...</div>
+      <div class="history-bar">
+        <span id="historyText">直近の正解：なし</span>
+        <span id="biasText">偏り：50% / 50%</span>
+      </div>
+    </div>
+
     <div class="cards-container" id="cardArea">
       <div class="card" onclick="choose(0)" id="card0">?<span>LEFT</span></div>
       <div class="card" onclick="choose(1)" id="card1">?<span>RIGHT</span></div>
     </div>
 
     <div class="controls">
+      <button class="btn-scan" id="scanBtn" onclick="useScan()">
+        🔮 完全透視スキャンを使う（残り 1 回 / 信頼度100%）
+      </button>
       <button class="btn-cashout" id="cashoutBtn" onclick="cashout()" disabled>
         まずは1回成功させよう
       </button>
@@ -332,16 +426,16 @@
 
 </div>
 
-<!-- ゲームオーバー（復活課金誘導）モーダル -->
+<!-- ゲームオーバーモーダル -->
 <div class="overlay" id="gameoverModal">
   <div class="modal-box">
     <div class="modal-title crash">ZERO!</div>
     <div class="modal-sub">
-      消滅したスコア<br><strong id="lostAmount">0</strong> pt
+      消滅したスコア<br><strong id="lostAmount">0</strong> pt<br>
+      <span style="font-size:12px;color:#94a3b8;" id="bluffResultText"></span>
     </div>
-    <!-- Stripe Payment Link のURLを下の STRIPE_PAYMENT_URL に設定してください -->
     <button class="btn-revive" onclick="onReviveClick()">
-      ⚡ 100円で復活して続行する<br>
+      ⚡ 100円で復活＋透視1回回復<br>
       <span style="font-size:11px;font-weight:600;" id="reviveNote">（決済URL未設定のためテスト復活中）</span>
     </button>
     <button class="btn-retry" onclick="resetGame()">諦めて最初から</button>
@@ -365,7 +459,6 @@
 </div>
 
 <script>
-  // Stripe Payment Links を作る場合、ここにURLを入れると決済ページへ遷移します（空欄ならテスト復活）
   const STRIPE_PAYMENT_URL = "";
 
   let streak = 0;
@@ -375,11 +468,17 @@
   let isLocked = false;
   let audioCtx = null;
 
+  // ヒント・心理戦用ステート
+  let currentWinningSide = 0;
+  let currentHintSuggestsSide = 0;
+  let isCurrentHintBluff = false;
+  let scanCount = 1;
+  let isScanActive = false;
+  let winHistory = []; // 0: LEFT, 1: RIGHT
+
   function playTone(freq, type, duration) {
     try {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
@@ -392,6 +491,112 @@
       osc.start();
       osc.stop(audioCtx.currentTime + duration);
     } catch (e) {}
+  }
+
+  function prepareRound() {
+    isScanActive = false;
+    resetCards();
+
+    // 1. 正解の決定（直近が3連続同じなら少し反対が出やすい程度の自然な揺らぎ）
+    if (winHistory.length >= 3) {
+      const last3 = winHistory.slice(-3);
+      if (last3.every(v => v === 0)) {
+        currentWinningSide = Math.random() < 0.62 ? 1 : 0;
+      } else if (last3.every(v => v === 1)) {
+        currentWinningSide = Math.random() < 0.62 ? 0 : 1;
+      } else {
+        currentWinningSide = Math.random() < 0.5 ? 0 : 1;
+      }
+    } else {
+      currentWinningSide = Math.random() < 0.5 ? 0 : 1;
+    }
+
+    // 2. ヒントが真実かブラフかを決定（連勝するほどブラフ率微増：基本28%〜最大42%）
+    const bluffChance = Math.min(0.28 + streak * 0.02, 0.42);
+    isCurrentHintBluff = Math.random() < bluffChance;
+    currentHintSuggestsSide = isCurrentHintBluff ? (1 - currentWinningSide) : currentWinningSide;
+
+    // 3. ヒント文面の生成
+    const sideLabel = currentHintSuggestsSide === 0 ? "LEFT（左）" : "RIGHT（右）";
+    const trustPercent = Math.round((1 - bluffChance) * 100);
+    const patterns = [
+      `微弱な反応あり。今回は【${sideLabel}】が本命の気配。`,
+      `ディーラーの視線が【${sideLabel}】に一瞬流れた…`,
+      `波形解析：【${sideLabel}】側にエネルギーが集中している。`,
+      `心理予測：プレイヤーの裏をかくなら【${sideLabel}】が濃厚。`,
+      `過去の出目パターンから【${sideLabel}】の期待値が高い。`
+    ];
+    const hintMsg = patterns[Math.floor(Math.random() * patterns.length)];
+
+    const trustBadge = document.getElementById("trustBadge");
+    trustBadge.className = "trust-badge";
+    trustBadge.textContent = `信頼度 ${trustPercent}%`;
+    document.getElementById("hintText").textContent = hintMsg;
+
+    // 推奨カードにうっすら枠とタグを表示
+    const targetCard = document.getElementById(currentHintSuggestsSide === 0 ? "card0" : "card1");
+    targetCard.classList.add("hint-glow");
+    const tag = document.createElement("div");
+    tag.className = "card-tag";
+    tag.textContent = "AI注目";
+    targetCard.appendChild(tag);
+
+    updateHistoryUI();
+    updateScanButton();
+  }
+
+  function updateHistoryUI() {
+    const histEl = document.getElementById("historyText");
+    const biasEl = document.getElementById("biasText");
+    if (winHistory.length === 0) {
+      histEl.textContent = "直近の正解：まだなし";
+      biasEl.textContent = "偏り：50% / 50%";
+      return;
+    }
+    const recent = winHistory.slice(-5).map(v => (v === 0 ? "左" : "右")).join("→");
+    const leftCount = winHistory.filter(v => v === 0).length;
+    const leftRate = Math.round((leftCount / winHistory.length) * 100);
+    histEl.textContent = `直近：${recent}`;
+    biasEl.textContent = `左${leftRate}% / 右${100 - leftRate}%`;
+  }
+
+  function updateScanButton() {
+    const scanBtn = document.getElementById("scanBtn");
+    if (isScanActive) {
+      scanBtn.disabled = true;
+      scanBtn.textContent = "🔮 完全透視中（正解ロック済み）";
+    } else if (scanCount > 0) {
+      scanBtn.disabled = false;
+      scanBtn.textContent = `🔮 完全透視スキャンを使う（残り ${scanCount} 回 / 信頼度100%）`;
+    } else {
+      scanBtn.disabled = true;
+      scanBtn.textContent = "🔮 完全透視スキャン（使用済み）";
+    }
+  }
+
+  function useScan() {
+    if (scanCount <= 0 || isScanActive || isLocked) return;
+    scanCount--;
+    isScanActive = true;
+    playTone(987.77, "sine", 0.3);
+
+    resetCards();
+    const trueCard = document.getElementById(currentWinningSide === 0 ? "card0" : "card1");
+    trueCard.classList.add("scan-target");
+    const tag = document.createElement("div");
+    tag.className = "card-tag";
+    tag.style.background = "rgba(168, 85, 247, 0.35)";
+    tag.style.color = "#f3e8ff";
+    tag.textContent = "100% 当たり";
+    trueCard.appendChild(tag);
+
+    const sideLabel = currentWinningSide === 0 ? "LEFT（左）" : "RIGHT（右）";
+    const trustBadge = document.getElementById("trustBadge");
+    trustBadge.className = "trust-badge high";
+    trustBadge.textContent = "完全透視 100%";
+    document.getElementById("hintText").textContent = `【透視完了】正解は確実に ${sideLabel} です！`;
+
+    updateScanButton();
   }
 
   function startGame() {
@@ -416,8 +621,7 @@
 
   function updateUI() {
     document.getElementById("bestScore").textContent = bestScore.toLocaleString();
-    const probDenom = Math.pow(2, streak);
-    document.getElementById("streakText").textContent = `${streak} 連勝中（確率 1/${probDenom}）`;
+    document.getElementById("streakText").textContent = `${streak} 連勝中`;
     document.getElementById("currentScore").textContent = score.toLocaleString();
 
     const nextPts = streak === 0 ? 100 : score * 2;
@@ -434,8 +638,9 @@
     if (isLocked) return;
     isLocked = true;
 
-    const winningSide = Math.random() < 0.5 ? 0 : 1;
-    const isWin = selected === winningSide;
+    const isWin = selected === currentWinningSide;
+    winHistory.push(currentWinningSide);
+
     const c0 = document.getElementById("card0");
     const c1 = document.getElementById("card1");
 
@@ -454,9 +659,9 @@
 
       updateUI();
       setTimeout(() => {
-        resetCards();
+        prepareRound();
         isLocked = false;
-      }, 420);
+      }, 450);
     } else {
       playTone(135, "sawtooth", 0.38);
       const area = document.getElementById("cardArea");
@@ -472,12 +677,15 @@
         area.classList.remove("shake");
         if (score > 0) {
           document.getElementById("lostAmount").textContent = score.toLocaleString();
+          document.getElementById("bluffResultText").textContent = isCurrentHintBluff
+            ? "※今のAIヒントは「ブラフ（罠）」でした！"
+            : "※今のAIヒントは「真実」でした…！";
           document.getElementById("gameoverModal").classList.add("show");
         } else {
-          resetCards();
+          prepareRound();
           isLocked = false;
         }
-      }, 550);
+      }, 600);
     }
   }
 
@@ -514,9 +722,9 @@
       window.open(STRIPE_PAYMENT_URL, "_blank", "noopener,noreferrer");
       return;
     }
-    // テスト用：そのまま復活
     closeAllModals();
-    resetCards();
+    scanCount = 1; // 復活特典で透視スキャンも1回回復
+    prepareRound();
     isLocked = false;
     playTone(660, "sine", 0.28);
   }
@@ -524,16 +732,17 @@
   function resetGame() {
     streak = 0;
     score = 0;
+    scanCount = 1;
     closeAllModals();
-    resetCards();
     updateUI();
+    prepareRound();
     isLocked = false;
   }
 
   function buildShareText() {
     const targetScore = lastSecuredScore > 0 ? lastSecuredScore : bestScore;
     const url = window.location.href;
-    return `【DOUBLE OR ZERO】50%の2択サバイバルで ${targetScore.toLocaleString()} pt 達成！欲をかくとZEROになる…あなたはどこで降りる？ ${url}`;
+    return `【DOUBLE OR ZERO】AIのブラフを見破って ${targetScore.toLocaleString()} pt 達成！ヒントを信じるか、裏をかくか… ${url}`;
   }
 
   function shareToX() {
