@@ -34,11 +34,23 @@
     min-height: 100dvh;
     padding: 16px;
     overflow: hidden;
+    transition: background 0.3s ease;
   }
+  body.tension {
+    background: radial-gradient(circle at center, #2e1065 0%, #030712 85%);
+  }
+  body.jackpot-flash {
+    animation: jackpotBg 0.6s ease;
+  }
+  @keyframes jackpotBg {
+    0% { background: #fef08a; }
+    100% { background: radial-gradient(circle at top, #172554 0%, var(--bg) 65%); }
+  }
+
   .app {
     width: 100%;
     max-width: 420px;
-    min-height: 90dvh;
+    min-height: 92dvh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -47,42 +59,68 @@
   /* タイトル画面 */
   .start-screen {
     margin: auto 0;
-    background: rgba(19, 27, 46, 0.92);
+    background: rgba(19, 27, 46, 0.94);
     border: 1px solid #334155;
     border-radius: 28px;
-    padding: 32px 22px;
+    padding: 28px 20px;
     text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
   }
   .badge {
     display: inline-block;
     padding: 4px 12px;
     border-radius: 999px;
-    background: rgba(56, 189, 248, 0.15);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 700;
+    background: rgba(239, 68, 68, 0.18);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    font-size: 11px;
+    font-weight: 800;
     letter-spacing: 1.5px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .game-logo {
     font-size: 38px;
     font-weight: 900;
-    line-height: 1.1;
+    line-height: 1.08;
     letter-spacing: 1px;
-    margin: 0 0 12px;
-    background: linear-gradient(90deg, #38bdf8, #fbbf24);
+    margin: 0 0 14px;
+    background: linear-gradient(90deg, #38bdf8, #fbbf24, #ef4444);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 10px 8px;
+  }
+  .stat-label {
+    font-size: 10.5px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .stat-val {
+    font-size: 16px;
+    font-weight: 900;
+    margin-top: 2px;
+  }
+  .stat-val.earned { color: var(--gold); }
+  .stat-val.burned { color: var(--danger); }
+
   .rule-box {
     background: rgba(15, 23, 42, 0.8);
     border: 1px solid #1e293b;
     border-radius: 18px;
-    padding: 16px;
-    margin: 18px 0 22px;
-    font-size: 13.5px;
-    line-height: 1.7;
+    padding: 14px;
+    margin: 12px 0 20px;
+    font-size: 13px;
+    line-height: 1.65;
     color: #cbd5e1;
     text-align: left;
   }
@@ -102,7 +140,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--muted);
   }
   .title-mini { font-weight: 800; color: #e2e8f0; letter-spacing: 1px; }
@@ -110,36 +148,64 @@
 
   .status-box {
     text-align: center;
-    margin: 6px 0;
+    margin: 4px 0;
   }
-  .streak {
-    font-size: 13px;
-    font-weight: 700;
+  .multiplier-pill {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    background: rgba(56, 189, 248, 0.16);
     color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+  .multiplier-pill.overdrive {
+    background: rgba(168, 85, 247, 0.25);
+    color: #e9d5ff;
+    border-color: #c084fc;
+    animation: pulse 0.9s infinite;
+  }
+  .multiplier-pill.jackpot {
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    color: #fff;
+    border-color: #fef08a;
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.65);
+    animation: pulse 0.65s infinite;
+  }
+
+  .streak {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
   }
   .score {
     font-size: 52px;
     font-weight: 900;
-    margin: 4px 0;
+    margin: 2px 0;
     line-height: 1;
     text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
     transition: transform 0.12s ease, color 0.12s ease;
   }
-  .score.pop { transform: scale(1.22); color: var(--gold); }
+  .score.pop { transform: scale(1.26); color: var(--gold); }
   .next-reward {
-    font-size: 13px;
-    color: #cbd5e1;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #f8fafc;
   }
+  .next-reward span { color: var(--gold); }
 
   /* ヒント・解析パネル */
   .hint-panel {
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(15, 23, 42, 0.92);
     border: 1px solid #334155;
     border-left: 4px solid var(--accent);
     border-radius: 14px;
-    padding: 12px 14px;
-    margin: 8px 0;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    padding: 11px 14px;
+    margin: 6px 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
   }
   .hint-header {
     display: flex;
@@ -149,7 +215,7 @@
     font-weight: 800;
     color: var(--accent);
     letter-spacing: 1px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
   .trust-badge {
     background: rgba(56, 189, 248, 0.15);
@@ -162,16 +228,16 @@
     color: #e9d5ff;
   }
   .hint-text {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: #f1f5f9;
-    line-height: 1.45;
+    line-height: 1.4;
   }
   .history-bar {
     margin-top: 6px;
-    padding-top: 6px;
+    padding-top: 5px;
     border-top: 1px dashed #1e293b;
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--muted);
     display: flex;
     justify-content: space-between;
@@ -181,7 +247,7 @@
     display: flex;
     gap: 14px;
     width: 100%;
-    height: 200px;
+    height: 195px;
     margin: auto 0;
   }
   .card {
@@ -198,7 +264,7 @@
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-    transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease;
+    transition: transform 0.1s ease, border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
   }
   .card:active { transform: scale(0.95); }
   .card.hint-glow {
@@ -209,13 +275,24 @@
     border-color: var(--purple);
     box-shadow: 0 0 26px rgba(168, 85, 247, 0.55);
   }
+  .card.heartbeat {
+    border-color: var(--gold);
+    box-shadow: 0 0 34px rgba(251, 191, 36, 0.65);
+    animation: heartbeat 0.42s infinite;
+  }
+  .card.dimmed {
+    opacity: 0.35;
+    transform: scale(0.96);
+  }
   .card.win {
     background: linear-gradient(150deg, #22c55e, #15803d);
     border-color: #86efac;
+    opacity: 1;
   }
   .card.lose {
     background: linear-gradient(150deg, #ef4444, #991b1b);
     border-color: #fca5a5;
+    opacity: 1;
   }
   .card span {
     font-size: 12px;
@@ -239,11 +316,11 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    margin-top: 10px;
+    margin-top: 8px;
   }
   button {
     width: 100%;
-    padding: 14px 16px;
+    padding: 13px 16px;
     border: none;
     border-radius: 16px;
     font-size: 15px;
@@ -254,16 +331,16 @@
   button:active { transform: scale(0.98); }
 
   .btn-start {
-    background: linear-gradient(90deg, #38bdf8, #2563eb);
+    background: linear-gradient(90deg, #ef4444, #f59e0b);
     color: #fff;
     font-size: 18px;
-    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+    box-shadow: 0 8px 26px rgba(239, 68, 68, 0.45);
   }
   .btn-scan {
     background: linear-gradient(90deg, #7e22ce, #a855f7);
     color: #fff;
-    font-size: 14px;
-    padding: 12px;
+    font-size: 13.5px;
+    padding: 11px;
     box-shadow: 0 4px 15px rgba(168, 85, 247, 0.35);
   }
   .btn-scan:disabled {
@@ -292,13 +369,13 @@
     border: 1px solid #475569;
     color: #fff;
     font-size: 13px;
-    padding: 11px;
+    padding: 10px;
   }
   .btn-line {
     background: #16a34a;
     color: #fff;
     font-size: 13px;
-    padding: 11px;
+    padding: 10px;
   }
 
   /* モーダル */
@@ -319,15 +396,25 @@
     background: var(--panel);
     border: 1px solid #334155;
     border-radius: 26px;
-    padding: 26px 20px;
+    padding: 24px 18px;
     width: 100%;
     max-width: 380px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
   }
-  .modal-title.crash { color: var(--danger); font-size: 30px; font-weight: 900; margin: 0 0 8px; }
+  .modal-title.crash { color: var(--danger); font-size: 32px; font-weight: 900; margin: 0 0 8px; }
   .modal-title.win { color: var(--gold); font-size: 28px; font-weight: 900; margin: 0 0 8px; }
-  .modal-sub { font-size: 15px; color: #cbd5e1; margin-bottom: 18px; line-height: 1.5; }
-  .modal-sub strong { color: var(--gold); font-size: 24px; }
+  .modal-sub { font-size: 14.5px; color: #cbd5e1; margin-bottom: 16px; line-height: 1.5; }
+  .modal-sub strong { color: var(--gold); font-size: 26px; }
+  .devil-whisper {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 12px;
+    padding: 10px;
+    font-size: 12px;
+    color: #fca5a5;
+    margin-bottom: 14px;
+    line-height: 1.45;
+  }
 
   .btn-revive {
     background: linear-gradient(90deg, #f59e0b, #ef4444);
@@ -335,7 +422,7 @@
     font-size: 15px;
     margin-bottom: 10px;
     box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
-    animation: pulse 1.6s infinite;
+    animation: pulse 1.5s infinite;
   }
   .btn-retry {
     background: #1e293b;
@@ -348,18 +435,23 @@
     color: var(--muted);
     margin-top: 8px;
     font-size: 13px;
-    padding: 11px;
+    padding: 10px;
   }
 
   @keyframes pulse {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.025); }
+    50% { transform: scale(1.03); }
   }
-  .shake { animation: shake 0.35s; }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.06); }
+    60% { transform: scale(0.99); }
+  }
+  .shake { animation: shake 0.38s; }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-10px); }
-    75% { transform: translateX(10px); }
+    25% { transform: translateX(-11px); }
+    75% { transform: translateX(11px); }
   }
 </style>
 </head>
@@ -368,15 +460,27 @@
 
   <!-- タイトル画面 -->
   <section class="start-screen" id="startScreen">
-    <div class="badge">PSYCHOLOGICAL 50/50</div>
+    <div class="badge">HIGH-STAKES 50/50</div>
     <h1 class="game-logo">DOUBLE OR<br>ZERO</h1>
-    <div class="rule-box">
-      ・AIの<strong>解析ヒントと過去履歴</strong>を読んで当たりを選べ<br>
-      ・ヒントは<strong>約70%が真実、残りはブラフ（罠）</strong><br>
-      ・1勝負に1回だけ<strong>「完全透視スキャン」</strong>が使用可能<br>
-      ・<strong>「降りる」</strong>でスコア確定、外すと<strong>0pt</strong>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">累計持ち帰り資産</div>
+        <div class="stat-val earned" id="totalEarnedText">0 pt</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">欲張って溶かした総額</div>
+        <div class="stat-val burned" id="totalBurnedText">0 pt</div>
+      </div>
     </div>
-    <button class="btn-start" onclick="startGame()">心理戦を始める</button>
+
+    <div class="rule-box">
+      ・基本は<strong>2倍</strong>、低確率で<strong>⚡5倍・👑10倍</strong>の爆発発生<br>
+      ・AIヒントは<strong>約70%が真実、残りはブラフ（罠）</strong><br>
+      ・1勝負1回の<strong>「完全透視スキャン」</strong>で勝負どころを見極めろ<br>
+      ・<strong>「降りる」</strong>までスコアは幻、外せば一瞬で<strong>0pt</strong>
+    </div>
+    <button class="btn-start" onclick="startGame()">脳汁心理戦を始める</button>
   </section>
 
   <!-- ゲーム画面 -->
@@ -387,9 +491,10 @@
     </div>
 
     <div class="status-box">
+      <div class="multiplier-pill" id="multiplierBadge">NORMAL ×2 ROUND</div>
       <div class="streak" id="streakText">0 連勝中</div>
       <div class="score" id="currentScore">0</div>
-      <div class="next-reward" id="nextText">次の成功で → 100 pt</div>
+      <div class="next-reward" id="nextText">次の成功で → <span>100 pt</span></div>
     </div>
 
     <!-- ヒント・解析エリア -->
@@ -431,7 +536,7 @@
   <div class="modal-box">
     <div class="modal-title crash">ZERO!</div>
     <div class="modal-sub">
-      消滅したスコア<br><strong id="lostAmount">0</strong> pt<br>
+      目の前で溶けたスコア<br><strong id="lostAmount">0</strong> pt<br>
       <span style="font-size:12px;color:#94a3b8;" id="bluffResultText"></span>
     </div>
     <button class="btn-revive" onclick="onReviveClick()">
@@ -449,11 +554,14 @@
     <div class="modal-sub" id="cashoutMessage">
       <strong>0</strong> pt を確定しました！
     </div>
+    <div class="devil-whisper" id="devilWhisperText">
+      ※もし続けていたら次はさらに倍増していたかもしれません…
+    </div>
     <div class="share-row">
       <button class="btn-x" onclick="shareToX()">Xで自慢する</button>
       <button class="btn-line" onclick="shareToLine()">LINEで共有</button>
     </div>
-    <button class="btn-retry" onclick="resetGame()">もう一度挑戦する</button>
+    <button class="btn-retry" onclick="resetGame()">もう1回だけ挑戦する</button>
     <button class="btn-ghost" onclick="backToTitle()">タイトルへ戻る</button>
   </div>
 </div>
@@ -461,23 +569,27 @@
 <script>
   // Stripe Payment Links のURL（本番切り替え時は本番URLに差し替え）
   const STRIPE_PAYMENT_URL = "https://buy.stripe.com/test_fZu4gygZ21NRh227n57Zu01";
-  const REVIVE_STORAGE_KEY = "doz_revive_state_v1";
+  const REVIVE_STORAGE_KEY = "doz_revive_state_v2";
 
   let streak = 0;
   let score = 0;
   let lastSecuredScore = 0;
   let bestScore = Number(localStorage.getItem("doz_best") || 0);
+  let totalEarned = Number(localStorage.getItem("doz_total_earned") || 0);
+  let totalBurned = Number(localStorage.getItem("doz_total_burned") || 0);
+
   let isLocked = false;
   let audioCtx = null;
 
   let currentWinningSide = 0;
   let currentHintSuggestsSide = 0;
   let isCurrentHintBluff = false;
+  let currentMultiplier = 2;
   let scanCount = 1;
   let isScanActive = false;
   let winHistory = [];
 
-  function playTone(freq, type, duration) {
+  function playTone(freq, type, duration, vol = 0.14) {
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
@@ -485,7 +597,7 @@
       const gain = audioCtx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -494,15 +606,62 @@
     } catch (e) {}
   }
 
+  function playHeartbeat(beats, intervalMs) {
+    for (let i = 0; i < beats; i++) {
+      setTimeout(() => {
+        playTone(68, "sine", 0.16, 0.28);
+        setTimeout(() => playTone(52, "sine", 0.2, 0.22), 110);
+      }, i * intervalMs);
+    }
+  }
+
+  function playJackpotFanfare() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+    notes.forEach((f, idx) => {
+      setTimeout(() => playTone(f, "triangle", 0.25, 0.18), idx * 75);
+    });
+  }
+
+  function updateTitleStats() {
+    document.getElementById("totalEarnedText").textContent = `${totalEarned.toLocaleString()} pt`;
+    document.getElementById("totalBurnedText").textContent = `${totalBurned.toLocaleString()} pt`;
+  }
+
   function refreshReviveNote() {
     document.getElementById("reviveNote").textContent = STRIPE_PAYMENT_URL
       ? "スマホ決済ページへ移動します"
       : "（決済URL未設定のためテスト復活中）";
   }
 
-  function prepareRound(presetWinningSide = null) {
+  function rollRoundMultiplier() {
+    if (streak === 0) return 2;
+    const r = Math.random();
+    if (r < 0.03) return 10; // 3%で10倍JACKPOT
+    if (r < 0.15) return 5;  // 12%で5倍OVERDRIVE
+    return 2;                // 85%で通常2倍
+  }
+
+  function updateMultiplierBadge() {
+    const badge = document.getElementById("multiplierBadge");
+    badge.className = "multiplier-pill";
+    if (currentMultiplier === 10) {
+      badge.classList.add("jackpot");
+      badge.textContent = "👑 JACKPOT ×10 CHANCE!!";
+    } else if (currentMultiplier === 5) {
+      badge.classList.add("overdrive");
+      badge.textContent = "⚡ OVERDRIVE ×5 CHANCE!";
+    } else {
+      badge.textContent = "NORMAL ×2 ROUND";
+    }
+  }
+
+  function prepareRound(presetWinningSide = null, presetMultiplier = null) {
     isScanActive = false;
+    document.body.classList.remove("tension");
     resetCards();
+
+    currentMultiplier = presetMultiplier || rollRoundMultiplier();
+    updateMultiplierBadge();
 
     if (presetWinningSide === 0 || presetWinningSide === 1) {
       currentWinningSide = presetWinningSide;
@@ -546,6 +705,7 @@
     tag.textContent = "AI注目";
     targetCard.appendChild(tag);
 
+    updateUI();
     updateHistoryUI();
     updateScanButton();
   }
@@ -613,6 +773,7 @@
 
   function backToTitle() {
     closeAllModals();
+    updateTitleStats();
     document.getElementById("gameScreen").classList.remove("active");
     document.getElementById("startScreen").classList.remove("hidden");
   }
@@ -622,13 +783,17 @@
     document.getElementById("cashoutModal").classList.remove("show");
   }
 
+  function getNextScore() {
+    return streak === 0 ? 100 : score * currentMultiplier;
+  }
+
   function updateUI() {
     document.getElementById("bestScore").textContent = bestScore.toLocaleString();
     document.getElementById("streakText").textContent = `${streak} 連勝中`;
     document.getElementById("currentScore").textContent = score.toLocaleString();
 
-    const nextPts = streak === 0 ? 100 : score * 2;
-    document.getElementById("nextText").textContent = `次の成功で → ${nextPts.toLocaleString()} pt`;
+    const nextPts = getNextScore();
+    document.getElementById("nextText").innerHTML = `次の成功（×${currentMultiplier}）で → <span>${nextPts.toLocaleString()} pt</span>`;
 
     const btn = document.getElementById("cashoutBtn");
     btn.disabled = score === 0;
@@ -641,55 +806,85 @@
     if (isLocked) return;
     isLocked = true;
 
-    const isWin = selected === currentWinningSide;
-    winHistory.push(currentWinningSide);
-
     const c0 = document.getElementById("card0");
     const c1 = document.getElementById("card1");
+    const picked = selected === 0 ? c0 : c1;
+    const other = selected === 0 ? c1 : c0;
 
-    if (isWin) {
-      playTone(523.25 + streak * 55, "sine", 0.22);
-      const picked = selected === 0 ? c0 : c1;
-      picked.classList.add("win");
-      picked.innerHTML = "⭕<span>DOUBLE</span>";
+    // 高額時や高倍率時は溜め時間を長くして心音演出
+    const isHighStakes = score >= 400 || currentMultiplier >= 5;
+    const suspenseMs = isScanActive ? 220 : (isHighStakes ? 1150 : 620);
 
-      streak++;
-      score = streak === 1 ? 100 : score * 2;
+    if (!isScanActive) {
+      document.body.classList.add("tension");
+      picked.classList.add("heartbeat");
+      other.classList.add("dimmed");
+      document.getElementById("hintText").textContent = "判定中……運命の選択……";
+      playHeartbeat(isHighStakes ? 3 : 2, 380);
+    }
 
-      const scoreEl = document.getElementById("currentScore");
-      scoreEl.classList.add("pop");
-      setTimeout(() => scoreEl.classList.remove("pop"), 150);
+    setTimeout(() => {
+      document.body.classList.remove("tension");
+      picked.classList.remove("heartbeat");
+      other.classList.remove("dimmed");
 
-      updateUI();
-      setTimeout(() => {
-        prepareRound();
-        isLocked = false;
-      }, 450);
-    } else {
-      playTone(135, "sawtooth", 0.38);
-      const area = document.getElementById("cardArea");
-      area.classList.add("shake");
+      const isWin = selected === currentWinningSide;
+      winHistory.push(currentWinningSide);
 
-      const picked = selected === 0 ? c0 : c1;
-      const other = selected === 0 ? c1 : c0;
-      picked.classList.add("lose");
-      picked.innerHTML = "💀<span>ZERO</span>";
-      other.innerHTML = "⭕<span>SAFE</span>";
-
-      setTimeout(() => {
-        area.classList.remove("shake");
-        if (score > 0) {
-          document.getElementById("lostAmount").textContent = score.toLocaleString();
-          document.getElementById("bluffResultText").textContent = isCurrentHintBluff
-            ? "※今のAIヒントは「ブラフ（罠）」でした！"
-            : "※今のAIヒントは「真実」でした…！";
-          document.getElementById("gameoverModal").classList.add("show");
+      if (isWin) {
+        if (currentMultiplier >= 5) {
+          playJackpotFanfare();
+          document.body.classList.add("jackpot-flash");
+          setTimeout(() => document.body.classList.remove("jackpot-flash"), 650);
         } else {
+          playTone(523.25 + streak * 55, "sine", 0.24);
+        }
+
+        picked.classList.add("win");
+        picked.innerHTML = currentMultiplier >= 5
+          ? `🔥<span>×${currentMultiplier} HIT!</span>`
+          : "⭕<span>DOUBLE</span>";
+
+        score = getNextScore();
+        streak++;
+
+        const scoreEl = document.getElementById("currentScore");
+        scoreEl.classList.add("pop");
+        setTimeout(() => scoreEl.classList.remove("pop"), 180);
+
+        updateUI();
+        setTimeout(() => {
           prepareRound();
           isLocked = false;
-        }
-      }, 600);
-    }
+        }, 520);
+      } else {
+        playTone(125, "sawtooth", 0.45, 0.2);
+        const area = document.getElementById("cardArea");
+        area.classList.add("shake");
+
+        picked.classList.add("lose");
+        picked.innerHTML = "💀<span>ZERO</span>";
+        other.innerHTML = "⭕<span>SAFE</span>";
+
+        setTimeout(() => {
+          area.classList.remove("shake");
+          if (score > 0) {
+            totalBurned += score;
+            localStorage.setItem("doz_total_burned", totalBurned);
+            updateTitleStats();
+
+            document.getElementById("lostAmount").textContent = score.toLocaleString();
+            document.getElementById("bluffResultText").textContent = isCurrentHintBluff
+              ? "※今のAIヒントは「ブラフ（罠）」でした！"
+              : "※今のAIヒントは「真実」でした…！";
+            document.getElementById("gameoverModal").classList.add("show");
+          } else {
+            prepareRound();
+            isLocked = false;
+          }
+        }, 620);
+      }
+    }, suspenseMs);
   }
 
   function resetCards() {
@@ -703,8 +898,12 @@
 
   function cashout() {
     if (score === 0 || isLocked) return;
-    playTone(880, "triangle", 0.28);
+    playTone(880, "triangle", 0.3);
     lastSecuredScore = score;
+
+    totalEarned += score;
+    localStorage.setItem("doz_total_earned", totalEarned);
+    updateTitleStats();
 
     let isNewBest = false;
     if (score > bestScore) {
@@ -717,6 +916,10 @@
       ? `🎉 NEW RECORD!!<br><strong>${score.toLocaleString()}</strong> pt を確定しました！`
       : `<strong>${score.toLocaleString()}</strong> pt を確定しました！`;
 
+    const ifContinued = score * currentMultiplier;
+    document.getElementById("devilWhisperText").textContent =
+      `👿 悪魔の囁き：もしあと1回だけ攻めていたら ${ifContinued.toLocaleString()} pt になっていました…`;
+
     document.getElementById("cashoutModal").classList.add("show");
   }
 
@@ -726,6 +929,7 @@
       streak,
       winHistory,
       currentWinningSide,
+      currentMultiplier,
       savedAt: Date.now()
     };
     try {
@@ -738,20 +942,26 @@
       score = Number(restoredState.score) || 100;
       streak = Number(restoredState.streak) || 1;
       winHistory = Array.isArray(restoredState.winHistory) ? restoredState.winHistory : [];
-      scanCount = 1; // 透視スキャンを1回回復
+      scanCount = 1;
+      // 復活時は溶けた分を取り消す
+      totalBurned = Math.max(0, totalBurned - score);
+      localStorage.setItem("doz_total_burned", totalBurned);
+      updateTitleStats();
+
       closeAllModals();
-      updateUI();
-      prepareRound(restoredState.currentWinningSide);
+      prepareRound(restoredState.currentWinningSide, restoredState.currentMultiplier || 2);
       isLocked = false;
       playTone(660, "sine", 0.28);
       return;
     }
 
-    // テスト用（決済URL未設定時）：そのまま復活＋透視1回回復
     scanCount = 1;
+    totalBurned = Math.max(0, totalBurned - score);
+    localStorage.setItem("doz_total_burned", totalBurned);
+    updateTitleStats();
+
     closeAllModals();
-    updateUI();
-    prepareRound(currentWinningSide);
+    prepareRound(currentWinningSide, currentMultiplier);
     isLocked = false;
     playTone(660, "sine", 0.28);
   }
@@ -778,7 +988,6 @@
       }
     } catch (e) {}
 
-    // URLから ?revive=1 を除去して再読み込み時の二重復活を防止
     const cleanUrl = window.location.pathname + window.location.hash;
     window.history.replaceState({}, document.title, cleanUrl);
 
@@ -797,7 +1006,6 @@
     score = 0;
     scanCount = 1;
     closeAllModals();
-    updateUI();
     prepareRound();
     isLocked = false;
   }
@@ -805,7 +1013,7 @@
   function buildShareText() {
     const targetScore = lastSecuredScore > 0 ? lastSecuredScore : bestScore;
     const url = "https://kauokazu0018-svg.github.io/doubleorzero/";
-    return `【DOUBLE OR ZERO】AIのブラフを見破って ${targetScore.toLocaleString()} pt 達成！ヒントを信じるか、裏をかくか…\n${url}`;
+    return `【DOUBLE OR ZERO】脳汁50/50心理戦で ${targetScore.toLocaleString()} pt 獲得！（累計溶かし総額：${totalBurned.toLocaleString()} pt）\n${url}`;
   }
 
   function shareToX() {
@@ -818,6 +1026,7 @@
     window.location.href = `https://line.me/R/share?text=${text}`;
   }
 
+  updateTitleStats();
   refreshReviveNote();
   updateUI();
   checkReviveFromQuery();
