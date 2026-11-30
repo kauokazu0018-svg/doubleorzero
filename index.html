@@ -22,36 +22,39 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
     background: radial-gradient(circle at top, #172554 0%, var(--bg) 72%);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  body {
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    min-height: 100dvh;
-    padding: 10px;
-    overflow: hidden;
+    align-items: flex-start;
+    padding: 8px 10px calc(24px + env(safe-area-inset-bottom));
   }
 
   .app {
     width: 100%;
     max-width: 420px;
-    min-height: 96dvh;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 6px;
   }
 
   /* タイトル画面 */
   .start-screen {
-    margin: auto 0;
+    margin: 12px 0;
     background: rgba(17, 24, 39, 0.96);
     border: 1px solid #334155;
-    border-radius: 26px;
-    padding: 22px 18px;
+    border-radius: 24px;
+    padding: 20px 16px;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
   }
@@ -68,7 +71,7 @@
     margin-bottom: 8px;
   }
   .game-logo {
-    font-size: 31px;
+    font-size: 30px;
     font-weight: 900;
     line-height: 1.1;
     margin: 0 0 12px;
@@ -113,40 +116,157 @@
   .stat-label { font-size: 10.5px; color: var(--muted); font-weight: 700; }
   .stat-val { font-size: 15px; font-weight: 900; margin-top: 2px; color: var(--accent); }
 
-  .rule-box {
+  .summary-card {
     background: rgba(15, 23, 42, 0.85);
     border: 1px solid #1e293b;
-    border-radius: 18px;
-    padding: 11px 12px;
-    margin: 8px 0 14px;
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
     font-size: 12px;
-    line-height: 1.58;
+    line-height: 1.5;
     color: #cbd5e1;
     text-align: left;
   }
-  .rule-box strong { color: var(--gold); }
+  .summary-card strong { color: var(--gold); }
 
-  /* ゲーム画面 */
+  .btn-howto {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  /* 遊び方・説明画面 */
+  .guide-screen {
+    display: none;
+    margin: 8px 0;
+    background: rgba(17, 24, 39, 0.98);
+    border: 1px solid #334155;
+    border-radius: 24px;
+    padding: 16px 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+  }
+  .guide-screen.active { display: block; }
+  .guide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #1e293b;
+  }
+  .guide-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .btn-close-guide {
+    width: auto;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: #1e293b;
+    border: 1px solid #475569;
+    color: #cbd5e1;
+    font-size: 11.5px;
+  }
+
+  .guide-section {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 10px 11px;
+    margin-bottom: 9px;
+    text-align: left;
+  }
+  .guide-sec-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .guide-sec-title.gold { color: var(--gold); }
+  .guide-sec-title.red { color: #fca5a5; }
+
+  .step-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+  .step-list li { margin-bottom: 4px; }
+  .step-list strong { color: var(--gold); }
+
+  .mini-diagram {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    background: #090d16;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 6px;
+    margin: 8px 0 4px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .diag-cell {
+    background: #1e293b;
+    border-radius: 6px;
+    padding: 4px 2px;
+    color: #94a3b8;
+  }
+  .diag-cell.s { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+  .diag-cell.c { background: rgba(56, 189, 248, 0.25); color: #7dd3fc; }
+  .diag-cell.w { background: #1d4ed8; color: #fff; }
+  .diag-cell.l { background: #7e22ce; color: #f3e8ff; }
+  .diag-cell.p { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
+
+  .guide-note {
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  .guide-note strong { color: var(--gold); }
+
+  /* ゲーム画面（下部ボタンが確実に画面内に収まる高さ設計） */
   .game-screen {
     display: none;
-    flex: 1;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 5px;
+    width: 100%;
   }
   .game-screen.active { display: flex; }
-  .start-screen.hidden { display: none; }
+  .hidden { display: none !important; }
 
   .header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(15, 23, 42, 0.92);
     border: 1px solid #1e293b;
-    border-radius: 13px;
-    padding: 6px 10px;
+    border-radius: 12px;
+    padding: 5px 9px;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-help-icon {
+    width: auto;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: rgba(56, 189, 248, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 900;
   }
   .stage-pill {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 900;
     color: #fff;
   }
@@ -176,31 +296,29 @@
   .status-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin: 4px 0;
+    gap: 5px;
   }
   .mini-stat {
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(15, 23, 42, 0.92);
     border: 1px solid #1e293b;
-    border-radius: 11px;
-    padding: 5px 6px;
+    border-radius: 10px;
+    padding: 4px 5px;
     text-align: center;
   }
   .mini-label { font-size: 9.5px; color: var(--muted); font-weight: 700; }
-  .mini-num { font-size: 13.5px; font-weight: 900; margin-top: 1px; }
+  .mini-num { font-size: 12.5px; font-weight: 900; margin-top: 1px; }
   .mini-num.hp { color: #4ade80; }
   .mini-num.wall { color: #38bdf8; }
   .mini-num.atk { color: #f472b6; }
 
-  /* パズル盤面 */
+  /* パズル盤面（高さをコンパクトに抑えて下部操作欄を常に表示） */
   .board-wrap {
     position: relative;
     background: rgba(15, 23, 42, 0.95);
-    border: 2px solid #334155;
-    border-radius: 18px;
-    padding: 8px;
-    margin: 3px 0;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    border: 1.5px solid #334155;
+    border-radius: 15px;
+    padding: 6px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
   }
   .board-guide {
     display: flex;
@@ -208,25 +326,28 @@
     font-size: 10px;
     font-weight: 800;
     color: var(--muted);
-    margin-bottom: 6px;
-    padding: 0 4px;
+    margin-bottom: 4px;
+    padding: 0 3px;
   }
   .grid-board {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 5px;
-    aspect-ratio: 5 / 6;
+    gap: 4px;
+    width: 100%;
+    max-width: 310px;
+    margin: 0 auto;
+    aspect-ratio: 5 / 5.4;
   }
   .cell {
     position: relative;
     background: #1e293b;
     border: 1.5px solid #334155;
-    border-radius: 10px;
+    border-radius: 9px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 900;
     cursor: pointer;
     transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
@@ -239,17 +360,15 @@
   .cell.core {
     background: rgba(56, 189, 248, 0.2);
     border-color: var(--accent);
-    box-shadow: inset 0 0 12px rgba(56, 189, 248, 0.35);
+    box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.35);
   }
   .cell.wall {
     background: linear-gradient(145deg, #0284c7, #1d4ed8);
     border-color: #93c5fd;
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
   }
   .cell.laser {
     background: linear-gradient(145deg, #7e22ce, #a855f7);
     border-color: #e9d5ff;
-    box-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
   }
   .cell.path-preview {
     background: rgba(251, 191, 36, 0.14);
@@ -262,46 +381,40 @@
     opacity: 0.75;
   }
   .cell-sub {
-    font-size: 8.5px;
+    font-size: 8px;
     font-weight: 800;
-    letter-spacing: 0.5px;
     margin-top: 1px;
     color: #e2e8f0;
   }
   .enemy-badge {
     position: absolute;
     inset: 2px;
-    border-radius: 8px;
-    background: rgba(220, 38, 38, 0.92);
+    border-radius: 7px;
+    background: rgba(220, 38, 38, 0.94);
     border: 1.5px solid #fca5a5;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     z-index: 3;
-    animation: popIn 0.15s ease;
   }
   .enemy-badge.boss {
     background: linear-gradient(145deg, #991b1b, #581c87);
     border-color: #fbbf24;
   }
-  .enemy-icon { font-size: 16px; line-height: 1; }
-  .enemy-hp { font-size: 9px; font-weight: 900; color: #fff; margin-top: 1px; }
+  .enemy-icon { font-size: 14px; line-height: 1; }
+  .enemy-hp { font-size: 8.5px; font-weight: 900; color: #fff; margin-top: 1px; }
 
-  @keyframes popIn {
-    0% { transform: scale(0.75); }
-    100% { transform: scale(1); }
-  }
-
-  /* 設置ツール切替＆アップグレード */
+  /* 設置ツール切替＆操作ボタン（押しやすいサイズとZ-index確保） */
   .tool-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
-    margin: 3px 0;
+    position: relative;
+    z-index: 5;
   }
   .tool-btn {
-    padding: 8px 6px;
+    padding: 9px 6px;
     border-radius: 11px;
     background: #1e293b;
     border: 1.5px solid #334155;
@@ -310,12 +423,12 @@
     font-weight: 800;
   }
   .tool-btn.active {
-    background: rgba(56, 189, 248, 0.2);
+    background: rgba(56, 189, 248, 0.22);
     border-color: var(--accent);
     color: #fff;
   }
   .tool-btn.laser-mode.active {
-    background: rgba(168, 85, 247, 0.25);
+    background: rgba(168, 85, 247, 0.26);
     border-color: #c084fc;
     color: #f3e8ff;
   }
@@ -323,17 +436,20 @@
   .controls {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    margin-top: 2px;
+    gap: 6px;
+    position: relative;
+    z-index: 5;
+    padding-bottom: 4px;
   }
   button {
     width: 100%;
     padding: 10px 12px;
     border: none;
-    border-radius: 13px;
+    border-radius: 12px;
     font-size: 13.5px;
     font-weight: 800;
     cursor: pointer;
+    touch-action: manipulation;
     transition: transform 0.1s ease, opacity 0.2s ease;
   }
   button:active { transform: scale(0.98); }
@@ -341,14 +457,14 @@
   .btn-start {
     background: linear-gradient(90deg, #0284c7, #6366f1);
     color: #fff;
-    font-size: 15.5px;
+    font-size: 15px;
     box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
   }
   .btn-wave {
     background: linear-gradient(90deg, #ef4444, #f59e0b);
     color: #fff;
     font-size: 14px;
-    padding: 11px;
+    padding: 12px;
     box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
   }
   .btn-wave:disabled {
@@ -363,11 +479,11 @@
     gap: 6px;
   }
   .btn-upg {
-    background: rgba(251, 191, 36, 0.15);
+    background: rgba(251, 191, 36, 0.16);
     border: 1px solid rgba(251, 191, 36, 0.45);
     color: var(--gold);
     font-size: 11px;
-    padding: 8px 6px;
+    padding: 9px 6px;
   }
   .btn-upg:disabled {
     background: #1e293b;
@@ -381,13 +497,13 @@
     border: 1px solid #475569;
     color: #fff;
     font-size: 11.5px;
-    padding: 7px;
+    padding: 8px;
   }
   .btn-line {
     background: #16a34a;
     color: #fff;
     font-size: 11.5px;
-    padding: 7px;
+    padding: 8px;
   }
 
   /* モーダル */
@@ -400,7 +516,7 @@
     align-items: center;
     justify-content: center;
     padding: 18px;
-    z-index: 25;
+    z-index: 30;
     text-align: center;
   }
   .overlay.show { display: flex; }
@@ -408,25 +524,25 @@
     background: var(--panel);
     border: 1px solid #334155;
     border-radius: 24px;
-    padding: 22px 18px;
+    padding: 20px 16px;
     width: 100%;
     max-width: 380px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
   }
-  .modal-title.crash { color: var(--danger); font-size: 26px; font-weight: 900; margin: 0 0 6px; }
-  .modal-title.win { color: var(--gold); font-size: 25px; font-weight: 900; margin: 0 0 6px; }
-  .modal-title.shop { color: var(--gold); font-size: 22px; font-weight: 900; margin: 0 0 6px; }
-  .modal-sub { font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.5; }
-  .modal-sub strong { color: var(--gold); font-size: 20px; }
+  .modal-title.crash { color: var(--danger); font-size: 25px; font-weight: 900; margin: 0 0 6px; }
+  .modal-title.win { color: var(--gold); font-size: 24px; font-weight: 900; margin: 0 0 6px; }
+  .modal-title.shop { color: var(--gold); font-size: 21px; font-weight: 900; margin: 0 0 6px; }
+  .modal-sub { font-size: 13.5px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5; }
+  .modal-sub strong { color: var(--gold); font-size: 19px; }
 
   .charge-card {
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(168, 85, 247, 0.2));
     border: 2px solid var(--gold);
     border-radius: 16px;
-    padding: 15px 14px;
+    padding: 14px 12px;
     margin-bottom: 12px;
   }
-  .charge-chips { font-size: 22px; font-weight: 900; color: var(--gold); }
+  .charge-chips { font-size: 21px; font-weight: 900; color: var(--gold); }
   .charge-desc { font-size: 12px; color: #e2e8f0; margin-top: 4px; margin-bottom: 12px; line-height: 1.45; }
 
   .wall-notice {
@@ -460,15 +576,15 @@
 
     <div class="wallet-banner">
       <div>
-        <div class="wallet-label">エネルギー残高 ／ 火力Lv</div>
-        <div class="wallet-amount">⚡ <span id="titleEnergy">3</span> ／ Lv.<span id="titlePowerLv">1</span></div>
+        <div class="wallet-label">エネルギー残高（初期10） ／ 火力Lv</div>
+        <div class="wallet-amount">⚡ <span id="titleEnergy">10</span> ／ Lv.<span id="titlePowerLv">1</span></div>
       </div>
       <button class="btn-mini-charge" onclick="openChargeModal()">＋ 110円チャージ</button>
     </div>
 
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="stat-label">到達ステージ</div>
+        <div class="stat-label">現在の到達ステージ</div>
         <div class="stat-val" id="titleStageText">STAGE 1</div>
       </div>
       <div class="stat-card">
@@ -477,21 +593,84 @@
       </div>
     </div>
 
-    <div class="rule-box">
-      ・マスをタップして<strong>封鎖壁</strong>と<strong>レーザー砲</strong>を置き、敵を遠回りさせて撃破！<br>
-      ・敵の進行ルートを<strong>完全に塞ぐ（0本にする）ことはできない</strong>パズルルール<br>
-      ・出撃ごとに<strong>⚡エネルギーを1消費</strong>（初期3回復分＋ステージ報酬あり）<br>
-      ・<strong>STAGE 4以降</strong>は超装甲ボスが出現。火力強化・エネルギー補充が突破の鍵！
+    <div class="summary-card">
+      <strong>封鎖壁</strong>と<strong>レーザー砲</strong>をマスに置き、敵の進行ルートを遠回りさせてコアを守る頭脳防衛パズルです。
     </div>
+
+    <button class="btn-howto" onclick="openGuideScreen('TITLE')">📖 遊び方・ルール説明を見る</button>
     <button class="btn-start" onclick="startGame()">防衛ミッション開始（STAGE <span id="startStageNum">1</span>）</button>
+  </section>
+
+  <!-- 遊び方・ルール説明画面 -->
+  <section class="guide-screen" id="guideScreen">
+    <div class="guide-header">
+      <div class="guide-title">📖 遊び方・ルール説明</div>
+      <button class="btn-close-guide" onclick="closeGuideScreen()">✕ 閉じる</button>
+    </div>
+
+    <div class="guide-section">
+      <div class="guide-sec-title">1. ゲームの目的と流れ</div>
+      <ol class="step-list">
+        <li>上の侵入口（👾）から下の防衛コア（💎）へ進む敵を、<strong>コア到達前に全滅</strong>させるとクリアです。</li>
+        <li>マスをタップして <strong>🧱封鎖壁</strong> と <strong>⚡レーザー砲台</strong> を配置します。</li>
+        <li>配置が決まったら<strong>「🚨 防衛開始」</strong>をタップして敵ウェーブを迎撃します。</li>
+      </ol>
+    </div>
+
+    <div class="guide-section">
+      <div class="guide-sec-title gold">2. 勝つためのパズル戦術（重要）</div>
+      <p class="guide-note">
+        ・敵の進路を<strong>完全に塞いで0本にすることはできません</strong>。<br>
+        ・封鎖壁でルートを<strong>ジグザグに遠回り</strong>させ、⚡レーザー砲台の周囲8マスを敵が何度も通るように組むと大ダメージを与えられます。
+      </p>
+      <div class="mini-diagram">
+        <div class="diag-cell">・</div>
+        <div class="diag-cell">・</div>
+        <div class="diag-cell s">👾入口</div>
+        <div class="diag-cell">・</div>
+        <div class="diag-cell">・</div>
+
+        <div class="diag-cell">・</div>
+        <div class="diag-cell w">🧱壁</div>
+        <div class="diag-cell w">🧱壁</div>
+        <div class="diag-cell p">→経路</div>
+        <div class="diag-cell">・</div>
+
+        <div class="diag-cell">・</div>
+        <div class="diag-cell p">経路←</div>
+        <div class="diag-cell l">⚡砲台</div>
+        <div class="diag-cell p">経路↓</div>
+        <div class="diag-cell">・</div>
+
+        <div class="diag-cell">・</div>
+        <div class="diag-cell p">経路→</div>
+        <div class="diag-cell c">💎コア</div>
+        <div class="diag-cell">・</div>
+        <div class="diag-cell">・</div>
+      </div>
+    </div>
+
+    <div class="guide-section">
+      <div class="guide-sec-title red">3. エネルギー（初期10）とSTAGE 4以降の壁</div>
+      <p class="guide-note">
+        ・初期エネルギーは<strong>⚡10</strong>。出撃ごとに<strong>⚡1消費</strong>（火力強化は⚡2消費）。<br>
+        ・<strong>STAGE 1〜3</strong>は初期エネルギーと配置の工夫で無料クリア可能です。<br>
+        ・<strong>STAGE 4以降</strong>は超装甲ボスが登場するため、110円のオーバーチャージ（<strong>⚡エネルギー+8 ＆ 火力Lv+2</strong>）で強化して突破します。
+      </p>
+    </div>
+
+    <button class="btn-start" id="guideActionBtn" onclick="startFromGuide()">理解してゲームを始める</button>
   </section>
 
   <!-- ゲーム画面 -->
   <main class="game-screen" id="gameScreen">
     <div class="header">
-      <div class="stage-pill">STAGE <span id="stageNumText">1</span> <span id="stageSubTag" style="font-size:10px;color:#94a3b8;">(無料区間)</span></div>
+      <div class="header-left">
+        <button class="btn-help-icon" onclick="openGuideScreen('GAME')">？説明</button>
+        <div class="stage-pill">STAGE <span id="stageNumText">1</span> <span id="stageSubTag" style="font-size:10px;color:#94a3b8;">(無料区間)</span></div>
+      </div>
       <div class="energy-box">
-        <div class="energy-val">⚡ <span id="headerEnergy">3</span></div>
+        <div class="energy-val">⚡ <span id="headerEnergy">10</span></div>
         <button class="btn-top-charge" onclick="openChargeModal()">＋110円</button>
       </div>
     </div>
@@ -502,8 +681,8 @@
         <div class="mini-num hp" id="coreHpText">3 / 3</div>
       </div>
       <div class="mini-stat">
-        <div class="mini-label">残り封鎖ブロック</div>
-        <div class="mini-num wall" id="wallStockText">6 個</div>
+        <div class="mini-label">残り設置ストック</div>
+        <div class="mini-num wall" id="wallStockText">壁6 / 砲2</div>
       </div>
       <div class="mini-stat">
         <div class="mini-label">レーザー火力</div>
@@ -514,35 +693,35 @@
     <div class="board-wrap">
       <div class="board-guide">
         <span>👾 侵入口（上）→ 💎 コア（下）</span>
-        <span id="routeLengthText">最短ルート: 5マス</span>
+        <span id="routeLengthText">進行ルート: 5マス</span>
       </div>
       <div class="grid-board" id="gridBoard"></div>
     </div>
 
     <div class="tool-row">
-      <button class="tool-btn active" id="toolWallBtn" onclick="selectTool('WALL')">
-        🧱 封鎖壁を置く/外す
+      <button type="button" class="tool-btn active" id="toolWallBtn" onclick="selectTool('WALL')">
+        🧱 封鎖壁 (残 6)
       </button>
-      <button class="tool-btn laser-mode" id="toolLaserBtn" onclick="selectTool('LASER')">
-        ⚡ レーザー砲台を置く
+      <button type="button" class="tool-btn laser-mode" id="toolLaserBtn" onclick="selectTool('LASER')">
+        ⚡ レーザー砲 (残 2)
       </button>
     </div>
 
     <div class="controls">
-      <button class="btn-wave" id="startWaveBtn" onclick="startWave()">
-        🚨 防衛開始（⚡1消費 ／ 敵ウェーブ迎撃）
+      <button type="button" class="btn-wave" id="startWaveBtn" onclick="startWave()">
+        🚨 防衛開始（⚡1消費 ／ 残⚡10）
       </button>
       <div class="upgrade-row">
-        <button class="btn-upg" id="upgradePowerBtn" onclick="upgradePowerWithEnergy()">
-          🔥 火力強化 (⚡2消費)
+        <button type="button" class="btn-upg" id="upgradePowerBtn" onclick="upgradePowerWithEnergy()">
+          🔥 火力強化 Lv.1→2 (⚡2)
         </button>
-        <button class="btn-upg" id="resetBoardBtn" onclick="resetCurrentBoard()">
+        <button type="button" class="btn-upg" id="resetBoardBtn" onclick="resetCurrentBoard()">
           🔄 配置リセット
         </button>
       </div>
       <div class="share-row">
-        <button class="btn-x" onclick="shareToX()">Xでシェア</button>
-        <button class="btn-line" onclick="shareToLine()">LINEで送る</button>
+        <button type="button" class="btn-x" onclick="shareToX()">Xでシェア</button>
+        <button type="button" class="btn-line" onclick="shareToLine()">LINEで送る</button>
       </div>
     </div>
   </main>
@@ -559,14 +738,14 @@
 
     <div class="charge-card">
       <div class="charge-chips">⚡エネルギー +8 ＆ 火力Lv +2</div>
-      <div class="charge-desc">1回110円（税込）でエネルギー満タン補充＋レーザー攻撃力を即強化！</div>
-      <button class="btn-start" onclick="buyOvercharge110()">¥110 でチャージする</button>
+      <div class="charge-desc">1回110円（税込）でエネルギー補充＋レーザー攻撃力を即強化！</div>
+      <button type="button" class="btn-start" onclick="buyOvercharge110()">¥110 でチャージする</button>
     </div>
 
     <div style="font-size:11px;color:#94a3b8;" id="chargeStatusNote">
       （決済URL未設定のためテスト即時チャージで動作中）
     </div>
-    <button class="btn-ghost" onclick="closeChargeModal()">閉じる</button>
+    <button type="button" class="btn-ghost" onclick="closeChargeModal()">閉じる</button>
   </div>
 </div>
 
@@ -580,11 +759,11 @@
     <div class="wall-notice" id="failAdviceText">
       敵の装甲が厚くなっています。ルートをジグザグに伸ばすか、オーバーチャージで火力を強化してください。
     </div>
-    <button class="btn-start" onclick="openChargeModalFromFail()">
+    <button type="button" class="btn-start" onclick="openChargeModalFromFail()">
       ⚡ 110円でエネルギー+8＆火力Lv+2強化
     </button>
-    <button class="btn-retry" id="retryStageBtn" onclick="retryStage()">⚡1消費して配置を組み直す</button>
-    <button class="btn-ghost" onclick="backToTitle()">タイトルへ戻る</button>
+    <button type="button" class="btn-retry" id="retryStageBtn" onclick="retryStage()">配置を組み直す</button>
+    <button type="button" class="btn-ghost" onclick="backToTitle()">タイトルへ戻る</button>
   </div>
 </div>
 
@@ -597,34 +776,36 @@
     </div>
     <div class="wall-notice" id="nextStageWarning" style="display:none;"></div>
     <div class="share-row">
-      <button class="btn-x" onclick="shareToX()">Xで突破報告</button>
-      <button class="btn-line" onclick="shareToLine()">LINEで共有</button>
+      <button type="button" class="btn-x" onclick="shareToX()">Xで突破報告</button>
+      <button type="button" class="btn-line" onclick="shareToLine()">LINEで共有</button>
     </div>
-    <button class="btn-start" id="nextStageBtn" onclick="goNextStage()">次のステージへ進む</button>
-    <button class="btn-ghost" onclick="backToTitle()">タイトルへ戻る</button>
+    <button type="button" class="btn-start" id="nextStageBtn" onclick="goNextStage()">次のステージへ進む</button>
+    <button type="button" class="btn-ghost" onclick="backToTitle()">タイトルへ戻る</button>
   </div>
 </div>
 
 <script>
   // Stripe Payment Links の110円用URLを設定してください
   // 完了時リダイレクト先：https://kauokazu0018-svg.github.io/doubleorzero/?charge=1
-  const STRIPE_CHARGE_110_URL = "https://buy.stripe.com/4gMcN424yfvhar9ewY2Nq00";
+  const STRIPE_CHARGE_110_URL = "";
 
   const COLS = 5;
   const ROWS = 6;
   const SPAWN = { r: 0, c: 2 };
   const CORE = { r: 5, c: 2 };
+  const INITIAL_ENERGY = 10;
 
-  const STORAGE_KEY = "rld_save_v1";
+  const STORAGE_KEY = "rld_save_v2";
+  const GUIDE_SEEN_KEY = "rld_guide_seen_v1";
   const defaultSave = {
     stage: 1,
-    energy: 3,
+    energy: INITIAL_ENERGY,
     powerLv: 1
   };
 
   let saveData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || { ...defaultSave };
+  let guideReturnTarget = "TITLE";
 
-  // ステージ定義（1〜3は無料でもクリア可能、4以降は装甲HPが跳ね上がり強化やチャージが必要になる設計）
   const STAGES = [
     {
       num: 1,
@@ -664,7 +845,7 @@
         { icon: "🤖", hp: 115, boss: false },
         { icon: "🦖", hp: 165, boss: true }
       ],
-      rewardEnergy: 0 // ステージ4の壁を体感させるため報酬0
+      rewardEnergy: 0
     },
     {
       num: 4,
@@ -673,9 +854,9 @@
       lasers: 3,
       rocks: [{ r: 1, c: 1 }, { r: 3, c: 3 }, { r: 4, c: 1 }],
       enemies: [
-        { icon: "🦖", hp: 260, boss: false },
-        { icon: "🦖", hp: 290, boss: false },
-        { icon: "🐉", hp: 420, boss: true }
+        { icon: "🦖", hp: 340, boss: false },
+        { icon: "🦖", hp: 380, boss: false },
+        { icon: "🐉", hp: 560, boss: true }
       ],
       rewardEnergy: 1
     },
@@ -686,9 +867,9 @@
       lasers: 3,
       rocks: [{ r: 1, c: 3 }, { r: 2, c: 1 }, { r: 4, c: 2 }],
       enemies: [
-        { icon: "🐉", hp: 460, boss: false },
         { icon: "🐉", hp: 520, boss: false },
-        { icon: "👑", hp: 760, boss: true }
+        { icon: "🐉", hp: 600, boss: false },
+        { icon: "👑", hp: 880, boss: true }
       ],
       rewardEnergy: 2
     }
@@ -704,17 +885,17 @@
       lasers: 4,
       rocks: [{ r: 1, c: 1 }, { r: 2, c: 3 }, { r: 4, c: 1 }],
       enemies: [
-        { icon: "🐉", hp: 550 + extra * 180, boss: false },
-        { icon: "👑", hp: 850 + extra * 250, boss: true },
-        { icon: "👑", hp: 980 + extra * 300, boss: true }
+        { icon: "🐉", hp: 650 + extra * 200, boss: false },
+        { icon: "👑", hp: 950 + extra * 280, boss: true },
+        { icon: "👑", hp: 1100 + extra * 320, boss: true }
       ],
       rewardEnergy: 2
     };
   }
 
-  let board = []; // 0:空, 1:岩, 2:封鎖壁, 3:レーザー砲
+  let board = [];
   let currentPath = [];
-  let selectedTool = "WALL"; // "WALL" | "LASER"
+  let selectedTool = "WALL";
   let isWaveRunning = false;
   let waveTimer = null;
   let coreHp = 3;
@@ -747,6 +928,41 @@
       osc.start();
       osc.stop(audioCtx.currentTime + duration);
     } catch (e) {}
+  }
+
+  function openGuideScreen(fromTarget) {
+    guideReturnTarget = fromTarget;
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("gameScreen").classList.remove("active");
+    document.getElementById("guideScreen").classList.add("active");
+    window.scrollTo(0, 0);
+
+    const actionBtn = document.getElementById("guideActionBtn");
+    actionBtn.textContent = fromTarget === "GAME"
+      ? "ゲーム画面に戻る"
+      : "理解してゲームを始める";
+  }
+
+  function closeGuideScreen() {
+    localStorage.setItem(GUIDE_SEEN_KEY, "1");
+    document.getElementById("guideScreen").classList.remove("active");
+    if (guideReturnTarget === "GAME") {
+      document.getElementById("gameScreen").classList.add("active");
+    } else {
+      document.getElementById("startScreen").classList.remove("hidden");
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function startFromGuide() {
+    localStorage.setItem(GUIDE_SEEN_KEY, "1");
+    document.getElementById("guideScreen").classList.remove("active");
+    if (guideReturnTarget === "GAME") {
+      document.getElementById("gameScreen").classList.add("active");
+    } else {
+      launchGameBoard();
+    }
+    window.scrollTo(0, 0);
   }
 
   function updateGlobalUI() {
@@ -785,7 +1001,6 @@
     updateBoardStats();
   }
 
-  // BFSで侵入口からコアまでの最短経路を探索（封鎖壁=2 と 岩=1 は通行不可、レーザー=3 は通行可）
   function findShortestPath() {
     const visited = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
     const parent = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
@@ -879,7 +1094,6 @@
     const spec = getStageSpec(saveData.stage);
     const current = board[r][c];
 
-    // すでに何か置かれていれば撤去
     if (current === 2 || current === 3) {
       board[r][c] = 0;
       currentPath = findShortestPath() || [];
@@ -894,7 +1108,6 @@
         playTone(180, "sawtooth", 0.12, 0.1);
         return;
       }
-      // 仮置きして経路が残るかチェック（完全封鎖は不可）
       board[r][c] = 2;
       const testPath = findShortestPath();
       if (!testPath) {
@@ -951,7 +1164,6 @@
           cell.innerHTML = `<span style="font-size:11px;color:#fbbf24;">・</span>`;
         }
 
-        // このマスにいる敵を描画
         const enemyHere = activeEnemies.find(e => e.r === r && e.c === c);
         if (enemyHere) {
           const badge = document.createElement("div");
@@ -1019,12 +1231,10 @@
   function stepWaveTick() {
     tickCount++;
 
-    // 1. 敵を1マス前進
     for (let i = activeEnemies.length - 1; i >= 0; i--) {
       const e = activeEnemies[i];
       e.stepIdx++;
       if (e.stepIdx >= currentPath.length) {
-        // コア到達
         coreHp--;
         activeEnemies.splice(i, 1);
         playTone(140, "sawtooth", 0.25, 0.16);
@@ -1041,7 +1251,6 @@
       }
     }
 
-    // 2. 2ティックごとに新しい敵をスポーン
     if (spawnQueue.length > 0 && tickCount % 2 === 1) {
       const nextE = spawnQueue.shift();
       activeEnemies.push({
@@ -1054,7 +1263,6 @@
       });
     }
 
-    // 3. レーザー砲台（周囲8マス＋同マス）から攻撃
     const dmgPerLaser = getLaserDamage();
     const lasers = [];
     for (let r = 0; r < ROWS; r++) {
@@ -1065,7 +1273,6 @@
 
     let hitSoundPlayed = false;
     lasers.forEach(lz => {
-      // 射程内（チェビシェフ距離1以内）で一番ゴールに近い敵を攻撃
       let target = null;
       for (const e of activeEnemies) {
         if (Math.abs(e.r - lz.r) <= 1 && Math.abs(e.c - lz.c) <= 1) {
@@ -1083,13 +1290,11 @@
       }
     });
 
-    // 撃破された敵を除去
     activeEnemies = activeEnemies.filter(e => e.hp > 0);
 
     renderBoard();
     updateBoardStats();
 
-    // 4. 全滅判定
     if (spawnQueue.length === 0 && activeEnemies.length === 0) {
       stopWave();
       handleStageClear();
@@ -1110,7 +1315,7 @@
       retryBtn.textContent = "エネルギー0（チャージで再開）";
       retryBtn.onclick = openChargeModalFromFail;
     } else {
-      retryBtn.textContent = `⚡1消費して配置を組み直す（残⚡${saveData.energy}）`;
+      retryBtn.textContent = `配置を組み直す（残⚡${saveData.energy}）`;
       retryBtn.onclick = retryStage;
     }
 
@@ -1156,8 +1361,18 @@
   }
 
   function startGame() {
+    if (localStorage.getItem(GUIDE_SEEN_KEY) !== "1") {
+      openGuideScreen("FIRST_START");
+      return;
+    }
+    launchGameBoard();
+  }
+
+  function launchGameBoard() {
     document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("guideScreen").classList.remove("active");
     document.getElementById("gameScreen").classList.add("active");
+    window.scrollTo(0, 0);
     initStageBoard();
   }
 
@@ -1166,7 +1381,9 @@
     closeAllModals();
     updateGlobalUI();
     document.getElementById("gameScreen").classList.remove("active");
+    document.getElementById("guideScreen").classList.remove("active");
     document.getElementById("startScreen").classList.remove("hidden");
+    window.scrollTo(0, 0);
   }
 
   function closeAllModals() {
@@ -1175,7 +1392,6 @@
     document.getElementById("clearModal").classList.remove("show");
   }
 
-  /* 110円チャージ処理 */
   function openChargeModal(customMsg = null) {
     document.getElementById("chargeModalSub").innerHTML =
       customMsg || "高難度ステージ突破用のエネルギー＆火力ブースト！";
