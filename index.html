@@ -527,7 +527,7 @@
     <div class="wallet-banner">
       <div>
         <div class="wallet-label">保有チップ残高</div>
-        <div class="wallet-amount"><span id="titleChips">500</span> 枚</div>
+        <div class="wallet-amount"><span id="titleChips">300</span> 枚</div>
       </div>
       <button class="btn-mini-charge" onclick="openChargeModal()">＋ 100円チャージ</button>
     </div>
@@ -544,7 +544,7 @@
     </div>
 
     <div class="rule-box">
-      ・手持ちチップから<strong>BET額（100〜ALL IN）</strong>を賭けて勝負<br>
+      ・手持ちチップ（初期300枚）から<strong>BET額</strong>を賭けて勝負<br>
       ・AIヒントは<strong>約70%が真実、残りはブラフ（罠）</strong><br>
       ・低確率で<strong>⚡5倍・👑10倍</strong>の爆発発生<br>
       ・<strong>「利確して降りる」</strong>までポットは幻、外せば全没収
@@ -556,7 +556,7 @@
   <main class="game-screen" id="gameScreen">
     <div class="header">
       <div class="chip-box">
-        <div class="chip-val">🪙 <span id="headerChips">500</span> 枚</div>
+        <div class="chip-val">🪙 <span id="headerChips">300</span> 枚</div>
         <button class="btn-top-charge" onclick="openChargeModal()">＋100円</button>
       </div>
       <div class="best-score">MAX POT: <span id="bestScore">0</span></div>
@@ -677,12 +677,14 @@
   // 完了時リダイレクト先：https://kauokazu0018-svg.github.io/doubleorzero/?charge=1000
   const STRIPE_CHARGE_100_URL = "";
   const CHARGE_100_AMOUNT = 1000;
+  const INITIAL_CHIPS = 300;
+  const CHIP_STORAGE_KEY = "doz_chips_v2";
 
-  if (localStorage.getItem("doz_chips_v1") === null) {
-    localStorage.setItem("doz_chips_v1", "500");
+  if (localStorage.getItem(CHIP_STORAGE_KEY) === null) {
+    localStorage.setItem(CHIP_STORAGE_KEY, String(INITIAL_CHIPS));
   }
 
-  let chips = Number(localStorage.getItem("doz_chips_v1") || 0);
+  let chips = Number(localStorage.getItem(CHIP_STORAGE_KEY) || INITIAL_CHIPS);
   let selectedBetMode = 100;
   let streak = 0;
   let pot = 0;
@@ -703,7 +705,7 @@
   let winHistory = [];
 
   function saveChips() {
-    localStorage.setItem("doz_chips_v1", String(chips));
+    localStorage.setItem(CHIP_STORAGE_KEY, String(chips));
     updateWalletUI();
   }
 
