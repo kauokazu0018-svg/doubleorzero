@@ -3,23 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ROUTE LOCK DEFENSE</title>
+<title>ちいさな鍛冶屋と魔物の塔（試作版）</title>
 <style>
   :root {
-    --bg: #070b14;
-    --panel: #111827;
-    --panel-light: #1e293b;
+    --bg: #0c101b;
+    --panel: #161e31;
+    --panel-2: #1e293b;
     --accent: #38bdf8;
     --gold: #fbbf24;
     --danger: #ef4444;
+    --fire: #f97316;
     --success: #22c55e;
     --purple: #a855f7;
     --text: #f8fafc;
     --muted: #94a3b8;
+    --border: #334155;
   }
   * {
     box-sizing: border-box;
-    user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
   html, body {
@@ -27,1440 +28,1374 @@
     padding: 0;
     width: 100%;
     min-height: 100%;
-    background: radial-gradient(circle at top, #172554 0%, var(--bg) 72%);
+    background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 72%);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
     overflow-x: hidden;
-    overflow-y: auto;
   }
   body {
     display: flex;
     justify-content: center;
-    align-items: flex-start;
-    padding: 8px 10px calc(24px + env(safe-area-inset-bottom));
+    padding: 8px 10px 84px;
   }
-
   .app {
     width: 100%;
     max-width: 420px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
 
-  /* タイトル画面 */
-  .start-screen {
-    margin: 12px 0;
-    background: rgba(17, 24, 39, 0.96);
-    border: 1px solid #334155;
-    border-radius: 24px;
-    padding: 20px 16px;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+  /* 上部ヘッダー・素材バー */
+  .top-header {
+    background: rgba(22, 30, 49, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
   }
-  .badge {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: rgba(56, 189, 248, 0.16);
-    color: #7dd3fc;
-    border: 1px solid rgba(56, 189, 248, 0.35);
+  .game-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .floor-badge {
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.2px;
-    margin-bottom: 8px;
+    color: var(--gold);
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
-  .game-logo {
-    font-size: 30px;
-    font-weight: 900;
-    line-height: 1.1;
-    margin: 0 0 12px;
-    background: linear-gradient(90deg, #38bdf8, #a855f7, #fbbf24);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  .wallet-banner {
-    background: linear-gradient(135deg, #1e293b, #0f172a);
+  .btn-reset-save {
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #0f172a;
     border: 1px solid #475569;
-    border-radius: 16px;
-    padding: 11px 14px;
-    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .mat-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 7px 6px;
+    text-align: center;
+  }
+  .mat-item-name {
+    font-size: 9.5px;
+    color: var(--muted);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mat-item-val {
+    font-size: 13px;
+    font-weight: 900;
+    color: #f8fafc;
+    margin-top: 1px;
+  }
+  .mat-item-val.fire-ore { color: #fb923c; }
+  .mat-item-val.fang { color: #fde047; }
+
+  /* カード・パネル共通 */
+  .card {
+    background: rgba(22, 30, 49, 0.95);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 13px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+    margin: 0 0 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-  .wallet-label { font-size: 11px; color: var(--muted); font-weight: 700; text-align: left; }
-  .wallet-amount { font-size: 20px; font-weight: 900; color: var(--gold); text-align: left; }
-  .btn-mini-charge {
-    width: auto;
-    padding: 8px 12px;
-    border-radius: 11px;
-    background: linear-gradient(90deg, #f59e0b, #ef4444);
-    color: #fff;
-    font-size: 11.5px;
-    font-weight: 900;
+  .sub-text {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin: 0;
   }
 
-  .stats-grid {
+  /* ホーム画面 */
+  .shop-stage {
+    background: linear-gradient(160deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .duo-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 6px 0 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    margin-bottom: 10px;
+  }
+  .char-box {
+    text-align: center;
+  }
+  .char-emoji {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+  .char-label {
+    font-size: 11px;
+    font-weight: 800;
+    color: #e2e8f0;
+    margin-top: 3px;
+  }
+  .equip-summary {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 10px;
+    font-size: 11.5px;
   }
-  .stat-card {
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid #1e293b;
-    border-radius: 14px;
+  .equip-pill {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid #334155;
+    border-radius: 11px;
     padding: 8px;
   }
-  .stat-label { font-size: 10.5px; color: var(--muted); font-weight: 700; }
-  .stat-val { font-size: 15px; font-weight: 900; margin-top: 2px; color: var(--accent); }
+  .equip-pill-k { color: var(--muted); font-size: 10px; font-weight: 700; }
+  .equip-pill-v { color: var(--accent); font-weight: 900; margin-top: 2px; }
 
-  .summary-card {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #1e293b;
-    border-radius: 16px;
-    padding: 10px 12px;
+  .expedition-banner {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 11px;
     margin-bottom: 10px;
-    font-size: 12px;
-    line-height: 1.5;
-    color: #cbd5e1;
-    text-align: left;
   }
-  .summary-card strong { color: var(--gold); }
-
-  .btn-howto {
-    background: rgba(56, 189, 248, 0.16);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    color: #7dd3fc;
-    font-size: 13px;
+  .exp-status-title {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .exp-status-desc {
+    font-size: 11.5px;
+    color: #cbd5e1;
+    line-height: 1.45;
     margin-bottom: 8px;
   }
 
-  /* 遊び方・説明画面 */
-  .guide-screen {
-    display: none;
-    margin: 8px 0;
-    background: rgba(17, 24, 39, 0.98);
-    border: 1px solid #334155;
-    border-radius: 24px;
-    padding: 16px 14px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
-  }
-  .guide-screen.active { display: block; }
-  .guide-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid #1e293b;
-  }
-  .guide-title {
-    font-size: 17px;
-    font-weight: 900;
-    color: #fff;
-  }
-  .btn-close-guide {
-    width: auto;
-    padding: 6px 11px;
-    border-radius: 10px;
-    background: #1e293b;
-    border: 1px solid #475569;
-    color: #cbd5e1;
-    font-size: 11.5px;
-  }
-
-  .guide-section {
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid #1e293b;
-    border-radius: 14px;
-    padding: 10px 11px;
-    margin-bottom: 9px;
-    text-align: left;
-  }
-  .guide-sec-title {
-    font-size: 12.5px;
-    font-weight: 900;
-    color: var(--accent);
-    margin-bottom: 5px;
-  }
-  .guide-sec-title.gold { color: var(--gold); }
-  .guide-sec-title.red { color: #fca5a5; }
-
-  .step-list {
-    margin: 0;
-    padding-left: 18px;
-    font-size: 12px;
-    line-height: 1.5;
-    color: #e2e8f0;
-  }
-  .step-list li { margin-bottom: 4px; }
-  .step-list strong { color: var(--gold); }
-
-  .mini-diagram {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-    background: #090d16;
-    border: 1px solid #334155;
-    border-radius: 10px;
-    padding: 6px;
-    margin: 8px 0 4px;
-    text-align: center;
-    font-size: 10.5px;
-    font-weight: 800;
-  }
-  .diag-cell {
-    background: #1e293b;
-    border-radius: 6px;
-    padding: 4px 2px;
-    color: #94a3b8;
-  }
-  .diag-cell.s { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
-  .diag-cell.c { background: rgba(56, 189, 248, 0.25); color: #7dd3fc; }
-  .diag-cell.w { background: #1d4ed8; color: #fff; }
-  .diag-cell.l { background: #7e22ce; color: #f3e8ff; }
-  .diag-cell.p { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
-
-  .guide-note {
-    font-size: 11.5px;
-    line-height: 1.5;
-    color: #cbd5e1;
-    margin: 0;
-  }
-  .guide-note strong { color: var(--gold); }
-
-  /* ゲーム画面（下部ボタンが確実に画面内に収まる高さ設計） */
-  .game-screen {
-    display: none;
-    flex-direction: column;
-    gap: 5px;
-    width: 100%;
-  }
-  .game-screen.active { display: flex; }
-  .hidden { display: none !important; }
-
-  .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid #1e293b;
-    border-radius: 12px;
-    padding: 5px 9px;
-  }
-  .header-left {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .btn-help-icon {
-    width: auto;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: rgba(56, 189, 248, 0.18);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    color: #7dd3fc;
-    font-size: 11px;
-    font-weight: 900;
-  }
-  .stage-pill {
-    font-size: 12.5px;
-    font-weight: 900;
-    color: #fff;
-  }
-  .stage-pill span { color: var(--accent); }
-  .energy-box {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .energy-val {
-    font-size: 13.5px;
-    font-weight: 900;
-    color: var(--gold);
-  }
-  .btn-top-charge {
-    width: auto;
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: rgba(251, 191, 36, 0.18);
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    color: var(--gold);
-    font-size: 10.5px;
-    font-weight: 800;
-  }
-
-  /* ステータス＆強化バー */
-  .status-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-  }
-  .mini-stat {
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid #1e293b;
-    border-radius: 10px;
-    padding: 4px 5px;
-    text-align: center;
-  }
-  .mini-label { font-size: 9.5px; color: var(--muted); font-weight: 700; }
-  .mini-num { font-size: 12.5px; font-weight: 900; margin-top: 1px; }
-  .mini-num.hp { color: #4ade80; }
-  .mini-num.wall { color: #38bdf8; }
-  .mini-num.atk { color: #f472b6; }
-
-  /* パズル盤面（高さをコンパクトに抑えて下部操作欄を常に表示） */
-  .board-wrap {
-    position: relative;
-    background: rgba(15, 23, 42, 0.95);
-    border: 1.5px solid #334155;
-    border-radius: 15px;
-    padding: 6px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
-  }
-  .board-guide {
-    display: flex;
-    justify-content: space-between;
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--muted);
-    margin-bottom: 4px;
-    padding: 0 3px;
-  }
-  .grid-board {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-    width: 100%;
-    max-width: 310px;
-    margin: 0 auto;
-    aspect-ratio: 5 / 5.4;
-  }
-  .cell {
-    position: relative;
-    background: #1e293b;
-    border: 1.5px solid #334155;
-    border-radius: 9px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
-    transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
-  }
-  .cell:active { transform: scale(0.93); }
-  .cell.spawn {
-    background: rgba(239, 68, 68, 0.18);
-    border-color: rgba(239, 68, 68, 0.55);
-  }
-  .cell.core {
-    background: rgba(56, 189, 248, 0.2);
-    border-color: var(--accent);
-    box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.35);
-  }
-  .cell.wall {
-    background: linear-gradient(145deg, #0284c7, #1d4ed8);
-    border-color: #93c5fd;
-  }
-  .cell.laser {
-    background: linear-gradient(145deg, #7e22ce, #a855f7);
-    border-color: #e9d5ff;
-  }
-  .cell.path-preview {
-    background: rgba(251, 191, 36, 0.14);
-    border-color: rgba(251, 191, 36, 0.45);
-  }
-  .cell.rock {
-    background: #0f172a;
-    border-color: #1e293b;
-    cursor: not-allowed;
-    opacity: 0.75;
-  }
-  .cell-sub {
-    font-size: 8px;
-    font-weight: 800;
-    margin-top: 1px;
-    color: #e2e8f0;
-  }
-  .enemy-badge {
-    position: absolute;
-    inset: 2px;
-    border-radius: 7px;
-    background: rgba(220, 38, 38, 0.94);
-    border: 1.5px solid #fca5a5;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 3;
-  }
-  .enemy-badge.boss {
-    background: linear-gradient(145deg, #991b1b, #581c87);
-    border-color: #fbbf24;
-  }
-  .enemy-icon { font-size: 14px; line-height: 1; }
-  .enemy-hp { font-size: 8.5px; font-weight: 900; color: #fff; margin-top: 1px; }
-
-  /* 設置ツール切替＆操作ボタン（押しやすいサイズとZ-index確保） */
-  .tool-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    position: relative;
-    z-index: 5;
-  }
-  .tool-btn {
-    padding: 9px 6px;
-    border-radius: 11px;
-    background: #1e293b;
-    border: 1.5px solid #334155;
-    color: #cbd5e1;
-    font-size: 11.5px;
-    font-weight: 800;
-  }
-  .tool-btn.active {
-    background: rgba(56, 189, 248, 0.22);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .tool-btn.laser-mode.active {
-    background: rgba(168, 85, 247, 0.26);
-    border-color: #c084fc;
-    color: #f3e8ff;
-  }
-
-  .controls {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    position: relative;
-    z-index: 5;
-    padding-bottom: 4px;
-  }
+  /* ボタン類 */
   button {
-    width: 100%;
-    padding: 10px 12px;
+    font-family: inherit;
     border: none;
-    border-radius: 12px;
-    font-size: 13.5px;
-    font-weight: 800;
     cursor: pointer;
     touch-action: manipulation;
-    transition: transform 0.1s ease, opacity 0.2s ease;
+    transition: transform 0.08s ease, opacity 0.15s ease;
   }
-  button:active { transform: scale(0.98); }
+  button:active:not(:disabled) { transform: scale(0.97); }
+  button:disabled { opacity: 0.42; cursor: not-allowed; }
 
-  .btn-start {
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    border-radius: 13px;
     background: linear-gradient(90deg, #0284c7, #6366f1);
     color: #fff;
-    font-size: 15px;
-    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
+    font-size: 13.5px;
+    font-weight: 900;
   }
-  .btn-wave {
-    background: linear-gradient(90deg, #ef4444, #f59e0b);
+  .btn-battle {
+    width: 100%;
+    padding: 13px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #ef4444, #f97316);
     color: #fff;
-    font-size: 14px;
-    padding: 12px;
-    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.4);
+    font-size: 14.5px;
+    font-weight: 900;
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
   }
-  .btn-wave:disabled {
+  .btn-gold {
+    width: 100%;
+    padding: 11px;
+    border-radius: 12px;
+    background: var(--gold);
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .btn-sub {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
     background: #1e293b;
-    color: #64748b;
-    box-shadow: none;
-    cursor: not-allowed;
+    border: 1px solid #475569;
+    color: #e2e8f0;
+    font-size: 12px;
+    font-weight: 800;
   }
-  .upgrade-row {
+  .btn-shop-test {
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.55);
+    color: #f3e8ff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  /* 鍛冶屋リスト */
+  .item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gear-card {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 11px;
+  }
+  .gear-card.locked {
+    opacity: 0.65;
+    border-style: dashed;
+  }
+  .gear-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .gear-name {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .tag {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .tag-equipped {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+  }
+  .tag-fire {
+    background: rgba(249, 115, 22, 0.22);
+    color: #fdba74;
+    border: 1px solid rgba(249, 115, 22, 0.45);
+  }
+  .tag-lock {
+    background: rgba(148, 163, 184, 0.18);
+    color: #cbd5e1;
+  }
+  .gear-stat {
+    font-size: 11.5px;
+    color: var(--accent);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .gear-cost {
+    font-size: 11px;
+    color: #cbd5e1;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .btn-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
   }
-  .btn-upg {
-    background: rgba(251, 191, 36, 0.16);
-    border: 1px solid rgba(251, 191, 36, 0.45);
-    color: var(--gold);
-    font-size: 11px;
-    padding: 9px 6px;
-  }
-  .btn-upg:disabled {
-    background: #1e293b;
-    border-color: #334155;
-    color: #64748b;
-    cursor: not-allowed;
-  }
-  .share-row { display: flex; gap: 8px; }
-  .btn-x {
-    background: #0f172a;
-    border: 1px solid #475569;
-    color: #fff;
-    font-size: 11.5px;
+  .btn-sm {
     padding: 8px;
-  }
-  .btn-line {
-    background: #16a34a;
-    color: #fff;
+    border-radius: 10px;
     font-size: 11.5px;
-    padding: 8px;
+    font-weight: 800;
   }
 
-  /* モーダル */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(7, 11, 20, 0.92);
-    backdrop-filter: blur(8px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    z-index: 30;
-    text-align: center;
-  }
-  .overlay.show { display: flex; }
-  .modal-box {
-    background: var(--panel);
+  /* 遠征カード */
+  .exp-card {
+    background: rgba(15, 23, 42, 0.92);
     border: 1px solid #334155;
-    border-radius: 24px;
-    padding: 20px 16px;
+    border-radius: 14px;
+    padding: 11px;
+  }
+  .exp-card.locked {
+    opacity: 0.58;
+  }
+  .exp-title {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 3px;
+  }
+  .exp-meta {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .exp-rewards {
+    font-size: 11.5px;
+    color: #e2e8f0;
+    margin-bottom: 8px;
+  }
+
+  /* 塔・戦闘画面 */
+  .floor-selector {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .floor-btn {
+    padding: 8px 4px;
+    border-radius: 10px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 900;
+  }
+  .floor-btn.active {
+    background: rgba(239, 68, 68, 0.25);
+    border-color: #f87171;
+    color: #fff;
+  }
+  .boss-box {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 11px;
+    margin-bottom: 10px;
+  }
+  .boss-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .boss-name {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #fca5a5;
+  }
+  .boss-hp-txt {
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .hp-bar-bg {
     width: 100%;
-    max-width: 380px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    height: 10px;
+    background: #090d16;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    margin-bottom: 7px;
   }
-  .modal-title.crash { color: var(--danger); font-size: 25px; font-weight: 900; margin: 0 0 6px; }
-  .modal-title.win { color: var(--gold); font-size: 24px; font-weight: 900; margin: 0 0 6px; }
-  .modal-title.shop { color: var(--gold); font-size: 21px; font-weight: 900; margin: 0 0 6px; }
-  .modal-sub { font-size: 13.5px; color: #cbd5e1; margin-bottom: 12px; line-height: 1.5; }
-  .modal-sub strong { color: var(--gold); font-size: 19px; }
-
-  .charge-card {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(168, 85, 247, 0.2));
-    border: 2px solid var(--gold);
-    border-radius: 16px;
-    padding: 14px 12px;
-    margin-bottom: 12px;
+  .hp-bar-fill {
+    height: 100%;
+    width: 100%;
+    transition: width 0.2s ease;
   }
-  .charge-chips { font-size: 21px; font-weight: 900; color: var(--gold); }
-  .charge-desc { font-size: 12px; color: #e2e8f0; margin-top: 4px; margin-bottom: 12px; line-height: 1.45; }
+  .hp-boss { background: linear-gradient(90deg, #ef4444, #f97316); }
+  .hp-hero { background: linear-gradient(90deg, #22c55e, #38bdf8); }
 
-  .wall-notice {
-    background: rgba(239, 68, 68, 0.14);
-    border: 1px solid rgba(239, 68, 68, 0.35);
+  .battle-log {
+    background: #090d16;
+    border: 1px solid #1e293b;
     border-radius: 12px;
     padding: 9px;
-    font-size: 11.5px;
-    color: #fca5a5;
-    margin-bottom: 12px;
-    line-height: 1.45;
+    height: 128px;
+    overflow-y: auto;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #cbd5e1;
+    margin-bottom: 10px;
   }
-  .btn-retry { background: #1e293b; color: #e2e8f0; margin-top: 8px; }
-  .btn-ghost {
-    background: transparent;
-    border: 1px solid #334155;
-    color: var(--muted);
-    margin-top: 8px;
-    font-size: 12.5px;
-    padding: 9px;
+  .result-panel {
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.55;
   }
+  .result-panel.win {
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    color: #dcfce7;
+  }
+  .result-panel.lose {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    color: #fee2e2;
+  }
+
+  /* 試作テスト用パックカード */
+  .test-pack {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #475569;
+    border-radius: 14px;
+    padding: 11px;
+    margin-bottom: 8px;
+  }
+
+  /* 下部固定タブ */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(12, 16, 27, 0.97);
+    border-top: 1px solid #334155;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    z-index: 20;
+  }
+  .nav-inner {
+    width: 100%;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .nav-btn {
+    padding: 8px 4px;
+    border-radius: 11px;
+    background: #161e31;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 900;
+  }
+  .nav-btn.active {
+    background: rgba(56, 189, 248, 0.22);
+    border: 1px solid var(--accent);
+    color: #fff;
+  }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- タイトル画面 -->
-  <section class="start-screen" id="startScreen">
-    <div class="badge">TACTICAL ROUTE PUZZLE &amp; DEFENSE</div>
-    <h1 class="game-logo">ROUTE LOCK<br>DEFENSE</h1>
-
-    <div class="wallet-banner">
-      <div>
-        <div class="wallet-label">エネルギー残高（初期10） ／ 火力Lv</div>
-        <div class="wallet-amount">⚡ <span id="titleEnergy">10</span> ／ Lv.<span id="titlePowerLv">1</span></div>
-      </div>
-      <button class="btn-mini-charge" onclick="openChargeModal()">＋ 110円チャージ</button>
+  <!-- ヘッダー -->
+  <header class="top-header">
+    <div>
+      <div class="game-title">⚒️ ちいさな鍛冶屋と魔物の塔</div>
+      <div style="font-size:10px;color:var(--muted);">縦画面ソロRPG・試作版（1〜5階）</div>
     </div>
-
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">現在の到達ステージ</div>
-        <div class="stat-val" id="titleStageText">STAGE 1</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">無料突破ライン</div>
-        <div class="stat-val" style="color:#fbbf24;">STAGE 1〜3</div>
-      </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <span class="floor-badge" id="headerMaxFloor">到達: 1階</span>
+      <button type="button" class="btn-reset-save" onclick="resetSave()">初期化</button>
     </div>
+  </header>
 
-    <div class="summary-card">
-      <strong>封鎖壁</strong>と<strong>レーザー砲</strong>をマスに置き、敵の進行ルートを遠回りさせてコアを守る頭脳防衛パズルです。
+  <!-- 所持素材バー -->
+  <section class="mat-bar">
+    <div>
+      <div class="mat-item-name">鉄くず</div>
+      <div class="mat-item-val" id="matScrap">4</div>
     </div>
-
-    <button class="btn-howto" onclick="openGuideScreen('TITLE')">📖 遊び方・ルール説明を見る</button>
-    <button class="btn-start" onclick="startGame()">防衛ミッション開始（STAGE <span id="startStageNum">1</span>）</button>
+    <div>
+      <div class="mat-item-name">銅の欠片</div>
+      <div class="mat-item-val" id="matCopper">2</div>
+    </div>
+    <div>
+      <div class="mat-item-name">魔導石</div>
+      <div class="mat-item-val" id="matMana">2</div>
+    </div>
+    <div>
+      <div class="mat-item-name">耐火鉱石</div>
+      <div class="mat-item-val fire-ore" id="matFireOre">2</div>
+    </div>
+    <div>
+      <div class="mat-item-name">火竜の牙</div>
+      <div class="mat-item-val fang" id="matFang">0</div>
+    </div>
   </section>
 
-  <!-- 遊び方・ルール説明画面 -->
-  <section class="guide-screen" id="guideScreen">
-    <div class="guide-header">
-      <div class="guide-title">📖 遊び方・ルール説明</div>
-      <button class="btn-close-guide" onclick="closeGuideScreen()">✕ 閉じる</button>
+  <!-- 1. ホームタブ -->
+  <section class="tab-pane active" id="tab-home">
+    <div class="card">
+      <div class="shop-stage">
+        <div class="duo-row">
+          <div class="char-box">
+            <div class="char-emoji">🧔🏽‍♂️</div>
+            <div class="char-label">鍛冶屋店主</div>
+          </div>
+          <div style="font-size:12px;color:var(--muted);font-weight:800;">⚒️ 装備作成 ▶</div>
+          <div class="char-box">
+            <div class="char-emoji">🛡️</div>
+            <div class="char-label">遠征・塔の冒険者</div>
+          </div>
+        </div>
+        <div class="equip-summary">
+          <div class="equip-pill">
+            <div class="equip-pill-k">現在の武器</div>
+            <div class="equip-pill-v" id="homeWeaponText">見習いの剣 Lv.1</div>
+          </div>
+          <div class="equip-pill">
+            <div class="equip-pill-k">現在の盾</div>
+            <div class="equip-pill-v" id="homeShieldText">木の盾 Lv.1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="expedition-banner">
+        <div class="exp-status-title" id="homeExpTitle">遠征状況を確認中…</div>
+        <div class="exp-status-desc" id="homeExpDesc"></div>
+        <div id="homeExpActionArea"></div>
+      </div>
+
+      <button type="button" class="btn-battle" id="homeBattleBtn" onclick="goBattleTab()">
+        ⚔️ 魔物の塔（1階）へ挑戦する
+      </button>
     </div>
 
-    <div class="guide-section">
-      <div class="guide-sec-title">1. ゲームの目的と流れ</div>
-      <ol class="step-list">
-        <li>上の侵入口（👾）から下の防衛コア（💎）へ進む敵を、<strong>コア到達前に全滅</strong>させるとクリアです。</li>
-        <li>マスをタップして <strong>🧱封鎖壁</strong> と <strong>⚡レーザー砲台</strong> を配置します。</li>
-        <li>配置が決まったら<strong>「🚨 防衛開始」</strong>をタップして敵ウェーブを迎撃します。</li>
-      </ol>
-    </div>
-
-    <div class="guide-section">
-      <div class="guide-sec-title gold">2. 勝つためのパズル戦術（重要）</div>
-      <p class="guide-note">
-        ・敵の進路を<strong>完全に塞いで0本にすることはできません</strong>。<br>
-        ・封鎖壁でルートを<strong>ジグザグに遠回り</strong>させ、⚡レーザー砲台の周囲8マスを敵が何度も通るように組むと大ダメージを与えられます。
+    <div class="card" style="margin-top:8px;">
+      <div class="sec-title">🧪 試作確認用パック（決済なしテスト）</div>
+      <p class="sub-text" style="margin-bottom:8px;">
+        課金時の進行スピードを試すためのテストボタンです。
       </p>
-      <div class="mini-diagram">
-        <div class="diag-cell">・</div>
-        <div class="diag-cell">・</div>
-        <div class="diag-cell s">👾入口</div>
-        <div class="diag-cell">・</div>
-        <div class="diag-cell">・</div>
-
-        <div class="diag-cell">・</div>
-        <div class="diag-cell w">🧱壁</div>
-        <div class="diag-cell w">🧱壁</div>
-        <div class="diag-cell p">→経路</div>
-        <div class="diag-cell">・</div>
-
-        <div class="diag-cell">・</div>
-        <div class="diag-cell p">経路←</div>
-        <div class="diag-cell l">⚡砲台</div>
-        <div class="diag-cell p">経路↓</div>
-        <div class="diag-cell">・</div>
-
-        <div class="diag-cell">・</div>
-        <div class="diag-cell p">経路→</div>
-        <div class="diag-cell c">💎コア</div>
-        <div class="diag-cell">・</div>
-        <div class="diag-cell">・</div>
+      <div class="btn-row">
+        <button type="button" class="btn-shop-test" onclick="testBuyFireOrePack()">
+          160円素材パック風<br>（耐火鉱石 +4）
+        </button>
+        <button type="button" class="btn-shop-test" onclick="testBuyStarterPack()">
+          480円スターター風<br>（各素材+4・鉄の剣）
+        </button>
       </div>
     </div>
-
-    <div class="guide-section">
-      <div class="guide-sec-title red">3. エネルギー（初期10）とSTAGE 4以降の壁</div>
-      <p class="guide-note">
-        ・初期エネルギーは<strong>⚡10</strong>。出撃ごとに<strong>⚡1消費</strong>（火力強化は⚡2消費）。<br>
-        ・<strong>STAGE 1〜3</strong>は初期エネルギーと配置の工夫で無料クリア可能です。<br>
-        ・<strong>STAGE 4以降</strong>は超装甲ボスが登場するため、110円のオーバーチャージ（<strong>⚡エネルギー+8 ＆ 火力Lv+2</strong>）で強化して突破します。
-      </p>
-    </div>
-
-    <button class="btn-start" id="guideActionBtn" onclick="startFromGuide()">理解してゲームを始める</button>
   </section>
 
-  <!-- ゲーム画面 -->
-  <main class="game-screen" id="gameScreen">
-    <div class="header">
-      <div class="header-left">
-        <button class="btn-help-icon" onclick="openGuideScreen('GAME')">？説明</button>
-        <div class="stage-pill">STAGE <span id="stageNumText">1</span> <span id="stageSubTag" style="font-size:10px;color:#94a3b8;">(無料区間)</span></div>
+  <!-- 2. 鍛冶屋タブ -->
+  <section class="tab-pane" id="tab-forge">
+    <div class="card">
+      <div class="sec-title">
+        <span>⚒️ 鍛冶屋（作成・強化・装備）</span>
+        <span style="font-size:11px;color:var(--muted);">強化素材: 魔導石×2</span>
       </div>
-      <div class="energy-box">
-        <div class="energy-val">⚡ <span id="headerEnergy">10</span></div>
-        <button class="btn-top-charge" onclick="openChargeModal()">＋110円</button>
-      </div>
+      <div class="item-list" id="forgeList"></div>
     </div>
+  </section>
 
-    <div class="status-strip">
-      <div class="mini-stat">
-        <div class="mini-label">防衛コア耐久</div>
-        <div class="mini-num hp" id="coreHpText">3 / 3</div>
+  <!-- 3. 遠征タブ -->
+  <section class="tab-pane" id="tab-expedition">
+    <div class="card">
+      <div class="sec-title">
+        <span>🧭 遠征先（出発前に報酬・時間を確認）</span>
       </div>
-      <div class="mini-stat">
-        <div class="mini-label">残り設置ストック</div>
-        <div class="mini-num wall" id="wallStockText">壁6 / 砲2</div>
-      </div>
-      <div class="mini-stat">
-        <div class="mini-label">レーザー火力</div>
-        <div class="mini-num atk" id="laserPowerText">Lv.1 (25)</div>
-      </div>
+      <div id="activeExpeditionBox" class="expedition-banner" style="display:none;"></div>
+      <div class="item-list" id="expeditionList"></div>
     </div>
+  </section>
 
-    <div class="board-wrap">
-      <div class="board-guide">
-        <span>👾 侵入口（上）→ 💎 コア（下）</span>
-        <span id="routeLengthText">進行ルート: 5マス</span>
+  <!-- 4. 塔・自動戦闘タブ -->
+  <section class="tab-pane" id="tab-tower">
+    <div class="card">
+      <div class="sec-title">
+        <span>🗼 魔物の塔（約20秒オートバトル）</span>
+        <span style="font-size:11px;color:var(--gold);" id="towerEquipMini"></span>
       </div>
-      <div class="grid-board" id="gridBoard"></div>
-    </div>
 
-    <div class="tool-row">
-      <button type="button" class="tool-btn active" id="toolWallBtn" onclick="selectTool('WALL')">
-        🧱 封鎖壁 (残 6)
+      <div class="floor-selector" id="floorSelector"></div>
+
+      <div class="boss-box">
+        <div class="boss-header">
+          <div class="boss-name" id="bossTitleText">1階 森のゴブリン長</div>
+          <div class="boss-hp-txt" id="bossHpText">HP 220 / 220</div>
+        </div>
+        <div class="hp-bar-bg">
+          <div class="hp-bar-fill hp-boss" id="bossHpBar"></div>
+        </div>
+        <div style="font-size:11px;color:#cbd5e1;line-height:1.45;" id="bossDescText"></div>
+
+        <div style="margin-top:8px;border-top:1px solid #1e293b;padding-top:8px;">
+          <div class="boss-header" style="margin-bottom:4px;">
+            <div style="font-size:12px;font-weight:800;color:#86efac;">冒険者（回復薬: <span id="potionCountText">3</span>個）</div>
+            <div class="boss-hp-txt" id="heroHpText">HP 240 / 240</div>
+          </div>
+          <div class="hp-bar-bg" style="margin-bottom:0;">
+            <div class="hp-bar-fill hp-hero" id="heroHpBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-battle" id="startBattleBtn" onclick="runAutoBattle()">
+        ⚔️ この階に挑戦する（約20秒）
       </button>
-      <button type="button" class="tool-btn laser-mode" id="toolLaserBtn" onclick="selectTool('LASER')">
-        ⚡ レーザー砲 (残 2)
-      </button>
-    </div>
 
-    <div class="controls">
-      <button type="button" class="btn-wave" id="startWaveBtn" onclick="startWave()">
-        🚨 防衛開始（⚡1消費 ／ 残⚡10）
-      </button>
-      <div class="upgrade-row">
-        <button type="button" class="btn-upg" id="upgradePowerBtn" onclick="upgradePowerWithEnergy()">
-          🔥 火力強化 Lv.1→2 (⚡2)
-        </button>
-        <button type="button" class="btn-upg" id="resetBoardBtn" onclick="resetCurrentBoard()">
-          🔄 配置リセット
-        </button>
+      <div class="battle-log" id="battleLog">
+        挑戦する階を選んで「この階に挑戦する」を押してください。
       </div>
-      <div class="share-row">
-        <button type="button" class="btn-x" onclick="shareToX()">Xでシェア</button>
-        <button type="button" class="btn-line" onclick="shareToLine()">LINEで送る</button>
-      </div>
+
+      <div id="battleResultArea"></div>
     </div>
-  </main>
+  </section>
 
 </div>
 
-<!-- 110円チャージモーダル -->
-<div class="overlay" id="chargeModal">
-  <div class="modal-box">
-    <div class="modal-title shop">⚡ 110円オーバーチャージ</div>
-    <div class="modal-sub" id="chargeModalSub">
-      高難度ステージ突破用のエネルギー＆火力ブースト！
-    </div>
-
-    <div class="charge-card">
-      <div class="charge-chips">⚡エネルギー +8 ＆ 火力Lv +2</div>
-      <div class="charge-desc">1回110円（税込）でエネルギー補充＋レーザー攻撃力を即強化！</div>
-      <button type="button" class="btn-start" onclick="buyOvercharge110()">¥110 でチャージする</button>
-    </div>
-
-    <div style="font-size:11px;color:#94a3b8;" id="chargeStatusNote">
-      （決済URL未設定のためテスト即時チャージで動作中）
-    </div>
-    <button type="button" class="btn-ghost" onclick="closeChargeModal()">閉じる</button>
+<!-- 下部固定タブ -->
+<nav class="bottom-nav">
+  <div class="nav-inner">
+    <button type="button" class="nav-btn active" id="nav-home" onclick="switchTab('home')">🏠 ホーム</button>
+    <button type="button" class="nav-btn" id="nav-forge" onclick="switchTab('forge')">⚒️ 鍛冶屋</button>
+    <button type="button" class="nav-btn" id="nav-expedition" onclick="switchTab('expedition')">🧭 遠征</button>
+    <button type="button" class="nav-btn" id="nav-tower" onclick="switchTab('tower')">🗼 塔</button>
   </div>
-</div>
-
-<!-- ステージ失敗モーダル -->
-<div class="overlay" id="failModal">
-  <div class="modal-box">
-    <div class="modal-title crash">CORE BREACHED!</div>
-    <div class="modal-sub" id="failReasonText">
-      防衛コアが突破されました…！
-    </div>
-    <div class="wall-notice" id="failAdviceText">
-      敵の装甲が厚くなっています。ルートをジグザグに伸ばすか、オーバーチャージで火力を強化してください。
-    </div>
-    <button type="button" class="btn-start" onclick="openChargeModalFromFail()">
-      ⚡ 110円でエネルギー+8＆火力Lv+2強化
-    </button>
-    <button type="button" class="btn-retry" id="retryStageBtn" onclick="retryStage()">配置を組み直す</button>
-    <button type="button" class="btn-ghost" onclick="backToTitle()">タイトルへ戻る</button>
-  </div>
-</div>
-
-<!-- ステージクリアモーダル -->
-<div class="overlay" id="clearModal">
-  <div class="modal-box">
-    <div class="modal-title win" id="clearTitle">STAGE CLEAR!</div>
-    <div class="modal-sub" id="clearMessage">
-      防衛成功！次のステージへ進みます。
-    </div>
-    <div class="wall-notice" id="nextStageWarning" style="display:none;"></div>
-    <div class="share-row">
-      <button type="button" class="btn-x" onclick="shareToX()">Xで突破報告</button>
-      <button type="button" class="btn-line" onclick="shareToLine()">LINEで共有</button>
-    </div>
-    <button type="button" class="btn-start" id="nextStageBtn" onclick="goNextStage()">次のステージへ進む</button>
-    <button type="button" class="btn-ghost" onclick="backToTitle()">タイトルへ戻る</button>
-  </div>
-</div>
+</nav>
 
 <script>
-  // Stripe Payment Links の110円用URLを設定してください
-  // 完了時リダイレクト先：https://kauokazu0018-svg.github.io/doubleorzero/?charge=1
-  const STRIPE_CHARGE_110_URL = "";
+  const SAVE_KEY = "tiny_smith_tower_proto_v1";
 
-  const COLS = 5;
-  const ROWS = 6;
-  const SPAWN = { r: 0, c: 2 };
-  const CORE = { r: 5, c: 2 };
-  const INITIAL_ENERGY = 10;
-
-  const STORAGE_KEY = "rld_save_v2";
-  const GUIDE_SEEN_KEY = "rld_guide_seen_v1";
-  const defaultSave = {
-    stage: 1,
-    energy: INITIAL_ENERGY,
-    powerLv: 1
-  };
-
-  let saveData = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || { ...defaultSave };
-  let guideReturnTarget = "TITLE";
-
-  const STAGES = [
+  const FLOORS = [
     {
-      num: 1,
-      label: "無料区間",
-      walls: 6,
-      lasers: 2,
-      rocks: [{ r: 2, c: 1 }, { r: 3, c: 3 }],
-      enemies: [
-        { icon: "👾", hp: 45, boss: false },
-        { icon: "👾", hp: 45, boss: false },
-        { icon: "👾", hp: 60, boss: false }
-      ],
-      rewardEnergy: 1
+      floor: 1,
+      name: "森のゴブリン長",
+      hp: 220,
+      atk: 18,
+      breathAtk: 0,
+      breathInterval: 0,
+      feature: "入門ボス。初期装備や鉄の剣で突破可能。",
+      rewards: { scrap: 3, copper: 2, fireOre: 0, fang: 0 },
+      rewardText: "鉄くず×3、銅の欠片×2"
     },
     {
-      num: 2,
-      label: "無料区間",
-      walls: 7,
-      lasers: 2,
-      rocks: [{ r: 1, c: 2 }, { r: 3, c: 1 }, { r: 4, c: 3 }],
-      enemies: [
-        { icon: "👾", hp: 65, boss: false },
-        { icon: "🤖", hp: 85, boss: false },
-        { icon: "🤖", hp: 85, boss: false },
-        { icon: "👾", hp: 70, boss: false }
-      ],
-      rewardEnergy: 1
+      floor: 2,
+      name: "洞窟のストーンゴーレム",
+      hp: 340,
+      atk: 26,
+      breathAtk: 0,
+      breathInterval: 0,
+      feature: "重い物理打撃。鉄の剣や盾の強化があると安定。",
+      rewards: { scrap: 4, copper: 2, mana: 2, fireOre: 0, fang: 0 },
+      rewardText: "鉄くず×4、銅の欠片×2、魔導石×2"
     },
     {
-      num: 3,
-      label: "無料最終関門",
-      walls: 8,
-      lasers: 3,
-      rocks: [{ r: 2, c: 0 }, { r: 2, c: 4 }, { r: 4, c: 2 }],
-      enemies: [
-        { icon: "🤖", hp: 105, boss: false },
-        { icon: "🤖", hp: 115, boss: false },
-        { icon: "🦖", hp: 165, boss: true }
-      ],
-      rewardEnergy: 0
+      floor: 3,
+      name: "炎尾のサラマンダー",
+      hp: 460,
+      atk: 30,
+      breathAtk: 38,
+      breathInterval: 7,
+      feature: "7秒ごとに炎の尾撃を使用。ここから耐火鉱石が手に入る。",
+      rewards: { scrap: 2, mana: 2, fireOre: 4, fang: 0 },
+      rewardText: "耐火鉱石×4、魔導石×2、鉄くず×2"
     },
     {
-      num: 4,
-      label: "重装甲エリア",
-      walls: 8,
-      lasers: 3,
-      rocks: [{ r: 1, c: 1 }, { r: 3, c: 3 }, { r: 4, c: 1 }],
-      enemies: [
-        { icon: "🦖", hp: 340, boss: false },
-        { icon: "🦖", hp: 380, boss: false },
-        { icon: "🐉", hp: 560, boss: true }
-      ],
-      rewardEnergy: 1
+      floor: 4,
+      name: "黒鉄のガーディアン",
+      hp: 620,
+      atk: 36,
+      breathAtk: 0,
+      breathInterval: 0,
+      feature: "高HP・高物理攻撃。火竜戦前の実力試し。",
+      rewards: { scrap: 4, mana: 3, fireOre: 0, fang: 0 },
+      rewardText: "魔導石×3、鉄くず×4"
     },
     {
-      num: 5,
-      label: "超要塞エリア",
-      walls: 9,
-      lasers: 3,
-      rocks: [{ r: 1, c: 3 }, { r: 2, c: 1 }, { r: 4, c: 2 }],
-      enemies: [
-        { icon: "🐉", hp: 520, boss: false },
-        { icon: "🐉", hp: 600, boss: false },
-        { icon: "👑", hp: 880, boss: true }
-      ],
-      rewardEnergy: 2
+      floor: 5,
+      name: "火竜（イフリート・ドラゴ）",
+      hp: 820,
+      atk: 34,
+      breathAtk: 92,
+      breathInterval: 7,
+      feature: "7秒ごとに強力な「火のブレス（92）」を使用！耐火の盾（火40%軽減）が有効。",
+      rewards: { scrap: 3, fireOre: 3, fang: 1 },
+      rewardText: "火竜の牙×1、耐火鉱石×3、鉄くず×3"
     }
   ];
 
-  function getStageSpec(stageNum) {
-    if (stageNum <= STAGES.length) return STAGES[stageNum - 1];
-    const extra = stageNum - STAGES.length;
+  const EQUIP_DEFS = [
+    {
+      id: "apprentice_sword",
+      slot: "weapon",
+      name: "見習いの剣",
+      baseStat: 14,
+      lvBonus: 4,
+      fireAttr: false,
+      unlockedByDefault: true,
+      recipe: null,
+      desc: "初期装備の剣。まずは基礎を固める。"
+    },
+    {
+      id: "iron_sword",
+      slot: "weapon",
+      name: "鉄の剣",
+      baseStat: 28,
+      lvBonus: 6,
+      fireAttr: false,
+      unlockedByDefault: true,
+      recipe: { scrap: 5, copper: 2 },
+      desc: "序盤〜中盤の主力となる物理剣。"
+    },
+    {
+      id: "wyvern_fire_sword",
+      slot: "weapon",
+      name: "火竜の剣",
+      baseStat: 46,
+      lvBonus: 9,
+      fireAttr: true,
+      unlockedByDefault: false,
+      recipe: { fang: 1, fireOre: 4 },
+      desc: "【火属性】5階クリアでレシピ解放。次エリアの氷の敵に有効！"
+    },
+    {
+      id: "wood_shield",
+      slot: "shield",
+      name: "木の盾",
+      basePhysCut: 0.10,
+      lvPhysBonus: 0.04,
+      fireCut: 0,
+      unlockedByDefault: true,
+      recipe: null,
+      desc: "初期装備の盾。物理ダメージを10%軽減。"
+    },
+    {
+      id: "iron_shield",
+      slot: "shield",
+      name: "鉄壁の盾",
+      basePhysCut: 0.24,
+      lvPhysBonus: 0.05,
+      fireCut: 0,
+      unlockedByDefault: true,
+      recipe: { scrap: 6, copper: 3 },
+      desc: "物理ダメージを大きく抑える堅牢な盾。"
+    },
+    {
+      id: "fire_shield",
+      slot: "shield",
+      name: "耐火の盾",
+      basePhysCut: 0.16,
+      lvPhysBonus: 0.04,
+      fireCut: 0.40,
+      unlockedByDefault: true,
+      recipe: { fireOre: 10, scrap: 3 },
+      desc: "【火ダメージ40%軽減】5階「火竜」の火のブレス対策に必須級！"
+    }
+  ];
+
+  // 遠征先3か所（所要時間は試作で待ちやすいよう30分表記＋秒数倍率調整も可能）
+  const EXPEDITIONS = [
+    {
+      id: "ruined_mine",
+      name: "朽ちた採掘坑",
+      durationSec: 300, // 5分（300秒）
+      durationLabel: "5分",
+      unlockFloor: 1,
+      rewards: { scrap: 4, copper: 2 },
+      rewardText: "鉄くず×4、銅の欠片×2",
+      note: "鉄の剣・鉄壁の盾の素材集めに最適。"
+    },
+    {
+      id: "mana_cavern",
+      name: "魔力の晶洞",
+      durationSec: 900, // 15分（900秒）
+      durationLabel: "15分",
+      unlockFloor: 2,
+      rewards: { mana: 3, scrap: 2 },
+      rewardText: "魔導石×3、鉄くず×2",
+      note: "装備強化（Lvアップ）に必要な魔導石を獲得。"
+    },
+    {
+      id: "lava_cave",
+      name: "赤熱の溶岩洞",
+      durationSec: 1800, // 30分（1800秒）
+      durationLabel: "30分",
+      unlockFloor: 3,
+      rewards: { fireOre: 4, copper: 2 },
+      rewardText: "耐火鉱石×4、銅の欠片×2",
+      note: "耐火の盾の不足分（4個）を集める遠征先。"
+    }
+  ];
+
+  function createDefaultState() {
     return {
-      num: stageNum,
-      label: "極限防衛線",
-      walls: 9,
-      lasers: 4,
-      rocks: [{ r: 1, c: 1 }, { r: 2, c: 3 }, { r: 4, c: 1 }],
-      enemies: [
-        { icon: "🐉", hp: 650 + extra * 200, boss: false },
-        { icon: "👑", hp: 950 + extra * 280, boss: true },
-        { icon: "👑", hp: 1100 + extra * 320, boss: true }
-      ],
-      rewardEnergy: 2
+      maxUnlockedFloor: 1,
+      selectedFloor: 1,
+      potions: 3,
+      materials: {
+        scrap: 4,
+        copper: 2,
+        mana: 2,
+        fireOre: 2,
+        fang: 0
+      },
+      ownedGear: {
+        apprentice_sword: { lv: 1 },
+        wood_shield: { lv: 1 }
+      },
+      unlockedRecipes: {
+        wyvern_fire_sword: false
+      },
+      equippedWeapon: "apprentice_sword",
+      equippedShield: "wood_shield",
+      expedition: null // { expId, startTime, durationSec }
     };
   }
 
-  let board = [];
-  let currentPath = [];
-  let selectedTool = "WALL";
-  let isWaveRunning = false;
-  let waveTimer = null;
-  let coreHp = 3;
-  let activeEnemies = [];
-  let spawnQueue = [];
-  let tickCount = 0;
-  let audioCtx = null;
+  let state = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") || createDefaultState();
+  let battleTimer = null;
+  let isBattling = false;
 
-  function persistSave() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
-    updateGlobalUI();
+  function saveState() {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
   }
 
-  function getLaserDamage() {
-    return 25 + (saveData.powerLv - 1) * 18;
+  function resetSave() {
+    if (battleTimer) clearInterval(battleTimer);
+    isBattling = false;
+    state = createDefaultState();
+    saveState();
+    document.getElementById("battleResultArea").innerHTML = "";
+    document.getElementById("battleLog").innerHTML = "データを初期化しました。1階から挑戦できます。";
+    renderAll();
   }
 
-  function playTone(freq, type, duration, vol = 0.12) {
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {}
+  function switchTab(tabName) {
+    if (isBattling && tabName !== "tower") return;
+    document.querySelectorAll(".tab-pane").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById(`tab-${tabName}`).classList.add("active");
+    document.getElementById(`nav-${tabName}`).classList.add("active");
+    renderAll();
   }
 
-  function openGuideScreen(fromTarget) {
-    guideReturnTarget = fromTarget;
-    document.getElementById("startScreen").classList.add("hidden");
-    document.getElementById("gameScreen").classList.remove("active");
-    document.getElementById("guideScreen").classList.add("active");
-    window.scrollTo(0, 0);
-
-    const actionBtn = document.getElementById("guideActionBtn");
-    actionBtn.textContent = fromTarget === "GAME"
-      ? "ゲーム画面に戻る"
-      : "理解してゲームを始める";
+  function goBattleTab() {
+    state.selectedFloor = state.maxUnlockedFloor;
+    saveState();
+    switchTab("tower");
   }
 
-  function closeGuideScreen() {
-    localStorage.setItem(GUIDE_SEEN_KEY, "1");
-    document.getElementById("guideScreen").classList.remove("active");
-    if (guideReturnTarget === "GAME") {
-      document.getElementById("gameScreen").classList.add("active");
-    } else {
-      document.getElementById("startScreen").classList.remove("hidden");
+  function getWeaponInfo() {
+    const def = EQUIP_DEFS.find(g => g.id === state.equippedWeapon) || EQUIP_DEFS[0];
+    const owned = state.ownedGear[def.id] || { lv: 1 };
+    const atk = def.baseStat + (owned.lv - 1) * def.lvBonus;
+    return { def, lv: owned.lv, atk };
+  }
+
+  function getShieldInfo() {
+    const def = EQUIP_DEFS.find(g => g.id === state.equippedShield) || EQUIP_DEFS[3];
+    const owned = state.ownedGear[def.id] || { lv: 1 };
+    const physCut = Math.min(0.65, def.basePhysCut + (owned.lv - 1) * def.lvPhysBonus);
+    return { def, lv: owned.lv, physCut, fireCut: def.fireCut };
+  }
+
+  function getExpeditionStatus() {
+    if (!state.expedition) return { mode: "IDLE" };
+    const elapsedSec = Math.floor((Date.now() - state.expedition.startTime) / 1000);
+    const remainSec = Math.max(0, state.expedition.durationSec - elapsedSec);
+    if (remainSec <= 0) {
+      return { mode: "READY", remainSec: 0 };
     }
-    window.scrollTo(0, 0);
+    return { mode: "RUNNING", remainSec };
   }
 
-  function startFromGuide() {
-    localStorage.setItem(GUIDE_SEEN_KEY, "1");
-    document.getElementById("guideScreen").classList.remove("active");
-    if (guideReturnTarget === "GAME") {
-      document.getElementById("gameScreen").classList.add("active");
-    } else {
-      launchGameBoard();
-    }
-    window.scrollTo(0, 0);
+  function formatSec(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${m}:${String(s).padStart(2, "0")}`;
   }
 
-  function updateGlobalUI() {
-    document.getElementById("titleEnergy").textContent = saveData.energy;
-    document.getElementById("titlePowerLv").textContent = saveData.powerLv;
-    document.getElementById("titleStageText").textContent = `STAGE ${saveData.stage}`;
-    document.getElementById("startStageNum").textContent = saveData.stage;
-
-    document.getElementById("stageNumText").textContent = saveData.stage;
-    const spec = getStageSpec(saveData.stage);
-    document.getElementById("stageSubTag").textContent = `(${spec.label})`;
-    document.getElementById("headerEnergy").textContent = saveData.energy;
-    document.getElementById("laserPowerText").textContent = `Lv.${saveData.powerLv} (${getLaserDamage()})`;
-
-    const upgBtn = document.getElementById("upgradePowerBtn");
-    upgBtn.disabled = isWaveRunning || saveData.energy < 2;
-    upgBtn.textContent = `🔥 火力強化 Lv.${saveData.powerLv}→${saveData.powerLv + 1} (⚡2)`;
+  function startExpedition(expId) {
+    if (state.expedition) return;
+    const exp = EXPEDITIONS.find(e => e.id === expId);
+    if (!exp || state.maxUnlockedFloor < exp.unlockFloor) return;
+    state.expedition = {
+      expId: exp.id,
+      startTime: Date.now(),
+      durationSec: exp.durationSec
+    };
+    saveState();
+    renderAll();
   }
 
-  function initStageBoard() {
-    stopWave();
-    const spec = getStageSpec(saveData.stage);
-    coreHp = 3;
-    activeEnemies = [];
-    spawnQueue = [];
-
-    board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
-    spec.rocks.forEach(rk => {
-      if (!(rk.r === SPAWN.r && rk.c === SPAWN.c) && !(rk.r === CORE.r && rk.c === CORE.c)) {
-        board[rk.r][rk.c] = 1;
+  function finishExpeditionNow() {
+    if (!state.expedition) return;
+    const exp = EXPEDITIONS.find(e => e.id === state.expedition.expId);
+    if (exp && exp.rewards) {
+      for (const [k, v] of Object.entries(exp.rewards)) {
+        state.materials[k] = (state.materials[k] || 0) + v;
       }
-    });
-
-    currentPath = findShortestPath() || [];
-    renderBoard();
-    updateBoardStats();
+    }
+    state.expedition = null;
+    saveState();
+    renderAll();
   }
 
-  function findShortestPath() {
-    const visited = Array.from({ length: ROWS }, () => Array(COLS).fill(false));
-    const parent = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-    const queue = [SPAWN];
-    visited[SPAWN.r][SPAWN.c] = true;
+  function testBuyFireOrePack() {
+    state.materials.fireOre += 4;
+    saveState();
+    renderAll();
+  }
 
-    const dirs = [
-      { dr: 1, dc: 0 },
-      { dr: 0, dc: -1 },
-      { dr: 0, dc: 1 },
-      { dr: -1, dc: 0 }
-    ];
+  function testBuyStarterPack() {
+    state.materials.scrap += 4;
+    state.materials.copper += 4;
+    state.materials.mana += 4;
+    state.materials.fireOre += 4;
+    if (!state.ownedGear.iron_sword) {
+      state.ownedGear.iron_sword = { lv: 1 };
+      state.equippedWeapon = "iron_sword";
+    }
+    saveState();
+    renderAll();
+  }
 
-    while (queue.length > 0) {
-      const cur = queue.shift();
-      if (cur.r === CORE.r && cur.c === CORE.c) {
-        const path = [];
-        let p = cur;
-        while (p) {
-          path.unshift(p);
-          p = parent[p.r][p.c];
+  function hasMaterials(costObj) {
+    if (!costObj) return false;
+    for (const [k, v] of Object.entries(costObj)) {
+      if ((state.materials[k] || 0) < v) return false;
+    }
+    return true;
+  }
+
+  function payMaterials(costObj) {
+    for (const [k, v] of Object.entries(costObj)) {
+      state.materials[k] -= v;
+    }
+  }
+
+  function formatCost(costObj) {
+    const labels = {
+      scrap: "鉄くず",
+      copper: "銅の欠片",
+      mana: "魔導石",
+      fireOre: "耐火鉱石",
+      fang: "火竜の牙"
+    };
+    return Object.entries(costObj)
+      .map(([k, v]) => {
+        const have = state.materials[k] || 0;
+        const mark = have >= v ? "✅" : `❌あと${v - have}`;
+        return `${labels[k]} ${have}/${v}（${mark}）`;
+      })
+      .join(" ／ ");
+  }
+
+  function craftGear(id) {
+    const def = EQUIP_DEFS.find(g => g.id === id);
+    if (!def || state.ownedGear[id]) return;
+    if (id === "wyvern_fire_sword" && !state.unlockedRecipes.wyvern_fire_sword) return;
+    if (!hasMaterials(def.recipe)) return;
+    payMaterials(def.recipe);
+    state.ownedGear[id] = { lv: 1 };
+    if (def.slot === "weapon") state.equippedWeapon = id;
+    if (def.slot === "shield") state.equippedShield = id;
+    saveState();
+    renderAll();
+  }
+
+  function upgradeGear(id) {
+    const owned = state.ownedGear[id];
+    if (!owned || owned.lv >= 3) return;
+    const cost = { mana: 2 };
+    if (!hasMaterials(cost)) return;
+    payMaterials(cost);
+    owned.lv += 1;
+    saveState();
+    renderAll();
+  }
+
+  function equipGear(id) {
+    const def = EQUIP_DEFS.find(g => g.id === id);
+    if (!def || !state.ownedGear[id]) return;
+    if (def.slot === "weapon") state.equippedWeapon = id;
+    if (def.slot === "shield") state.equippedShield = id;
+    saveState();
+    renderAll();
+  }
+
+  function selectFloor(floorNum) {
+    if (isBattling || floorNum > state.maxUnlockedFloor) return;
+    state.selectedFloor = floorNum;
+    document.getElementById("battleResultArea").innerHTML = "";
+    saveState();
+    renderTower();
+  }
+
+  // 約20秒（1秒刻み・最大20秒）の自動戦闘
+  function runAutoBattle() {
+    if (isBattling) return;
+    const floorDef = FLOORS.find(f => f.floor === state.selectedFloor) || FLOORS[0];
+    const wpn = getWeaponInfo();
+    const shd = getShieldInfo();
+
+    isBattling = true;
+    document.getElementById("startBattleBtn").disabled = true;
+    document.getElementById("battleResultArea").innerHTML = "";
+
+    let bossHp = floorDef.hp;
+    let heroHp = 240;
+    const heroMaxHp = 240;
+    let potionsLeft = state.potions;
+    let sec = 0;
+
+    const heroAtkPerHit = 12 + wpn.atk;
+    const logEl = document.getElementById("battleLog");
+    logEl.innerHTML = `<div>⚔️ ${floorDef.floor}階「${floorDef.name}」戦スタート！（武器:${wpn.def.name} Lv.${wpn.lv}／盾:${shd.def.name} Lv.${shd.lv}）</div>`;
+
+    const updateBars = () => {
+      document.getElementById("bossHpText").textContent = `HP ${Math.max(0, bossHp)} / ${floorDef.hp}`;
+      document.getElementById("bossHpBar").style.width = `${Math.max(0, (bossHp / floorDef.hp) * 100)}%`;
+      document.getElementById("heroHpText").textContent = `HP ${Math.max(0, heroHp)} / ${heroMaxHp}`;
+      document.getElementById("heroHpBar").style.width = `${Math.max(0, (heroHp / heroMaxHp) * 100)}%`;
+      document.getElementById("potionCountText").textContent = potionsLeft;
+    };
+    updateBars();
+
+    battleTimer = setInterval(() => {
+      sec++;
+
+      // 冒険者の攻撃（2秒ごと、1戦闘で約10回攻撃＋火竜戦後半の追い込み補正）
+      if (sec % 2 === 1 && heroHp > 0 && bossHp > 0) {
+        const bonus = (floorDef.floor === 5 && sec >= 11) ? 14 : 0;
+        const dmg = heroAtkPerHit + bonus;
+        bossHp = Math.max(0, bossHp - dmg);
+        logEl.innerHTML += `<div>[${sec}秒] 冒険者の攻撃！ ${floorDef.name}に ${dmg} ダメージ</div>`;
+      }
+
+      // 敵の攻撃（4秒ごとの通常攻撃、および火ブレス）
+      if (bossHp > 0 && heroHp > 0) {
+        if (floorDef.breathInterval > 0 && sec % floorDef.breathInterval === 0) {
+          const rawBreath = floorDef.breathAtk;
+          const afterPhys = rawBreath * (1 - shd.physCut * 0.5);
+          const finalBreath = Math.max(1, Math.round(afterPhys * (1 - shd.fireCut)));
+          heroHp = Math.max(0, heroHp - finalBreath);
+          const cutPct = Math.round((1 - finalBreath / rawBreath) * 100);
+          logEl.innerHTML += `<div style="color:#fdba74;">[${sec}秒] 🔥 火のブレス！ ${finalBreath} ダメージ（盾軽減 ${cutPct}%）</div>`;
+        } else if (sec % 4 === 0) {
+          const physDmg = Math.max(1, Math.round(floorDef.atk * (1 - shd.physCut)));
+          heroHp = Math.max(0, heroHp - physDmg);
+          logEl.innerHTML += `<div>[${sec}秒] 👾 ${floorDef.name}の攻撃！ ${physDmg} ダメージ</div>`;
         }
-        return path;
       }
 
-      for (const d of dirs) {
-        const nr = cur.r + d.dr;
-        const nc = cur.c + d.dc;
-        if (nr < 0 || nr >= ROWS || nc < 0 || nc >= COLS) continue;
-        if (visited[nr][nc]) continue;
-        const cellType = board[nr][nc];
-        if (cellType === 1 || cellType === 2) continue;
-        visited[nr][nc] = true;
-        parent[nr][nc] = cur;
-        queue.push({ r: nr, c: nc });
+      // 回復薬の自動使用（HP40%以下で1回使用）
+      if (heroHp > 0 && heroHp <= Math.floor(heroMaxHp * 0.4) && potionsLeft > 0) {
+        potionsLeft--;
+        heroHp = Math.min(heroMaxHp, heroHp + 90);
+        logEl.innerHTML += `<div style="color:#86efac;">[${sec}秒] 🧪 回復薬を使用！HP +90回復（残${potionsLeft}個）</div>`;
       }
-    }
-    return null;
+
+      updateBars();
+      logEl.scrollTop = logEl.scrollHeight;
+
+      // 勝敗または20秒タイムアップ判定
+      if (bossHp <= 0 || heroHp <= 0 || sec >= 20) {
+        clearInterval(battleTimer);
+        isBattling = false;
+        document.getElementById("startBattleBtn").disabled = false;
+
+        if (bossHp <= 0) {
+          finishWin(floorDef, sec, potionsLeft);
+        } else {
+          finishLose(floorDef, bossHp, potionsLeft);
+        }
+      }
+    }, 100); // 試作でテンポよく確認できるよう1秒＝0.1秒（約2秒で20秒分進行）
   }
 
-  function countPlaced(type) {
-    let cnt = 0;
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        if (board[r][c] === type) cnt++;
-      }
+  function finishWin(floorDef, clearSec, potionsLeft) {
+    state.potions = potionsLeft;
+    const r = floorDef.rewards || {};
+    if (r.scrap) state.materials.scrap += r.scrap;
+    if (r.copper) state.materials.copper += r.copper;
+    if (r.mana) state.materials.mana += r.mana;
+    if (r.fireOre) state.materials.fireOre += r.fireOre;
+    if (r.fang) {
+      state.materials.fang += r.fang;
+      state.unlockedRecipes.wyvern_fire_sword = true;
     }
-    return cnt;
+
+    if (floorDef.floor === state.maxUnlockedFloor && floorDef.floor < 5) {
+      state.maxUnlockedFloor = floorDef.floor + 1;
+      state.selectedFloor = state.maxUnlockedFloor;
+    }
+
+    saveState();
+    renderHeaderAndMats();
+    renderTower();
+
+    const extraUnlockHtml = floorDef.floor === 5
+      ? `<div style="margin-top:6px;color:#fde047;font-weight:900;">🔥 新レシピ解放：「火竜の剣（火属性）」が鍛冶屋で作れるようになりました！次の氷エリアの敵に有効です。</div>`
+      : `<div style="margin-top:4px;color:#86efac;">次の階・遠征先が解放されました！</div>`;
+
+    document.getElementById("battleResultArea").innerHTML = `
+      <div class="result-panel win">
+        <div style="font-size:14px;font-weight:900;margin-bottom:4px;">🎉 勝利！${floorDef.floor}階 ${floorDef.name} を討伐（${clearSec}秒）</div>
+        <div>獲得報酬：<strong>${floorDef.rewardText}</strong></div>
+        ${extraUnlockHtml}
+      </div>
+    `;
   }
 
-  function updateBoardStats() {
-    const spec = getStageSpec(saveData.stage);
-    const usedWalls = countPlaced(2);
-    const usedLasers = countPlaced(3);
-    const leftWalls = Math.max(0, spec.walls - usedWalls);
-    const leftLasers = Math.max(0, spec.lasers - usedLasers);
+  function finishLose(floorDef, bossHpRem, potionsLeft) {
+    state.potions = potionsLeft;
+    saveState();
+    renderHeaderAndMats();
 
-    document.getElementById("coreHpText").textContent = `${coreHp} / 3`;
-    document.getElementById("wallStockText").textContent = `壁${leftWalls} / 砲${leftLasers}`;
-    document.getElementById("routeLengthText").textContent =
-      currentPath.length > 0 ? `進行ルート: ${currentPath.length - 1}マス` : "ルート遮断不可";
+    const hpPct = Math.max(1, Math.round((bossHpRem / floorDef.hp) * 100));
+    const shd = getShieldInfo();
 
-    document.getElementById("toolWallBtn").textContent = `🧱 封鎖壁 (残 ${leftWalls})`;
-    document.getElementById("toolLaserBtn").textContent = `⚡ レーザー砲 (残 ${leftLasers})`;
-
-    const waveBtn = document.getElementById("startWaveBtn");
-    waveBtn.disabled = isWaveRunning;
-    if (isWaveRunning) {
-      waveBtn.textContent = "🚨 迎撃中… レーザー自動照射！";
-    } else if (saveData.energy <= 0) {
-      waveBtn.textContent = "⚡ エネルギー不足（110円チャージで補充）";
+    let adviceHtml = "";
+    if (floorDef.floor === 5 && shd.def.id !== "fire_shield") {
+      const needOre = Math.max(0, 10 - state.materials.fireOre);
+      adviceHtml = `
+        <div style="margin-top:6px;">
+          <strong>【敗因】</strong>火竜の「火のブレス」で大ダメージを受けました。<br>
+          <strong>「耐火の盾」</strong>を装備すると、火ダメージを40%軽減できます。
+        </div>
+        <div style="margin-top:6px;color:#fde047;font-weight:800;">
+          【次にできること】耐火の盾には耐火鉱石があと <strong>${needOre}個</strong> 必要です（現在 ${state.materials.fireOre}/10個）。<br>
+          遠征「赤熱の溶岩洞（30分・耐火鉱石×4）」で集めるか、試作用の素材パック・即完了で作成して再挑戦しましょう！
+        </div>
+      `;
     } else {
-      waveBtn.textContent = `🚨 防衛開始（⚡1消費 ／ 残⚡${saveData.energy}）`;
+      adviceHtml = `
+        <div style="margin-top:6px;">
+          <strong>【敗因】</strong>敵の攻撃を耐えきるか、HPを削り切る火力が足りませんでした。<br>
+          <strong>【次にできること】</strong>遠征で素材を集め、鍛冶屋で装備の作成・強化や盾の切り替えを行ってから再挑戦しましょう。
+        </div>
+      `;
     }
 
-    updateGlobalUI();
+    document.getElementById("battleResultArea").innerHTML = `
+      <div class="result-panel lose">
+        <div style="font-size:14px;font-weight:900;">💀 敗北：${floorDef.floor}階 ${floorDef.name} に力尽きました</div>
+        <div style="font-size:11.5px;margin-top:2px;">残りHP：${floorDef.name} ${hpPct}%（${bossHpRem}/${floorDef.hp}）</div>
+        ${adviceHtml}
+      </div>
+    `;
   }
 
-  function selectTool(tool) {
-    if (isWaveRunning) return;
-    selectedTool = tool;
-    document.getElementById("toolWallBtn").classList.toggle("active", tool === "WALL");
-    document.getElementById("toolLaserBtn").classList.toggle("active", tool === "LASER");
+  function renderHeaderAndMats() {
+    document.getElementById("headerMaxFloor").textContent = `到達: ${state.maxUnlockedFloor}階`;
+    document.getElementById("matScrap").textContent = state.materials.scrap;
+    document.getElementById("matCopper").textContent = state.materials.copper;
+    document.getElementById("matMana").textContent = state.materials.mana;
+    document.getElementById("matFireOre").textContent = state.materials.fireOre;
+    document.getElementById("matFang").textContent = state.materials.fang;
   }
 
-  function onCellClick(r, c) {
-    if (isWaveRunning) return;
-    if ((r === SPAWN.r && c === SPAWN.c) || (r === CORE.r && c === CORE.c)) return;
-    if (board[r][c] === 1) return;
+  function renderHome() {
+    const wpn = getWeaponInfo();
+    const shd = getShieldInfo();
+    document.getElementById("homeWeaponText").textContent = `${wpn.def.name} Lv.${wpn.lv} (攻${wpn.atk})`;
+    document.getElementById("homeShieldText").textContent = `${shd.def.name} Lv.${shd.lv}`;
 
-    const spec = getStageSpec(saveData.stage);
-    const current = board[r][c];
+    const expStatus = getExpeditionStatus();
+    const titleEl = document.getElementById("homeExpTitle");
+    const descEl = document.getElementById("homeExpDesc");
+    const actEl = document.getElementById("homeExpActionArea");
 
-    if (current === 2 || current === 3) {
-      board[r][c] = 0;
-      currentPath = findShortestPath() || [];
-      playTone(360, "sine", 0.08, 0.08);
-      renderBoard();
-      updateBoardStats();
-      return;
-    }
-
-    if (selectedTool === "WALL") {
-      if (countPlaced(2) >= spec.walls) {
-        playTone(180, "sawtooth", 0.12, 0.1);
-        return;
-      }
-      board[r][c] = 2;
-      const testPath = findShortestPath();
-      if (!testPath) {
-        board[r][c] = 0;
-        playTone(150, "sawtooth", 0.18, 0.14);
-        document.getElementById("routeLengthText").textContent = "⚠ 完全封鎖はできません！";
-        return;
-      }
-      currentPath = testPath;
-      playTone(540, "triangle", 0.09, 0.1);
+    if (expStatus.mode === "IDLE") {
+      titleEl.textContent = "🧭 遠征は待機中";
+      descEl.textContent = "欲しい素材が取れる遠征先へ冒険者を送り出しましょう。アプリを閉じている間も進行します。";
+      actEl.innerHTML = `<button type="button" class="btn-sub" onclick="switchTab('expedition')">遠征先を選ぶ</button>`;
+    } else if (expStatus.mode === "RUNNING") {
+      const exp = EXPEDITIONS.find(e => e.id === state.expedition.expId);
+      titleEl.textContent = `⏳ 「${exp.name}」へ遠征中（残り ${formatSec(expStatus.remainSec)}）`;
+      descEl.textContent = `完了報酬：${exp.rewardText}`;
+      actEl.innerHTML = `<button type="button" class="btn-gold" onclick="finishExpeditionNow()">⚡ 遠征を即完了して受け取る（試作）</button>`;
     } else {
-      if (countPlaced(3) >= spec.lasers) {
-        playTone(180, "sawtooth", 0.12, 0.1);
-        return;
-      }
-      board[r][c] = 3;
-      currentPath = findShortestPath() || [];
-      playTone(720, "sine", 0.1, 0.1);
+      const exp = EXPEDITIONS.find(e => e.id === state.expedition.expId);
+      titleEl.textContent = `✅ 「${exp.name}」から帰還しました！`;
+      descEl.textContent = `報酬を受け取れます：${exp.rewardText}`;
+      actEl.innerHTML = `<button type="button" class="btn-gold" onclick="finishExpeditionNow()">🎁 遠征報酬を受け取る</button>`;
     }
 
-    renderBoard();
-    updateBoardStats();
+    const battleBtn = document.getElementById("homeBattleBtn");
+    battleBtn.textContent = `⚔️ 魔物の塔（${state.maxUnlockedFloor}階）へ挑戦する`;
   }
 
-  function renderBoard() {
-    const grid = document.getElementById("gridBoard");
-    grid.innerHTML = "";
+  function renderForge() {
+    const list = document.getElementById("forgeList");
+    list.innerHTML = "";
 
-    const pathSet = new Set(currentPath.map(p => `${p.r},${p.c}`));
+    EQUIP_DEFS.forEach(def => {
+      const owned = state.ownedGear[def.id];
+      const isRecipeUnlocked = def.unlockedByDefault || !!state.unlockedRecipes[def.id];
+      const isEquipped = state.equippedWeapon === def.id || state.equippedShield === def.id;
 
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        const cell = document.createElement("div");
-        cell.className = "cell";
-        cell.onclick = () => onCellClick(r, c);
+      const card = document.createElement("div");
+      card.className = "gear-card" + (!isRecipeUnlocked ? " locked" : "");
 
-        if (r === SPAWN.r && c === SPAWN.c) {
-          cell.classList.add("spawn");
-          cell.innerHTML = `👾<div class="cell-sub">START</div>`;
-        } else if (r === CORE.r && c === CORE.c) {
-          cell.classList.add("core");
-          cell.innerHTML = `💎<div class="cell-sub">CORE</div>`;
-        } else if (board[r][c] === 1) {
-          cell.classList.add("rock");
-          cell.innerHTML = `🪨<div class="cell-sub">岩盤</div>`;
-        } else if (board[r][c] === 2) {
-          cell.classList.add("wall");
-          cell.innerHTML = `🧱<div class="cell-sub">封鎖壁</div>`;
-        } else if (board[r][c] === 3) {
-          cell.classList.add("laser");
-          cell.innerHTML = `⚡<div class="cell-sub">砲台</div>`;
-        } else if (pathSet.has(`${r},${c}`)) {
-          cell.classList.add("path-preview");
-          cell.innerHTML = `<span style="font-size:11px;color:#fbbf24;">・</span>`;
-        }
-
-        const enemyHere = activeEnemies.find(e => e.r === r && e.c === c);
-        if (enemyHere) {
-          const badge = document.createElement("div");
-          badge.className = enemyHere.boss ? "enemy-badge boss" : "enemy-badge";
-          badge.innerHTML = `<div class="enemy-icon">${enemyHere.icon}</div><div class="enemy-hp">${Math.max(0, enemyHere.hp)}</div>`;
-          cell.appendChild(badge);
-        }
-
-        grid.appendChild(cell);
-      }
-    }
-  }
-
-  function resetCurrentBoard() {
-    if (isWaveRunning) return;
-    initStageBoard();
-  }
-
-  function upgradePowerWithEnergy() {
-    if (isWaveRunning || saveData.energy < 2) return;
-    saveData.energy -= 2;
-    saveData.powerLv += 1;
-    persistSave();
-    playTone(880, "triangle", 0.22);
-    updateBoardStats();
-  }
-
-  function startWave() {
-    if (isWaveRunning) return;
-    if (saveData.energy <= 0) {
-      openChargeModal("⚡ エネルギーが0です！110円チャージでエネルギー+8＆火力強化して突破しよう");
-      return;
-    }
-
-    const path = findShortestPath();
-    if (!path) return;
-    currentPath = path;
-
-    saveData.energy -= 1;
-    persistSave();
-
-    const spec = getStageSpec(saveData.stage);
-    coreHp = 3;
-    activeEnemies = [];
-    spawnQueue = spec.enemies.map(e => ({ ...e }));
-    tickCount = 0;
-    isWaveRunning = true;
-
-    document.getElementById("resetBoardBtn").disabled = true;
-    updateBoardStats();
-
-    waveTimer = setInterval(stepWaveTick, 520);
-  }
-
-  function stopWave() {
-    isWaveRunning = false;
-    if (waveTimer) {
-      clearInterval(waveTimer);
-      waveTimer = null;
-    }
-    const resetBtn = document.getElementById("resetBoardBtn");
-    if (resetBtn) resetBtn.disabled = false;
-  }
-
-  function stepWaveTick() {
-    tickCount++;
-
-    for (let i = activeEnemies.length - 1; i >= 0; i--) {
-      const e = activeEnemies[i];
-      e.stepIdx++;
-      if (e.stepIdx >= currentPath.length) {
-        coreHp--;
-        activeEnemies.splice(i, 1);
-        playTone(140, "sawtooth", 0.25, 0.16);
-        if (coreHp <= 0) {
-          stopWave();
-          renderBoard();
-          updateBoardStats();
-          showFailModal();
-          return;
-        }
+      let statText = "";
+      if (def.slot === "weapon") {
+        const curLv = owned ? owned.lv : 1;
+        const curAtk = def.baseStat + (curLv - 1) * def.lvBonus;
+        statText = `武器 ／ 攻撃力 ${curAtk}（Lv.${curLv}）`;
       } else {
-        e.r = currentPath[e.stepIdx].r;
-        e.c = currentPath[e.stepIdx].c;
+        const curLv = owned ? owned.lv : 1;
+        const curPhys = Math.round((def.basePhysCut + (curLv - 1) * def.lvPhysBonus) * 100);
+        const fireTxt = def.fireCut > 0 ? ` ／ 火ダメージ ${Math.round(def.fireCut * 100)}%軽減` : "";
+        statText = `盾 ／ 物理軽減 ${curPhys}%${fireTxt}（Lv.${curLv}）`;
       }
+
+      let badgesHtml = "";
+      if (isEquipped) badgesHtml += `<span class="tag tag-equipped">装備中</span>`;
+      if (def.fireAttr || def.fireCut > 0) badgesHtml += `<span class="tag tag-fire">属性対策</span>`;
+      if (!isRecipeUnlocked) badgesHtml += `<span class="tag tag-lock">5階クリアで解放</span>`;
+
+      let actionHtml = "";
+      if (!isRecipeUnlocked) {
+        actionHtml = `<div class="gear-cost">必要素材：火竜の牙 ×1、耐火鉱石 ×4（5階火竜撃破で解放）</div>`;
+      } else if (!owned) {
+        const canCraft = hasMaterials(def.recipe);
+        actionHtml = `
+          <div class="gear-cost">作成素材：${formatCost(def.recipe)}</div>
+          <button type="button" class="btn-sm btn-primary" ${canCraft ? "" : "disabled"} onclick="craftGear('${def.id}')">
+            🔨 作成して装備する
+          </button>
+        `;
+      } else {
+        const canUpg = owned.lv < 3 && hasMaterials({ mana: 2 });
+        const upgLabel = owned.lv >= 3 ? "強化MAX (Lv.3)" : `強化 Lv.${owned.lv}→${owned.lv + 1} (魔導石2)`;
+        actionHtml = `
+          <div class="btn-row">
+            <button type="button" class="btn-sm btn-sub" ${isEquipped ? "disabled" : ""} onclick="equipGear('${def.id}')">
+              ${isEquipped ? "装備中" : "この装備にする"}
+            </button>
+            <button type="button" class="btn-sm btn-gold" ${canUpg ? "" : "disabled"} onclick="upgradeGear('${def.id}')">
+              ${upgLabel}
+            </button>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="gear-top">
+          <div class="gear-name">${def.name}</div>
+          <div style="display:flex;gap:4px;">${badgesHtml}</div>
+        </div>
+        <div class="gear-stat">${statText}</div>
+        <div style="font-size:11px;color:#cbd5e1;margin-bottom:6px;">${def.desc}</div>
+        ${actionHtml}
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function renderExpedition() {
+    const list = document.getElementById("expeditionList");
+    const activeBox = document.getElementById("activeExpeditionBox");
+    list.innerHTML = "";
+
+    const expStatus = getExpeditionStatus();
+    if (state.expedition) {
+      const exp = EXPEDITIONS.find(e => e.id === state.expedition.expId);
+      activeBox.style.display = "block";
+      activeBox.innerHTML = `
+        <div class="exp-status-title">
+          ${expStatus.mode === "READY"
+            ? `✅ 「${exp.name}」遠征完了！`
+            : `⏳ 「${exp.name}」遠征中（残り ${formatSec(expStatus.remainSec)}）`}
+        </div>
+        <div class="exp-status-desc">獲得素材：${exp.rewardText}</div>
+        <button type="button" class="btn-gold" onclick="finishExpeditionNow()">
+          ${expStatus.mode === "READY" ? "🎁 報酬を受け取る" : "⚡ 遠征を即完了して受け取る（試作）"}
+        </button>
+      `;
+    } else {
+      activeBox.style.display = "none";
     }
 
-    if (spawnQueue.length > 0 && tickCount % 2 === 1) {
-      const nextE = spawnQueue.shift();
-      activeEnemies.push({
-        icon: nextE.icon,
-        hp: nextE.hp,
-        boss: nextE.boss,
-        stepIdx: 0,
-        r: currentPath[0].r,
-        c: currentPath[0].c
-      });
-    }
+    EXPEDITIONS.forEach(exp => {
+      const unlocked = state.maxUnlockedFloor >= exp.unlockFloor;
+      const card = document.createElement("div");
+      card.className = "exp-card" + (!unlocked ? " locked" : "");
 
-    const dmgPerLaser = getLaserDamage();
-    const lasers = [];
-    for (let r = 0; r < ROWS; r++) {
-      for (let c = 0; c < COLS; c++) {
-        if (board[r][c] === 3) lasers.push({ r, c });
-      }
-    }
+      const btnDisabled = !unlocked || !!state.expedition;
+      const btnText = !unlocked
+        ? `${exp.unlockFloor}階クリアで解放`
+        : (state.expedition ? "他の遠征を実行中" : `🚀 出発する（所要 ${exp.durationLabel}）`);
 
-    let hitSoundPlayed = false;
-    lasers.forEach(lz => {
-      let target = null;
-      for (const e of activeEnemies) {
-        if (Math.abs(e.r - lz.r) <= 1 && Math.abs(e.c - lz.c) <= 1) {
-          if (!target || e.stepIdx > target.stepIdx) {
-            target = e;
-          }
-        }
-      }
-      if (target) {
-        target.hp -= dmgPerLaser;
-        if (!hitSoundPlayed) {
-          playTone(680, "sine", 0.08, 0.08);
-          hitSoundPlayed = true;
-        }
-      }
+      card.innerHTML = `
+        <div class="exp-title">${exp.name}</div>
+        <div class="exp-meta">⏱ 所要時間：${exp.durationLabel} ／ 解放条件：${exp.unlockFloor}階クリア</div>
+        <div class="exp-rewards">📦 入手素材：<strong>${exp.rewardText}</strong></div>
+        <div style="font-size:11px;color:#cbd5e1;margin-bottom:8px;">${exp.note}</div>
+        <button type="button" class="btn-sm btn-primary" ${btnDisabled ? "disabled" : ""} onclick="startExpedition('${exp.id}')">
+          ${btnText}
+        </button>
+      `;
+      list.appendChild(card);
+    });
+  }
+
+  function renderTower() {
+    const sel = document.getElementById("floorSelector");
+    sel.innerHTML = "";
+
+    FLOORS.forEach(f => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "floor-btn" + (state.selectedFloor === f.floor ? " active" : "");
+      btn.disabled = f.floor > state.maxUnlockedFloor || isBattling;
+      btn.textContent = f.floor <= state.maxUnlockedFloor ? `${f.floor}階` : `🔒${f.floor}`;
+      btn.onclick = () => selectFloor(f.floor);
+      sel.appendChild(btn);
     });
 
-    activeEnemies = activeEnemies.filter(e => e.hp > 0);
+    const curFloor = FLOORS.find(f => f.floor === state.selectedFloor) || FLOORS[0];
+    const wpn = getWeaponInfo();
+    const shd = getShieldInfo();
 
-    renderBoard();
-    updateBoardStats();
+    document.getElementById("towerEquipMini").textContent = `${wpn.def.name} / ${shd.def.name}`;
+    document.getElementById("bossTitleText").textContent = `${curFloor.floor}階 ${curFloor.name}`;
+    document.getElementById("bossHpText").textContent = `HP ${curFloor.hp} / ${curFloor.hp}`;
+    document.getElementById("bossHpBar").style.width = "100%";
+    document.getElementById("bossDescText").innerHTML =
+      `${curFloor.feature}<br><span style="color:var(--gold);">初回報酬：${curFloor.rewardText}</span>`;
 
-    if (spawnQueue.length === 0 && activeEnemies.length === 0) {
-      stopWave();
-      handleStageClear();
+    document.getElementById("potionCountText").textContent = state.potions;
+    document.getElementById("heroHpText").textContent = "HP 240 / 240";
+    document.getElementById("heroHpBar").style.width = "100%";
+
+    const startBtn = document.getElementById("startBattleBtn");
+    startBtn.disabled = isBattling;
+    startBtn.textContent = isBattling ? "⚔️ 自動戦闘進行中…" : `⚔️ ${curFloor.floor}階に挑戦する（約20秒）`;
+  }
+
+  function renderAll() {
+    renderHeaderAndMats();
+    renderHome();
+    renderForge();
+    renderExpedition();
+    renderTower();
+  }
+
+  setInterval(() => {
+    if (state.expedition) {
+      renderHome();
+      renderExpedition();
     }
-  }
+  }, 1000);
 
-  function showFailModal() {
-    const spec = getStageSpec(saveData.stage);
-    document.getElementById("failReasonText").innerHTML =
-      `<strong>STAGE ${saveData.stage}（${spec.label}）</strong> の防衛に失敗しました！`;
-
-    document.getElementById("failAdviceText").textContent = saveData.stage >= 4
-      ? "⚠ STAGE 4以降は超装甲ボスが出現するため、現在の火力Lvだけでは削り切れません。オーバーチャージで火力Lvとエネルギーを強化してください。"
-      : "💡 ヒント：封鎖壁でルートをS字に大きく曲げ、レーザー砲の周囲を敵が何度も通るように配置するとダメージが伸びます。";
-
-    const retryBtn = document.getElementById("retryStageBtn");
-    if (saveData.energy <= 0) {
-      retryBtn.textContent = "エネルギー0（チャージで再開）";
-      retryBtn.onclick = openChargeModalFromFail;
-    } else {
-      retryBtn.textContent = `配置を組み直す（残⚡${saveData.energy}）`;
-      retryBtn.onclick = retryStage;
-    }
-
-    document.getElementById("failModal").classList.add("show");
-  }
-
-  function handleStageClear() {
-    playTone(880, "triangle", 0.35);
-    const clearedStage = saveData.stage;
-    const spec = getStageSpec(clearedStage);
-
-    saveData.energy += spec.rewardEnergy;
-    saveData.stage = clearedStage + 1;
-    persistSave();
-
-    document.getElementById("clearTitle").textContent = `STAGE ${clearedStage} CLEAR!`;
-    document.getElementById("clearMessage").innerHTML =
-      `防衛成功！<br>クリア報酬：<strong>⚡ +${spec.rewardEnergy}</strong>（現在残高：⚡${saveData.energy}）`;
-
-    const warnBox = document.getElementById("nextStageWarning");
-    if (saveData.stage === 4) {
-      warnBox.style.display = "block";
-      warnBox.textContent = "🚨 次は「STAGE 4：重装甲エリア」です。ここから先は敵のHPが急上昇し、無料分のエネルギー・火力だけでは突破が困難になります。";
-    } else {
-      warnBox.style.display = "none";
-    }
-
-    document.getElementById("clearModal").classList.add("show");
-  }
-
-  function goNextStage() {
-    closeAllModals();
-    initStageBoard();
-  }
-
-  function retryStage() {
-    closeAllModals();
-    activeEnemies = [];
-    spawnQueue = [];
-    coreHp = 3;
-    renderBoard();
-    updateBoardStats();
-  }
-
-  function startGame() {
-    if (localStorage.getItem(GUIDE_SEEN_KEY) !== "1") {
-      openGuideScreen("FIRST_START");
-      return;
-    }
-    launchGameBoard();
-  }
-
-  function launchGameBoard() {
-    document.getElementById("startScreen").classList.add("hidden");
-    document.getElementById("guideScreen").classList.remove("active");
-    document.getElementById("gameScreen").classList.add("active");
-    window.scrollTo(0, 0);
-    initStageBoard();
-  }
-
-  function backToTitle() {
-    stopWave();
-    closeAllModals();
-    updateGlobalUI();
-    document.getElementById("gameScreen").classList.remove("active");
-    document.getElementById("guideScreen").classList.remove("active");
-    document.getElementById("startScreen").classList.remove("hidden");
-    window.scrollTo(0, 0);
-  }
-
-  function closeAllModals() {
-    document.getElementById("chargeModal").classList.remove("show");
-    document.getElementById("failModal").classList.remove("show");
-    document.getElementById("clearModal").classList.remove("show");
-  }
-
-  function openChargeModal(customMsg = null) {
-    document.getElementById("chargeModalSub").innerHTML =
-      customMsg || "高難度ステージ突破用のエネルギー＆火力ブースト！";
-    document.getElementById("chargeStatusNote").textContent = STRIPE_CHARGE_110_URL
-      ? "スマホ決済（Apple Pay / Google Pay / カード）へ移動します"
-      : "（決済URL未設定のためテスト即時チャージで動作中）";
-    document.getElementById("chargeModal").classList.add("show");
-  }
-
-  function openChargeModalFromFail() {
-    document.getElementById("failModal").classList.remove("show");
-    openChargeModal("⚡ エネルギー+8 ＆ 火力Lv+2 で高難度ステージを突破しよう！");
-  }
-
-  function closeChargeModal() {
-    document.getElementById("chargeModal").classList.remove("show");
-  }
-
-  function buyOvercharge110() {
-    if (STRIPE_CHARGE_110_URL) {
-      window.location.href = STRIPE_CHARGE_110_URL;
-      return;
-    }
-
-    saveData.energy += 8;
-    saveData.powerLv += 2;
-    persistSave();
-    playTone(1046.5, "triangle", 0.3);
-    alert("【テストチャージ完了】⚡エネルギー +8 ＆ 火力Lv +2 を付与しました！");
-    closeAllModals();
-    if (document.getElementById("gameScreen").classList.contains("active")) {
-      activeEnemies = [];
-      spawnQueue = [];
-      coreHp = 3;
-      renderBoard();
-      updateBoardStats();
-    }
-  }
-
-  function checkChargeFromQuery() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("charge") !== "1") return;
-
-    saveData.energy += 8;
-    saveData.powerLv += 2;
-    persistSave();
-
-    const cleanUrl = window.location.pathname + window.location.hash;
-    window.history.replaceState({}, document.title, cleanUrl);
-    alert("オーバーチャージ完了！⚡エネルギー +8 ＆ 火力Lv +2 が反映されました！");
-  }
-
-  function buildShareText() {
-    const url = "https://kauokazu0018-svg.github.io/doubleorzero/";
-    return `【ROUTE LOCK DEFENSE】STAGE ${saveData.stage} に到達！（レーザー火力 Lv.${saveData.powerLv}）\n${url}`;
-  }
-
-  function shareToX() {
-    const text = encodeURIComponent(buildShareText());
-    window.open(`https://twitter.com/intent/tweet?text=${text}`, "_blank", "noopener,noreferrer");
-  }
-
-  function shareToLine() {
-    const text = encodeURIComponent(buildShareText());
-    window.location.href = `https://line.me/R/share?text=${text}`;
-  }
-
-  checkChargeFromQuery();
-  updateGlobalUI();
+  renderAll();
 </script>
 </body>
 </html>
