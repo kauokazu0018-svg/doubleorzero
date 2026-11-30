@@ -32,7 +32,7 @@
     align-items: center;
     justify-content: center;
     min-height: 100dvh;
-    padding: 14px;
+    padding: 12px;
     overflow: hidden;
     transition: background 0.3s ease;
   }
@@ -50,7 +50,7 @@
   .app {
     width: 100%;
     max-width: 420px;
-    min-height: 94dvh;
+    min-height: 95dvh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -62,7 +62,7 @@
     background: rgba(19, 27, 46, 0.94);
     border: 1px solid #334155;
     border-radius: 28px;
-    padding: 26px 20px;
+    padding: 24px 18px;
     text-align: center;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
   }
@@ -70,16 +70,16 @@
     display: inline-block;
     padding: 4px 12px;
     border-radius: 999px;
-    background: rgba(239, 68, 68, 0.18);
-    color: #fca5a5;
-    border: 1px solid rgba(239, 68, 68, 0.35);
+    background: rgba(168, 85, 247, 0.2);
+    color: #e9d5ff;
+    border: 1px solid rgba(168, 85, 247, 0.4);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     margin-bottom: 10px;
   }
   .game-logo {
-    font-size: 36px;
+    font-size: 35px;
     font-weight: 900;
     line-height: 1.08;
     letter-spacing: 1px;
@@ -93,7 +93,7 @@
     border: 1px solid #475569;
     border-radius: 16px;
     padding: 12px 14px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -102,7 +102,7 @@
   .wallet-amount { font-size: 22px; font-weight: 900; color: var(--gold); text-align: left; }
   .btn-mini-charge {
     width: auto;
-    padding: 8px 14px;
+    padding: 8px 13px;
     border-radius: 12px;
     background: linear-gradient(90deg, #f59e0b, #ef4444);
     color: #fff;
@@ -114,13 +114,13 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .stat-card {
     background: rgba(15, 23, 42, 0.9);
     border: 1px solid #1e293b;
     border-radius: 14px;
-    padding: 9px 8px;
+    padding: 8px;
   }
   .stat-label { font-size: 10.5px; color: var(--muted); font-weight: 700; }
   .stat-val { font-size: 15px; font-weight: 900; margin-top: 2px; }
@@ -131,10 +131,10 @@
     background: rgba(15, 23, 42, 0.8);
     border: 1px solid #1e293b;
     border-radius: 18px;
-    padding: 13px;
-    margin: 10px 0 18px;
-    font-size: 12.5px;
-    line-height: 1.6;
+    padding: 12px;
+    margin: 8px 0 16px;
+    font-size: 12px;
+    line-height: 1.58;
     color: #cbd5e1;
     text-align: left;
   }
@@ -157,13 +157,13 @@
     background: rgba(15, 23, 42, 0.85);
     border: 1px solid #1e293b;
     border-radius: 14px;
-    padding: 8px 12px;
+    padding: 7px 11px;
   }
   .chip-box { display: flex; align-items: center; gap: 8px; }
-  .chip-val { font-size: 16px; font-weight: 900; color: var(--gold); }
+  .chip-val { font-size: 15.5px; font-weight: 900; color: var(--gold); }
   .btn-top-charge {
     width: auto;
-    padding: 5px 10px;
+    padding: 4px 9px;
     border-radius: 8px;
     background: rgba(251, 191, 36, 0.18);
     border: 1px solid rgba(251, 191, 36, 0.45);
@@ -171,21 +171,21 @@
     font-size: 11px;
     font-weight: 800;
   }
-  .best-score { font-size: 12px; color: var(--muted); font-weight: 800; }
+  .best-score { font-size: 11.5px; color: var(--muted); font-weight: 800; }
   .best-score span { color: #e2e8f0; }
 
   .status-box {
     text-align: center;
-    margin: 4px 0;
+    margin: 2px 0;
   }
   .multiplier-pill {
     display: inline-block;
-    padding: 3px 12px;
+    padding: 2px 11px;
     border-radius: 999px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 1px;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
     background: rgba(56, 189, 248, 0.16);
     color: var(--accent);
     border: 1px solid rgba(56, 189, 248, 0.35);
@@ -203,52 +203,71 @@
     box-shadow: 0 0 18px rgba(251, 191, 36, 0.65);
     animation: pulse 0.65s infinite;
   }
-  .pot-label { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .pot-label { font-size: 11px; color: var(--muted); font-weight: 700; }
   .score {
-    font-size: 46px;
+    font-size: 42px;
     font-weight: 900;
-    margin: 2px 0;
+    margin: 1px 0;
     line-height: 1;
     text-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
     transition: transform 0.12s ease, color 0.12s ease;
   }
   .score.pop { transform: scale(1.24); color: var(--gold); }
   .next-reward {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 800;
     color: #f8fafc;
   }
   .next-reward span { color: var(--gold); }
 
+  /* 期待値＆リスク計算バー */
+  .ev-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin: 3px 0;
+  }
+  .ev-box {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid #1e293b;
+    border-radius: 11px;
+    padding: 6px 8px;
+    text-align: center;
+  }
+  .ev-title { font-size: 10px; color: var(--muted); font-weight: 700; }
+  .ev-num { font-size: 13px; font-weight: 900; margin-top: 1px; }
+  .ev-num.good { color: #38bdf8; }
+  .ev-num.bad { color: #fda4af; }
+
   /* BET選択バー */
   .bet-panel {
     background: rgba(15, 23, 42, 0.9);
     border: 1px solid #334155;
-    border-radius: 14px;
-    padding: 8px 10px;
-    margin: 4px 0;
+    border-radius: 13px;
+    padding: 7px 9px;
+    margin: 3px 0;
   }
   .bet-header {
     display: flex;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
     color: var(--muted);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
   .bet-header strong { color: var(--gold); }
   .bet-buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    gap: 5px;
   }
   .bet-btn {
-    padding: 8px 4px;
-    border-radius: 10px;
+    padding: 7px 4px;
+    border-radius: 9px;
     background: #1e293b;
     border: 1px solid #334155;
     color: #cbd5e1;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
   }
   .bet-btn.active {
@@ -271,9 +290,9 @@
     background: rgba(15, 23, 42, 0.92);
     border: 1px solid #334155;
     border-left: 4px solid var(--accent);
-    border-radius: 14px;
-    padding: 10px 12px;
-    margin: 4px 0;
+    border-radius: 13px;
+    padding: 8px 11px;
+    margin: 3px 0;
   }
   .hint-header {
     display: flex;
@@ -283,7 +302,7 @@
     font-weight: 800;
     color: var(--accent);
     letter-spacing: 1px;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
   .trust-badge {
     background: rgba(56, 189, 248, 0.15);
@@ -296,26 +315,27 @@
     color: #e9d5ff;
   }
   .hint-text {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     color: #f1f5f9;
-    line-height: 1.38;
+    line-height: 1.35;
   }
   .history-bar {
-    margin-top: 5px;
+    margin-top: 4px;
     padding-top: 4px;
     border-top: 1px dashed #1e293b;
-    font-size: 10.5px;
+    font-size: 10px;
     color: var(--muted);
     display: flex;
     justify-content: space-between;
+    gap: 6px;
   }
 
   .cards-container {
     display: flex;
-    gap: 12px;
+    gap: 11px;
     width: 100%;
-    height: 175px;
+    height: 158px;
     margin: auto 0;
   }
   .card {
@@ -323,12 +343,12 @@
     position: relative;
     background: linear-gradient(150deg, var(--panel-light), var(--panel));
     border: 2px solid #334155;
-    border-radius: 22px;
+    border-radius: 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-size: 44px;
+    font-size: 42px;
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
@@ -360,15 +380,15 @@
     opacity: 1;
   }
   .card span {
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
-    margin-top: 6px;
+    margin-top: 5px;
     opacity: 0.85;
   }
   .card-tag {
     position: absolute;
-    top: 9px;
+    top: 8px;
     font-size: 10px;
     font-weight: 800;
     padding: 2px 8px;
@@ -380,15 +400,15 @@
   .controls {
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    margin-top: 6px;
+    gap: 6px;
+    margin-top: 4px;
   }
   button {
     width: 100%;
-    padding: 12px 14px;
+    padding: 11px 12px;
     border: none;
-    border-radius: 15px;
-    font-size: 14.5px;
+    border-radius: 14px;
+    font-size: 14px;
     font-weight: 800;
     cursor: pointer;
     transition: transform 0.1s ease, opacity 0.2s ease;
@@ -398,14 +418,14 @@
   .btn-start {
     background: linear-gradient(90deg, #ef4444, #f59e0b);
     color: #fff;
-    font-size: 17px;
+    font-size: 16.5px;
     box-shadow: 0 8px 26px rgba(239, 68, 68, 0.45);
   }
   .btn-scan {
     background: linear-gradient(90deg, #7e22ce, #a855f7);
     color: #fff;
-    font-size: 13px;
-    padding: 10px;
+    font-size: 12.5px;
+    padding: 9px 10px;
     box-shadow: 0 4px 15px rgba(168, 85, 247, 0.35);
   }
   .btn-scan:disabled {
@@ -414,9 +434,29 @@
     box-shadow: none;
     cursor: not-allowed;
   }
+  .cashout-row {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 6px;
+  }
+  .btn-half {
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: var(--gold);
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+  .btn-half:disabled {
+    background: #1e293b;
+    border-color: #334155;
+    color: #64748b;
+    cursor: not-allowed;
+  }
   .btn-cashout {
     background: var(--gold);
     color: #090d16;
+    font-size: 13px;
+    padding: 10px 8px;
     box-shadow: 0 6px 20px rgba(251, 191, 36, 0.3);
   }
   .btn-cashout:disabled {
@@ -430,14 +470,14 @@
     background: #0f172a;
     border: 1px solid #475569;
     color: #fff;
-    font-size: 12.5px;
-    padding: 9px;
+    font-size: 12px;
+    padding: 8px;
   }
   .btn-line {
     background: #16a34a;
     color: #fff;
-    font-size: 12.5px;
-    padding: 9px;
+    font-size: 12px;
+    padding: 8px;
   }
 
   /* モーダル */
@@ -521,7 +561,7 @@
 
   <!-- タイトル画面 -->
   <section class="start-screen" id="startScreen">
-    <div class="badge">HIGH-STAKES CHIP BETTING</div>
+    <div class="badge">TACTICAL EXPECTED-VALUE EDITION</div>
     <h1 class="game-logo">DOUBLE OR<br>ZERO</h1>
 
     <div class="wallet-banner">
@@ -544,12 +584,12 @@
     </div>
 
     <div class="rule-box">
-      ・手持ちチップ（初期300枚）から<strong>BET額</strong>を賭けて勝負<br>
-      ・AIヒントは<strong>約70%が真実、残りはブラフ（罠）</strong><br>
-      ・低確率で<strong>⚡5倍・👑10倍</strong>の爆発発生<br>
+      ・<strong>期待値・損益・スキャン費用（ポットの25%）</strong>を計算して勝負<br>
+      ・AIヒントは<strong>真実とブラフ（罠）</strong>が混在、履歴からクセを読め<br>
+      ・<strong>「50%利確」</strong>で半分確保し、残り半分で攻める戦術も可能<br>
       ・<strong>「利確して降りる」</strong>までポットは幻、外せば全没収
     </div>
-    <button class="btn-start" onclick="startGame()">チップを賭けて勝負する</button>
+    <button class="btn-start" onclick="startGame()">期待値勝負を始める</button>
   </section>
 
   <!-- ゲーム画面 -->
@@ -567,6 +607,18 @@
       <div class="pot-label" id="streakText">現在のテーブルポット（0連勝）</div>
       <div class="score" id="currentScore">0</div>
       <div class="next-reward" id="nextText">BET 100 枚 → 成功で <span>200 枚</span></div>
+    </div>
+
+    <!-- 期待値＆リスク計算 -->
+    <div class="ev-bar">
+      <div class="ev-box">
+        <div class="ev-title">続行時の平均期待値</div>
+        <div class="ev-num good" id="evValue">0 枚</div>
+      </div>
+      <div class="ev-box">
+        <div class="ev-title">外したときの損失（リスク）</div>
+        <div class="ev-num bad" id="riskValue">0 枚</div>
+      </div>
     </div>
 
     <!-- BET選択（ポット0のとき有効） -->
@@ -592,7 +644,7 @@
       <div class="hint-text" id="hintText">解析中...</div>
       <div class="history-bar">
         <span id="historyText">直近：まだなし</span>
-        <span id="biasText">偏り：50% / 50%</span>
+        <span id="aiLogText">AI実績：データなし</span>
       </div>
     </div>
 
@@ -603,11 +655,16 @@
 
     <div class="controls">
       <button class="btn-scan" id="scanBtn" onclick="useScan()">
-        🔮 完全透視スキャンを使う（残り 1 回 / 信頼度100%）
+        🔮 完全透視スキャン（費用: 50 枚 / 100%正解）
       </button>
-      <button class="btn-cashout" id="cashoutBtn" onclick="cashout()" disabled>
-        チップを賭けてカードを選ぼう
-      </button>
+      <div class="cashout-row">
+        <button class="btn-half" id="halfCashoutBtn" onclick="cashoutHalf()" disabled>
+          🌓 50%利確
+        </button>
+        <button class="btn-cashout" id="cashoutBtn" onclick="cashout()" disabled>
+          💰 全額利確して降りる
+        </button>
+      </div>
       <div class="share-row">
         <button class="btn-x" onclick="shareToX()">Xでシェア</button>
         <button class="btn-line" onclick="shareToLine()">LINEで送る</button>
@@ -667,7 +724,7 @@
       <button class="btn-x" onclick="shareToX()">Xで自慢する</button>
       <button class="btn-line" onclick="shareToLine()">LINEで共有</button>
     </div>
-    <button class="btn-retry" onclick="resetRoundToBet()">次のBETへ進む</button>
+    <button class="btn-retry" id="afterCashoutNextBtn" onclick="resetRoundToBet()">次のBETへ進む</button>
     <button class="btn-ghost" onclick="backToTitle()">タイトルへ戻る</button>
   </div>
 </div>
@@ -699,10 +756,11 @@
   let currentWinningSide = 0;
   let currentHintSuggestsSide = 0;
   let isCurrentHintBluff = false;
+  let bluffChanceCurrent = 0.28;
   let currentMultiplier = 2;
-  let scanCount = 1;
   let isScanActive = false;
-  let winHistory = [];
+  let winHistory = []; // 0=左, 1=右
+  let aiTruthLog = []; // true=AIの注目通りが正解, false=ブラフ
 
   function saveChips() {
     localStorage.setItem(CHIP_STORAGE_KEY, String(chips));
@@ -721,6 +779,11 @@
     if (chips <= 0) return 0;
     if (selectedBetMode === "ALL") return chips;
     return Math.min(selectedBetMode, chips);
+  }
+
+  function getScanCost() {
+    const base = pot > 0 ? pot : getActiveBetAmount();
+    return Math.max(50, Math.floor(base * 0.25));
   }
 
   function selectBet(mode) {
@@ -795,8 +858,8 @@
   function rollRoundMultiplier() {
     if (streak === 0) return 2;
     const r = Math.random();
-    if (r < 0.03) return 10;
-    if (r < 0.15) return 5;
+    if (r < 0.04) return 10;
+    if (r < 0.18) return 5;
     return 2;
   }
 
@@ -825,9 +888,9 @@
     if (winHistory.length >= 3) {
       const last3 = winHistory.slice(-3);
       if (last3.every(v => v === 0)) {
-        currentWinningSide = Math.random() < 0.62 ? 1 : 0;
+        currentWinningSide = Math.random() < 0.65 ? 1 : 0;
       } else if (last3.every(v => v === 1)) {
-        currentWinningSide = Math.random() < 0.62 ? 0 : 1;
+        currentWinningSide = Math.random() < 0.65 ? 0 : 1;
       } else {
         currentWinningSide = Math.random() < 0.5 ? 0 : 1;
       }
@@ -835,12 +898,12 @@
       currentWinningSide = Math.random() < 0.5 ? 0 : 1;
     }
 
-    const bluffChance = Math.min(0.28 + streak * 0.02, 0.42);
-    isCurrentHintBluff = Math.random() < bluffChance;
+    bluffChanceCurrent = Math.min(0.28 + streak * 0.02, 0.42);
+    isCurrentHintBluff = Math.random() < bluffChanceCurrent;
     currentHintSuggestsSide = isCurrentHintBluff ? (1 - currentWinningSide) : currentWinningSide;
 
     const sideLabel = currentHintSuggestsSide === 0 ? "LEFT（左）" : "RIGHT（右）";
-    const trustPercent = Math.round((1 - bluffChance) * 100);
+    const trustPercent = Math.round((1 - bluffChanceCurrent) * 100);
     const patterns = [
       `微弱な反応あり。今回は【${sideLabel}】が本命の気配。`,
       `ディーラーの視線が【${sideLabel}】に一瞬流れた…`,
@@ -869,36 +932,50 @@
 
   function updateHistoryUI() {
     const histEl = document.getElementById("historyText");
-    const biasEl = document.getElementById("biasText");
+    const aiLogEl = document.getElementById("aiLogText");
+
     if (winHistory.length === 0) {
       histEl.textContent = "直近：まだなし";
-      biasEl.textContent = "偏り：50% / 50%";
+      aiLogEl.textContent = "AI実績：データなし";
       return;
     }
     const recent = winHistory.slice(-5).map(v => (v === 0 ? "左" : "右")).join("→");
-    const leftCount = winHistory.filter(v => v === 0).length;
-    const leftRate = Math.round((leftCount / winHistory.length) * 100);
     histEl.textContent = `直近：${recent}`;
-    biasEl.textContent = `左${leftRate}% / 右${100 - leftRate}%`;
+
+    const recentAi = aiTruthLog.slice(-5).map(ok => (ok ? "✅" : "🎭")).join("");
+    aiLogEl.textContent = `AI実績：${recentAi}`;
   }
 
   function updateScanButton() {
     const scanBtn = document.getElementById("scanBtn");
+    const cost = getScanCost();
+    const canPay = pot > 0 ? pot >= cost : chips >= cost;
+
     if (isScanActive) {
       scanBtn.disabled = true;
       scanBtn.textContent = "🔮 完全透視中（正解ロック済み）";
-    } else if (scanCount > 0) {
+    } else if (canPay) {
       scanBtn.disabled = false;
-      scanBtn.textContent = `🔮 完全透視スキャンを使う（残り ${scanCount} 回 / 信頼度100%）`;
+      scanBtn.textContent = `🔮 完全透視スキャン（費用: ${cost.toLocaleString()} 枚 / 100%正解）`;
     } else {
       scanBtn.disabled = true;
-      scanBtn.textContent = "🔮 完全透視スキャン（使用済み）";
+      scanBtn.textContent = `🔮 透視スキャン（残高/ポット不足：${cost.toLocaleString()} 枚必要）`;
     }
   }
 
   function useScan() {
-    if (scanCount <= 0 || isScanActive || isLocked) return;
-    scanCount--;
+    if (isScanActive || isLocked) return;
+    const cost = getScanCost();
+
+    if (pot > 0) {
+      if (pot < cost) return;
+      pot -= cost;
+    } else {
+      if (chips < cost) return;
+      chips -= cost;
+      saveChips();
+    }
+
     isScanActive = true;
     playTone(987.77, "sine", 0.3);
 
@@ -916,8 +993,10 @@
     const trustBadge = document.getElementById("trustBadge");
     trustBadge.className = "trust-badge high";
     trustBadge.textContent = "完全透視 100%";
-    document.getElementById("hintText").textContent = `【透視完了】正解は確実に ${sideLabel} です！`;
+    document.getElementById("hintText").textContent =
+      `【透視完了（-${cost.toLocaleString()}枚）】正解は確実に ${sideLabel} です！`;
 
+    updateUI();
     updateScanButton();
   }
 
@@ -949,14 +1028,26 @@
     const baseStake = pot > 0 ? pot : getActiveBetAmount();
     const nextPts = baseStake * currentMultiplier;
     document.getElementById("nextText").innerHTML = baseStake > 0
-      ? `BET ${baseStake.toLocaleString()} 枚 → 成功で <span>${nextPts.toLocaleString()} 枚</span>`
+      ? `対象 ${baseStake.toLocaleString()} 枚 → 成功で <span>${nextPts.toLocaleString()} 枚</span>`
       : `チップ不足です（＋110円からチャージしてください）`;
 
-    const btn = document.getElementById("cashoutBtn");
-    btn.disabled = pot === 0;
-    btn.textContent = pot === 0
+    // 期待値計算：成功確率(0.5) * 勝利後ポット + 失敗確率(0.5) * 0
+    const ev = baseStake > 0 ? Math.round(nextPts * 0.5) : 0;
+    document.getElementById("evValue").textContent = `${ev.toLocaleString()} 枚`;
+    document.getElementById("riskValue").textContent = `-${pot.toLocaleString()} 枚`;
+
+    const halfBtn = document.getElementById("halfCashoutBtn");
+    const fullBtn = document.getElementById("cashoutBtn");
+    const canHalf = pot >= 20;
+    halfBtn.disabled = !canHalf;
+    halfBtn.textContent = canHalf
+      ? `🌓 50%利確 (${Math.floor(pot / 2).toLocaleString()}枚)`
+      : "🌓 50%利確";
+
+    fullBtn.disabled = pot === 0;
+    fullBtn.textContent = pot === 0
       ? "BET額を選んでカードをタップ"
-      : `💰 ${pot.toLocaleString()} 枚 を利確して降りる`;
+      : `💰 全額利確 (${pot.toLocaleString()}枚)`;
   }
 
   function choose(selected) {
@@ -1001,6 +1092,7 @@
 
       const isWin = selected === currentWinningSide;
       winHistory.push(currentWinningSide);
+      aiTruthLog.push(!isCurrentHintBluff);
 
       if (isWin) {
         if (currentMultiplier >= 5) {
@@ -1066,10 +1158,8 @@
     c1.innerHTML = "?<span>RIGHT</span>";
   }
 
-  function cashout() {
-    if (pot === 0 || isLocked) return;
+  function finalizeSecured(secured, isHalf) {
     playTone(880, "triangle", 0.3);
-    const secured = pot;
     lastSecuredScore = secured;
 
     chips += secured;
@@ -1084,25 +1174,50 @@
       isNewBest = true;
     }
 
-    pot = 0;
-    streak = 0;
-    updateUI();
-
-    document.getElementById("cashoutMessage").innerHTML = isNewBest
-      ? `🎉 NEW RECORD!!<br><strong>${secured.toLocaleString()}</strong> 枚 を残高に利確！`
-      : `<strong>${secured.toLocaleString()}</strong> 枚 を残高に利確！`;
-
-    const ifContinued = secured * currentMultiplier;
-    document.getElementById("devilWhisperText").textContent =
-      `👿 悪魔の囁き：もしあと1回だけ攻めていたら ${ifContinued.toLocaleString()} 枚 になっていました…`;
+    if (isHalf) {
+      pot = Math.max(0, pot - secured);
+      updateUI();
+      updateScanButton();
+      document.getElementById("cashoutMessage").innerHTML =
+        `🌓 50%利確成功！<br><strong>${secured.toLocaleString()}</strong> 枚 を確保（残り <strong>${pot.toLocaleString()}</strong> 枚で続行可）`;
+      document.getElementById("devilWhisperText").textContent =
+        `💡 戦術メモ：残りの ${pot.toLocaleString()} 枚をそのまま次ラウンドのBETとして攻められます。`;
+      document.getElementById("afterCashoutNextBtn").textContent = "残りポットでそのまま続行";
+      document.getElementById("afterCashoutNextBtn").onclick = () => {
+        closeAllModals();
+        isLocked = false;
+      };
+    } else {
+      pot = 0;
+      streak = 0;
+      updateUI();
+      document.getElementById("cashoutMessage").innerHTML = isNewBest
+        ? `🎉 NEW RECORD!!<br><strong>${secured.toLocaleString()}</strong> 枚 を残高に利確！`
+        : `<strong>${secured.toLocaleString()}</strong> 枚 を残高に利確！`;
+      const ifContinued = secured * currentMultiplier;
+      document.getElementById("devilWhisperText").textContent =
+        `👿 悪魔の囁き：もしあと1回だけ攻めていたら ${ifContinued.toLocaleString()} 枚 になっていました…`;
+      document.getElementById("afterCashoutNextBtn").textContent = "次のBETへ進む";
+      document.getElementById("afterCashoutNextBtn").onclick = resetRoundToBet;
+    }
 
     document.getElementById("cashoutModal").classList.add("show");
+  }
+
+  function cashoutHalf() {
+    if (pot < 20 || isLocked) return;
+    const half = Math.floor(pot / 2);
+    finalizeSecured(half, true);
+  }
+
+  function cashout() {
+    if (pot === 0 || isLocked) return;
+    finalizeSecured(pot, false);
   }
 
   function resetRoundToBet() {
     streak = 0;
     pot = 0;
-    scanCount = 1;
     closeAllModals();
     prepareRound();
     isLocked = false;
@@ -1118,11 +1233,8 @@
 
   /* 110円チャージモーダル */
   function openChargeModal(customMsg = null) {
-    if (customMsg) {
-      document.getElementById("chargeModalSub").innerHTML = customMsg;
-    } else {
-      document.getElementById("chargeModalSub").innerHTML = "チップを追加して勝負を続行！";
-    }
+    document.getElementById("chargeModalSub").innerHTML =
+      customMsg || "チップを追加して勝負を続行！";
     document.getElementById("chargeStatusNote").textContent = STRIPE_CHARGE_110_URL
       ? "スマホ決済（Apple Pay / Google Pay / カード）へ移動します"
       : "（決済URL未設定のためテスト即時チャージで動作中）";
@@ -1175,7 +1287,7 @@
   function buildShareText() {
     const targetScore = lastSecuredScore > 0 ? lastSecuredScore : bestScore;
     const url = "https://kauokazu0018-svg.github.io/doubleorzero/";
-    return `【DOUBLE OR ZERO】チップを賭けて一撃 ${targetScore.toLocaleString()} 枚獲得！（現在残高：${chips.toLocaleString()} 枚）\n${url}`;
+    return `【DOUBLE OR ZERO】期待値勝負で一撃 ${targetScore.toLocaleString()} 枚獲得！（現在残高：${chips.toLocaleString()} 枚）\n${url}`;
   }
 
   function shareToX() {
