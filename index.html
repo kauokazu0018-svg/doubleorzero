@@ -529,7 +529,7 @@
         <div class="wallet-label">保有チップ残高</div>
         <div class="wallet-amount"><span id="titleChips">300</span> 枚</div>
       </div>
-      <button class="btn-mini-charge" onclick="openChargeModal()">＋ 100円チャージ</button>
+      <button class="btn-mini-charge" onclick="openChargeModal()">＋ 110円チャージ</button>
     </div>
 
     <div class="stats-grid">
@@ -557,7 +557,7 @@
     <div class="header">
       <div class="chip-box">
         <div class="chip-val">🪙 <span id="headerChips">300</span> 枚</div>
-        <button class="btn-top-charge" onclick="openChargeModal()">＋100円</button>
+        <button class="btn-top-charge" onclick="openChargeModal()">＋110円</button>
       </div>
       <div class="best-score">MAX POT: <span id="bestScore">0</span></div>
     </div>
@@ -617,18 +617,18 @@
 
 </div>
 
-<!-- 100円チャージモーダル -->
+<!-- 110円チャージモーダル -->
 <div class="overlay" id="chargeModal">
   <div class="modal-box">
-    <div class="modal-title shop">🪙 100円チップチャージ</div>
+    <div class="modal-title shop">🪙 110円チップチャージ</div>
     <div class="modal-sub" id="chargeModalSub">
       チップを追加して勝負を続行！
     </div>
 
     <div class="charge-card">
-      <div class="charge-chips">＋1,000 チップ</div>
-      <div class="charge-desc">1回100円のワンコインチャージ</div>
-      <button class="btn-start" onclick="buyChip100()">¥100 でチャージする</button>
+      <div class="charge-chips">＋500 チップ</div>
+      <div class="charge-desc">1回110円（税込）のワンコインチャージ</div>
+      <button class="btn-start" onclick="buyChip110()">¥110 でチャージする</button>
     </div>
 
     <div style="font-size:11px;color:#94a3b8;" id="chargeStatusNote">
@@ -647,7 +647,7 @@
       <span style="font-size:12px;color:#94a3b8;" id="bluffResultText"></span>
     </div>
     <button class="btn-start" onclick="openChargeModalFromCrash()">
-      🪙 100円で1,000枚チャージして取り返す
+      🪙 110円で500枚チャージして取り返す
     </button>
     <button class="btn-retry" onclick="continueWithRemainingChips()">残りの手持ちチップで続ける</button>
   </div>
@@ -673,10 +673,10 @@
 </div>
 
 <script>
-  // Stripe Payment Links の100円用URLを設定してください
-  // 完了時リダイレクト先：https://kauokazu0018-svg.github.io/doubleorzero/?charge=1000
-  const STRIPE_CHARGE_100_URL = "https://buy.stripe.com/4gMcN424yfvhar9ewY2Nq00";
-  const CHARGE_100_AMOUNT = 500;
+  // Stripe Payment Links の110円用URLを設定してください
+  // 完了時リダイレクト先：https://kauokazu0018-svg.github.io/doubleorzero/?charge=500
+  const STRIPE_CHARGE_110_URL = "";
+  const CHARGE_110_AMOUNT = 500;
   const INITIAL_CHIPS = 300;
   const CHIP_STORAGE_KEY = "doz_chips_v2";
 
@@ -950,7 +950,7 @@
     const nextPts = baseStake * currentMultiplier;
     document.getElementById("nextText").innerHTML = baseStake > 0
       ? `BET ${baseStake.toLocaleString()} 枚 → 成功で <span>${nextPts.toLocaleString()} 枚</span>`
-      : `チップ不足です（＋100円からチャージしてください）`;
+      : `チップ不足です（＋110円からチャージしてください）`;
 
     const btn = document.getElementById("cashoutBtn");
     btn.disabled = pot === 0;
@@ -966,7 +966,7 @@
     if (pot === 0) {
       const bet = getActiveBetAmount();
       if (bet <= 0) {
-        openChargeModal("チップが残っていません！100円チャージして勝負を続けよう");
+        openChargeModal("チップが残っていません！110円チャージして勝負を続けよう");
         return;
       }
       chips -= bet;
@@ -1110,20 +1110,20 @@
 
   function continueWithRemainingChips() {
     if (chips <= 0) {
-      openChargeModal("手持ちチップが0枚です！100円チャージして続けよう");
+      openChargeModal("手持ちチップが0枚です！110円チャージして続けよう");
       return;
     }
     resetRoundToBet();
   }
 
-  /* 100円チャージモーダル */
+  /* 110円チャージモーダル */
   function openChargeModal(customMsg = null) {
     if (customMsg) {
       document.getElementById("chargeModalSub").innerHTML = customMsg;
     } else {
       document.getElementById("chargeModalSub").innerHTML = "チップを追加して勝負を続行！";
     }
-    document.getElementById("chargeStatusNote").textContent = STRIPE_CHARGE_100_URL
+    document.getElementById("chargeStatusNote").textContent = STRIPE_CHARGE_110_URL
       ? "スマホ決済（Apple Pay / Google Pay / カード）へ移動します"
       : "（決済URL未設定のためテスト即時チャージで動作中）";
     document.getElementById("chargeModal").classList.add("show");
@@ -1141,16 +1141,16 @@
     }
   }
 
-  function buyChip100() {
-    if (STRIPE_CHARGE_100_URL) {
-      window.location.href = STRIPE_CHARGE_100_URL;
+  function buyChip110() {
+    if (STRIPE_CHARGE_110_URL) {
+      window.location.href = STRIPE_CHARGE_110_URL;
       return;
     }
 
-    chips += CHARGE_100_AMOUNT;
+    chips += CHARGE_110_AMOUNT;
     saveChips();
     playJackpotFanfare();
-    alert(`【テストチャージ完了】チップ ${CHARGE_100_AMOUNT.toLocaleString()} 枚を追加しました！`);
+    alert(`【テストチャージ完了】チップ ${CHARGE_110_AMOUNT.toLocaleString()} 枚を追加しました！`);
     closeAllModals();
     if (document.getElementById("gameScreen").classList.contains("active")) {
       resetRoundToBet();
