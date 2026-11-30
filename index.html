@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ちいさな鍛冶屋と魔物の塔（試作版）</title>
+<title>HORSE DASH - ポイント育成＆名馬アクション</title>
 <style>
   :root {
-    --bg: #0c101b;
-    --panel: #161e31;
+    --bg: #0b1120;
+    --panel: #131c31;
     --panel-2: #1e293b;
     --accent: #38bdf8;
     --gold: #fbbf24;
     --danger: #ef4444;
-    --fire: #f97316;
     --success: #22c55e;
     --purple: #a855f7;
     --text: #f8fafc;
@@ -21,6 +20,7 @@
   }
   * {
     box-sizing: border-box;
+    user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
   html, body {
@@ -28,7 +28,7 @@
     padding: 0;
     width: 100%;
     min-height: 100%;
-    background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 72%);
+    background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 75%);
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
     overflow-x: hidden;
@@ -36,1366 +36,1303 @@
   body {
     display: flex;
     justify-content: center;
-    padding: 8px 10px 84px;
+    padding: 8px 10px calc(24px + env(safe-area-inset-bottom));
   }
   .app {
     width: 100%;
     max-width: 420px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
-  /* 上部ヘッダー・素材バー */
-  .top-header {
-    background: rgba(22, 30, 49, 0.95);
+  /* ヘッダー */
+  .header {
+    background: rgba(19, 28, 49, 0.96);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 10px 12px;
+    border-radius: 15px;
+    padding: 8px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .title-text {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pt-badge {
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 900;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .btn-charge-mini {
+    padding: 5px 9px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* タブ切り替え */
+  .top-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .tab-btn {
+    padding: 9px 6px;
+    border-radius: 12px;
+    background: #162036;
+    border: 1px solid #334155;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: rgba(56, 189, 248, 0.22);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .tab-btn.shop-tab.active {
+    background: rgba(251, 191, 36, 0.22);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .pane { display: none; flex-direction: column; gap: 7px; }
+  .pane.active { display: flex; }
+
+  /* 育成・厩舎パネル */
+  .card {
+    background: rgba(19, 28, 49, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+  }
+  .horse-hero {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid #475569;
+    border-radius: 15px;
+    padding: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .horse-avatar {
+    font-size: 38px;
+    line-height: 1;
+  }
+  .horse-info {
+    flex: 1;
+    margin-left: 11px;
+  }
+  .horse-name {
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+  }
+  .horse-skill {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+
+  .train-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .train-row {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid #334155;
+    border-radius: 13px;
+    padding: 9px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
   }
-  .game-title {
+  .train-label {
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #f8fafc;
+  }
+  .train-sub {
+    font-size: 10.5px;
+    color: var(--accent);
+    margin-top: 2px;
+  }
+  .btn-train {
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f59e0b, #ea580c);
+    border: none;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-train:disabled {
+    background: #1e293b;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+
+  /* 名馬ショップ＆500円単一課金 */
+  .charge-box {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.16));
+    border: 1.5px solid var(--gold);
+    border-radius: 15px;
+    padding: 11px;
+  }
+  .charge-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .charge-title {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .charge-desc {
+    font-size: 11px;
+    color: #e2e8f0;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .btn-charge-500 {
+    width: 100%;
+    padding: 11px;
+    border-radius: 11px;
+    border: none;
+    background: linear-gradient(90deg, #f59e0b, #ef4444);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .breed-card {
+    background: rgba(15, 23, 42, 0.94);
+    border: 1.5px solid #334155;
+    border-radius: 15px;
+    padding: 11px;
+  }
+  .breed-card.pegasus {
+    border-color: var(--accent);
+    background: linear-gradient(145deg, rgba(56, 189, 248, 0.12), rgba(15, 23, 42, 0.96));
+  }
+  .breed-card.thoroughbred {
+    border-color: var(--gold);
+    background: linear-gradient(145deg, rgba(251, 191, 36, 0.14), rgba(15, 23, 42, 0.96));
+  }
+  .breed-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .breed-title {
     font-size: 14px;
     font-weight: 900;
     color: #fff;
   }
-  .floor-badge {
+  .price-tag {
     font-size: 11px;
-    font-weight: 800;
-    color: var(--gold);
-    background: rgba(251, 191, 36, 0.14);
-    border: 1px solid rgba(251, 191, 36, 0.35);
-    padding: 3px 8px;
+    font-weight: 900;
+    padding: 3px 9px;
     border-radius: 999px;
-    white-space: nowrap;
+    background: var(--accent);
+    color: #090d16;
   }
-  .btn-reset-save {
-    padding: 5px 8px;
-    border-radius: 8px;
-    background: #0f172a;
+  .price-tag.gold-tag {
+    background: var(--gold);
+    color: #090d16;
+  }
+  .breed-stats {
+    font-size: 11px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  .btn-unlock-pt {
+    width: 100%;
+    padding: 10px;
+    border-radius: 11px;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    background: linear-gradient(90deg, #0284c7, #6366f1);
+    color: #fff;
+  }
+  .btn-unlock-pt.gold-btn {
+    background: linear-gradient(90deg, #f59e0b, #ea580c);
+  }
+  .btn-unlock-pt:disabled {
+    background: #1e293b;
+    color: #64748b;
+    cursor: not-allowed;
+  }
+  .btn-equip-horse {
+    width: 100%;
+    padding: 9px;
+    border-radius: 11px;
     border: 1px solid #475569;
-    color: var(--muted);
-    font-size: 10.5px;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
-    white-space: nowrap;
+  }
+  .btn-equip-horse.selected {
+    background: rgba(34, 197, 94, 0.22);
+    border-color: #4ade80;
+    color: #86efac;
   }
 
-  .mat-bar {
+  /* コース選択＆アクションキャンバス */
+  .stage-bar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 4px;
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid #1e293b;
-    border-radius: 14px;
-    padding: 7px 6px;
-    text-align: center;
   }
-  .mat-item-name {
-    font-size: 9.5px;
-    color: var(--muted);
-    font-weight: 700;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .mat-item-val {
-    font-size: 13px;
+  .stage-chip {
+    padding: 7px 2px;
+    border-radius: 9px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    font-size: 11px;
     font-weight: 900;
-    color: #f8fafc;
-    margin-top: 1px;
+    cursor: pointer;
   }
-  .mat-item-val.fire-ore { color: #fb923c; }
-  .mat-item-val.fang { color: #fde047; }
-
-  /* カード・パネル共通 */
-  .card {
-    background: rgba(22, 30, 49, 0.95);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 13px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-  }
-  .sec-title {
-    font-size: 14px;
-    font-weight: 900;
+  .stage-chip.active {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: var(--accent);
     color: #fff;
-    margin: 0 0 8px;
+  }
+  .stage-chip.hard {
+    border-color: rgba(245, 158, 11, 0.5);
+  }
+
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #334155;
+    background: #0f172a;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 235px;
+  }
+  .hud-overlay {
+    position: absolute;
+    top: 7px;
+    left: 8px;
+    right: 8px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-  }
-  .sub-text {
-    font-size: 12px;
-    color: #cbd5e1;
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  /* ホーム画面 */
-  .shop-stage {
-    background: linear-gradient(160deg, #1e293b, #0f172a);
-    border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .duo-row {
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    padding: 6px 0 10px;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-    margin-bottom: 10px;
-  }
-  .char-box {
-    text-align: center;
-  }
-  .char-emoji {
-    font-size: 32px;
-    line-height: 1.1;
-  }
-  .char-label {
     font-size: 11px;
-    font-weight: 800;
-    color: #e2e8f0;
-    margin-top: 3px;
-  }
-  .equip-summary {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    font-size: 11.5px;
-  }
-  .equip-pill {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #334155;
-    border-radius: 11px;
-    padding: 8px;
-  }
-  .equip-pill-k { color: var(--muted); font-size: 10px; font-weight: 700; }
-  .equip-pill-v { color: var(--accent); font-weight: 900; margin-top: 2px; }
-
-  .expedition-banner {
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid #475569;
-    border-radius: 14px;
-    padding: 11px;
-    margin-bottom: 10px;
-  }
-  .exp-status-title {
-    font-size: 12.5px;
     font-weight: 900;
-    color: var(--gold);
-    margin-bottom: 4px;
-  }
-  .exp-status-desc {
-    font-size: 11.5px;
-    color: #cbd5e1;
-    line-height: 1.45;
-    margin-bottom: 8px;
+    pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
   }
 
-  /* ボタン類 */
-  button {
-    font-family: inherit;
-    border: none;
+  /* スマホ操作ボタン */
+  .pad-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .pad-btn {
+    padding: 15px 8px;
+    border-radius: 14px;
+    background: #1e293b;
+    border: 2px solid #475569;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
     cursor: pointer;
     touch-action: manipulation;
-    transition: transform 0.08s ease, opacity 0.15s ease;
   }
-  button:active:not(:disabled) { transform: scale(0.97); }
-  button:disabled { opacity: 0.42; cursor: not-allowed; }
+  .pad-btn:active, .pad-btn.pressed {
+    background: rgba(56, 189, 248, 0.35);
+    border-color: var(--accent);
+    transform: scale(0.96);
+  }
+  .pad-btn.jump {
+    background: linear-gradient(145deg, #0284c7, #4f46e5);
+    border-color: #7dd3fc;
+  }
 
-  .btn-primary {
+  .btn-go {
     width: 100%;
-    padding: 12px;
+    padding: 11px;
     border-radius: 13px;
-    background: linear-gradient(90deg, #0284c7, #6366f1);
+    border: none;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
     color: #fff;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 900;
+    cursor: pointer;
   }
-  .btn-battle {
+
+  /* モーダル */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 22, 0.9);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 30;
+    text-align: center;
+  }
+  .overlay.show { display: flex; }
+  .modal-box {
+    background: var(--panel);
+    border: 1px solid #475569;
+    border-radius: 22px;
+    padding: 20px 16px;
     width: 100%;
-    padding: 13px;
-    border-radius: 14px;
-    background: linear-gradient(90deg, #ef4444, #f97316);
-    color: #fff;
-    font-size: 14.5px;
-    font-weight: 900;
-    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+    max-width: 370px;
   }
-  .btn-gold {
+  .modal-title {
+    font-size: 21px;
+    font-weight: 900;
+    margin: 0 0 8px;
+  }
+  .modal-desc {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .btn-modal {
     width: 100%;
     padding: 11px;
     border-radius: 12px;
-    background: var(--gold);
-    color: #0f172a;
+    border: none;
     font-size: 13px;
     font-weight: 900;
-  }
-  .btn-sub {
-    width: 100%;
-    padding: 10px;
-    border-radius: 12px;
-    background: #1e293b;
-    border: 1px solid #475569;
-    color: #e2e8f0;
-    font-size: 12px;
-    font-weight: 800;
-  }
-  .btn-shop-test {
-    width: 100%;
-    padding: 10px;
-    border-radius: 12px;
-    background: rgba(168, 85, 247, 0.2);
-    border: 1px solid rgba(168, 85, 247, 0.55);
-    color: #f3e8ff;
-    font-size: 12px;
-    font-weight: 800;
-  }
-
-  /* 鍛冶屋リスト */
-  .item-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .gear-card {
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid #334155;
-    border-radius: 14px;
-    padding: 11px;
-  }
-  .gear-card.locked {
-    opacity: 0.65;
-    border-style: dashed;
-  }
-  .gear-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 4px;
-  }
-  .gear-name {
-    font-size: 13.5px;
-    font-weight: 900;
-    color: #fff;
-  }
-  .tag {
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
-  .tag-equipped {
-    background: rgba(34, 197, 94, 0.2);
-    color: #86efac;
-    border: 1px solid rgba(34, 197, 94, 0.45);
-  }
-  .tag-fire {
-    background: rgba(249, 115, 22, 0.22);
-    color: #fdba74;
-    border: 1px solid rgba(249, 115, 22, 0.45);
-  }
-  .tag-lock {
-    background: rgba(148, 163, 184, 0.18);
-    color: #cbd5e1;
-  }
-  .gear-stat {
-    font-size: 11.5px;
-    color: var(--accent);
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .gear-cost {
-    font-size: 11px;
-    color: #cbd5e1;
-    line-height: 1.45;
-    margin-bottom: 8px;
-  }
-  .btn-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-  .btn-sm {
-    padding: 8px;
-    border-radius: 10px;
-    font-size: 11.5px;
-    font-weight: 800;
-  }
-
-  /* 遠征カード */
-  .exp-card {
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid #334155;
-    border-radius: 14px;
-    padding: 11px;
-  }
-  .exp-card.locked {
-    opacity: 0.58;
-  }
-  .exp-title {
-    font-size: 13.5px;
-    font-weight: 900;
-    color: #fff;
-    margin-bottom: 3px;
-  }
-  .exp-meta {
-    font-size: 11px;
-    color: var(--gold);
-    font-weight: 800;
-    margin-bottom: 4px;
-  }
-  .exp-rewards {
-    font-size: 11.5px;
-    color: #e2e8f0;
-    margin-bottom: 8px;
-  }
-
-  /* 塔・戦闘画面 */
-  .floor-selector {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 5px;
-    margin-bottom: 10px;
-  }
-  .floor-btn {
-    padding: 8px 4px;
-    border-radius: 10px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    color: #cbd5e1;
-    font-size: 11.5px;
-    font-weight: 900;
-  }
-  .floor-btn.active {
-    background: rgba(239, 68, 68, 0.25);
-    border-color: #f87171;
-    color: #fff;
-  }
-  .boss-box {
-    background: rgba(15, 23, 42, 0.95);
-    border: 1px solid #334155;
-    border-radius: 15px;
-    padding: 11px;
-    margin-bottom: 10px;
-  }
-  .boss-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-  }
-  .boss-name {
-    font-size: 14.5px;
-    font-weight: 900;
-    color: #fca5a5;
-  }
-  .boss-hp-txt {
-    font-size: 12px;
-    font-weight: 900;
-    color: #fff;
-  }
-  .hp-bar-bg {
-    width: 100%;
-    height: 10px;
-    background: #090d16;
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid #334155;
+    cursor: pointer;
     margin-bottom: 7px;
   }
-  .hp-bar-fill {
-    height: 100%;
-    width: 100%;
-    transition: width 0.2s ease;
-  }
-  .hp-boss { background: linear-gradient(90deg, #ef4444, #f97316); }
-  .hp-hero { background: linear-gradient(90deg, #22c55e, #38bdf8); }
-
-  .battle-log {
-    background: #090d16;
-    border: 1px solid #1e293b;
-    border-radius: 12px;
-    padding: 9px;
-    height: 128px;
-    overflow-y: auto;
-    font-size: 11px;
-    line-height: 1.5;
-    color: #cbd5e1;
-    margin-bottom: 10px;
-  }
-  .result-panel {
-    border-radius: 14px;
-    padding: 12px;
-    margin-bottom: 10px;
-    font-size: 12px;
-    line-height: 1.55;
-  }
-  .result-panel.win {
-    background: rgba(34, 197, 94, 0.14);
-    border: 1px solid rgba(34, 197, 94, 0.5);
-    color: #dcfce7;
-  }
-  .result-panel.lose {
-    background: rgba(239, 68, 68, 0.16);
-    border: 1px solid rgba(239, 68, 68, 0.55);
-    color: #fee2e2;
-  }
-
-  /* 試作テスト用パックカード */
-  .test-pack {
-    background: rgba(15, 23, 42, 0.92);
-    border: 1px solid #475569;
-    border-radius: 14px;
-    padding: 11px;
-    margin-bottom: 8px;
-  }
-
-  /* 下部固定タブ */
-  .bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(12, 16, 27, 0.97);
-    border-top: 1px solid #334155;
-    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
-    display: flex;
-    justify-content: center;
-    z-index: 20;
-  }
-  .nav-inner {
-    width: 100%;
-    max-width: 420px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-  }
-  .nav-btn {
-    padding: 8px 4px;
-    border-radius: 11px;
-    background: #161e31;
-    color: #94a3b8;
-    font-size: 11px;
-    font-weight: 900;
-  }
-  .nav-btn.active {
-    background: rgba(56, 189, 248, 0.22);
-    border: 1px solid var(--accent);
-    color: #fff;
-  }
-  .tab-pane { display: none; }
-  .tab-pane.active { display: block; }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- ヘッダー -->
-  <header class="top-header">
-    <div>
-      <div class="game-title">⚒️ ちいさな鍛冶屋と魔物の塔</div>
-      <div style="font-size:10px;color:var(--muted);">縦画面ソロRPG・試作版（1〜5階）</div>
-    </div>
-    <div style="display:flex;align-items:center;gap:6px;">
-      <span class="floor-badge" id="headerMaxFloor">到達: 1階</span>
-      <button type="button" class="btn-reset-save" onclick="resetSave()">初期化</button>
+  <header class="header">
+    <div class="title-text">🐎 HORSE DASH</div>
+    <div class="header-right">
+      <div class="pt-badge">⭐ <span id="ptCount">0</span> PT</div>
+      <button type="button" class="btn-charge-mini" onclick="openChargeModal()">＋500円チャージ</button>
     </div>
   </header>
 
-  <!-- 所持素材バー -->
-  <section class="mat-bar">
-    <div>
-      <div class="mat-item-name">鉄くず</div>
-      <div class="mat-item-val" id="matScrap">4</div>
+  <nav class="top-tabs">
+    <button type="button" class="tab-btn active" id="tabBtn-run" onclick="switchPane('run')">🏁 コース出走</button>
+    <button type="button" class="tab-btn" id="tabBtn-train" onclick="switchPane('train')">⭐ ポイント育成</button>
+    <button type="button" class="tab-btn shop-tab" id="tabBtn-shop" onclick="switchPane('shop')">👑 名馬・課金</button>
+  </nav>
+
+  <!-- 1. コース出走 -->
+  <section class="pane active" id="pane-run">
+    <div class="stage-bar" id="stageBar"></div>
+
+    <div class="canvas-wrap">
+      <div class="hud-overlay">
+        <span id="hudStageInfo">STAGE 1 草原ロード</span>
+        <span id="hudHpInfo">❤️ 2 / 2</span>
+        <span id="hudDistInfo">残り 100%</span>
+      </div>
+      <canvas id="gameCanvas" width="400" height="235"></canvas>
     </div>
-    <div>
-      <div class="mat-item-name">銅の欠片</div>
-      <div class="mat-item-val" id="matCopper">2</div>
-    </div>
-    <div>
-      <div class="mat-item-name">魔導石</div>
-      <div class="mat-item-val" id="matMana">2</div>
-    </div>
-    <div>
-      <div class="mat-item-name">耐火鉱石</div>
-      <div class="mat-item-val fire-ore" id="matFireOre">2</div>
-    </div>
-    <div>
-      <div class="mat-item-name">火竜の牙</div>
-      <div class="mat-item-val fang" id="matFang">0</div>
+
+    <button type="button" class="btn-go" id="startRunBtn" onclick="startCourse()">
+      🏇 STAGE 1 スタート！（クリアで +3 PT）
+    </button>
+
+    <div class="pad-row">
+      <button type="button" class="pad-btn" id="btnLeft">◀ 左</button>
+      <button type="button" class="pad-btn" id="btnRight">右 ▶</button>
+      <button type="button" class="pad-btn jump" id="btnJump">🐎 JUMP</button>
     </div>
   </section>
 
-  <!-- 1. ホームタブ -->
-  <section class="tab-pane active" id="tab-home">
+  <!-- 2. ポイント育成 -->
+  <section class="pane" id="pane-train">
     <div class="card">
-      <div class="shop-stage">
-        <div class="duo-row">
-          <div class="char-box">
-            <div class="char-emoji">🧔🏽‍♂️</div>
-            <div class="char-label">鍛冶屋店主</div>
-          </div>
-          <div style="font-size:12px;color:var(--muted);font-weight:800;">⚒️ 装備作成 ▶</div>
-          <div class="char-box">
-            <div class="char-emoji">🛡️</div>
-            <div class="char-label">遠征・塔の冒険者</div>
-          </div>
-        </div>
-        <div class="equip-summary">
-          <div class="equip-pill">
-            <div class="equip-pill-k">現在の武器</div>
-            <div class="equip-pill-v" id="homeWeaponText">見習いの剣 Lv.1</div>
-          </div>
-          <div class="equip-pill">
-            <div class="equip-pill-k">現在の盾</div>
-            <div class="equip-pill-v" id="homeShieldText">木の盾 Lv.1</div>
-          </div>
+      <div class="horse-hero">
+        <div class="horse-avatar" id="trainHorseIcon">🐴</div>
+        <div class="horse-info">
+          <div class="horse-name" id="trainHorseName">ポニー（初期馬）</div>
+          <div class="horse-skill" id="trainHorseSkill">スキル：通常ジャンプ（1段）</div>
         </div>
       </div>
 
-      <div class="expedition-banner">
-        <div class="exp-status-title" id="homeExpTitle">遠征状況を確認中…</div>
-        <div class="exp-status-desc" id="homeExpDesc"></div>
-        <div id="homeExpActionArea"></div>
+      <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:8px;">
+        1ステージクリアごとに <strong>⭐ 3 PT</strong> 獲得！ポイントを振り分けて愛馬を強化できます。
       </div>
 
-      <button type="button" class="btn-battle" id="homeBattleBtn" onclick="goBattleTab()">
-        ⚔️ 魔物の塔（1階）へ挑戦する
-      </button>
+      <div class="train-list">
+        <div class="train-row">
+          <div>
+            <div class="train-label">⚡ スピード Lv.<span id="lvSpeed">1</span></div>
+            <div class="train-sub">最高速度（現在: <span id="valSpeed">4.0</span>）</div>
+          </div>
+          <button type="button" class="btn-train" id="btnUpSpeed" onclick="upgradeStat('speed')">3 PT で強化</button>
+        </div>
+
+        <div class="train-row">
+          <div>
+            <div class="train-label">🦘 ジャンプ力 Lv.<span id="lvJump">1</span></div>
+            <div class="train-sub">跳躍力（現在: <span id="valJump">10.2</span>）</div>
+          </div>
+          <button type="button" class="btn-train" id="btnUpJump" onclick="upgradeStat('jump')">3 PT で強化</button>
+        </div>
+
+        <div class="train-row">
+          <div>
+            <div class="train-label">❤️ スタミナ Lv.<span id="lvStamina">1</span></div>
+            <div class="train-sub">最大体力（現在: <span id="valStamina">2</span>）</div>
+          </div>
+          <button type="button" class="btn-train" id="btnUpStamina" onclick="upgradeStat('stamina')">3 PT で強化</button>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <div class="card" style="margin-top:8px;">
-      <div class="sec-title">🧪 試作確認用パック（決済なしテスト）</div>
-      <p class="sub-text" style="margin-bottom:8px;">
-        課金時の進行スピードを試すためのテストボタンです。
-      </p>
-      <div class="btn-row">
-        <button type="button" class="btn-shop-test" onclick="testBuyFireOrePack()">
-          160円素材パック風<br>（耐火鉱石 +4）
+  <!-- 3. 名馬交換 ＆ 500円単一課金 -->
+  <section class="pane" id="pane-shop">
+    <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+
+      <!-- 課金は500円チャージ1種類のみ -->
+      <div class="charge-box">
+        <div class="charge-head">
+          <div class="charge-title">💳 500円ポイントチャージ（課金はこれ1つ）</div>
+          <span class="price-tag gold-tag">¥500</span>
+        </div>
+        <div class="charge-desc">
+          1回500円の課金で <strong>⭐ 100 PT</strong> を即時獲得！<br>
+          （1回分で<strong>ペガサス</strong>、2回分で最高峰の<strong>サラブレッド</strong>と交換できます）
+        </div>
+        <button type="button" class="btn-charge-500" onclick="triggerCharge500()">
+          ¥500 で 100 PT をチャージする
         </button>
-        <button type="button" class="btn-shop-test" onclick="testBuyStarterPack()">
-          480円スターター風<br>（各素材+4・鉄の剣）
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. 鍛冶屋タブ -->
-  <section class="tab-pane" id="tab-forge">
-    <div class="card">
-      <div class="sec-title">
-        <span>⚒️ 鍛冶屋（作成・強化・装備）</span>
-        <span style="font-size:11px;color:var(--muted);">強化素材: 魔導石×2</span>
-      </div>
-      <div class="item-list" id="forgeList"></div>
-    </div>
-  </section>
-
-  <!-- 3. 遠征タブ -->
-  <section class="tab-pane" id="tab-expedition">
-    <div class="card">
-      <div class="sec-title">
-        <span>🧭 遠征先（出発前に報酬・時間を確認）</span>
-      </div>
-      <div id="activeExpeditionBox" class="expedition-banner" style="display:none;"></div>
-      <div class="item-list" id="expeditionList"></div>
-    </div>
-  </section>
-
-  <!-- 4. 塔・自動戦闘タブ -->
-  <section class="tab-pane" id="tab-tower">
-    <div class="card">
-      <div class="sec-title">
-        <span>🗼 魔物の塔（約20秒オートバトル）</span>
-        <span style="font-size:11px;color:var(--gold);" id="towerEquipMini"></span>
       </div>
 
-      <div class="floor-selector" id="floorSelector"></div>
-
-      <div class="boss-box">
-        <div class="boss-header">
-          <div class="boss-name" id="bossTitleText">1階 森のゴブリン長</div>
-          <div class="boss-hp-txt" id="bossHpText">HP 220 / 220</div>
+      <!-- ポニー（初期馬） -->
+      <div class="breed-card">
+        <div class="breed-top">
+          <div class="breed-title">🐴 ポニー（初期馬）</div>
+          <span class="price-tag" style="background:#475569;color:#fff;">0 PT</span>
         </div>
-        <div class="hp-bar-bg">
-          <div class="hp-bar-fill hp-boss" id="bossHpBar"></div>
+        <div class="breed-stats">
+          ・基礎スピード：標準 ／ ジャンプ：1段ジャンプ<br>
+          ・1ステージクリア（3 PT）で育成しながら進める標準馬
         </div>
-        <div style="font-size:11px;color:#cbd5e1;line-height:1.45;" id="bossDescText"></div>
-
-        <div style="margin-top:8px;border-top:1px solid #1e293b;padding-top:8px;">
-          <div class="boss-header" style="margin-bottom:4px;">
-            <div style="font-size:12px;font-weight:800;color:#86efac;">冒険者（回復薬: <span id="potionCountText">3</span>個）</div>
-            <div class="boss-hp-txt" id="heroHpText">HP 240 / 240</div>
-          </div>
-          <div class="hp-bar-bg" style="margin-bottom:0;">
-            <div class="hp-bar-fill hp-hero" id="heroHpBar"></div>
-          </div>
-        </div>
+        <button type="button" class="btn-equip-horse" id="select-pony" onclick="selectHorse('pony')">乗り換える</button>
       </div>
 
-      <button type="button" class="btn-battle" id="startBattleBtn" onclick="runAutoBattle()">
-        ⚔️ この階に挑戦する（約20秒）
-      </button>
-
-      <div class="battle-log" id="battleLog">
-        挑戦する階を選んで「この階に挑戦する」を押してください。
+      <!-- ペガサス（500円相当 = 100 PT） -->
+      <div class="breed-card pegasus">
+        <div class="breed-top">
+          <div class="breed-title">🦄 ペガサス</div>
+          <span class="price-tag">100 PT（500円相当）</span>
+        </div>
+        <div class="breed-stats">
+          ・<strong>スピード＋1.5 ／ ジャンプ力＋2.3 ／ 体力＋1</strong><br>
+          ・特殊能力：<strong>空中2段ジャンプ解放</strong>（STAGE 4の谷を突破可能）
+        </div>
+        <div id="action-pegasus"></div>
       </div>
 
-      <div id="battleResultArea"></div>
+      <!-- サラブレッド（1000円相当 = 200 PT） -->
+      <div class="breed-card thoroughbred">
+        <div class="breed-top">
+          <div class="breed-title">🐎 サラブレッド（最高峰名馬）</div>
+          <span class="price-tag gold-tag">200 PT（1,000円相当）</span>
+        </div>
+        <div class="breed-stats">
+          ・<strong>スピード＋2.4 ／ ジャンプ力＋3.5 ／ 体力＋2</strong><br>
+          ・特殊能力：<strong>空中3段ジャンプ ＆ 圧倒的トップスピード</strong>
+        </div>
+        <div id="action-thoroughbred"></div>
+      </div>
+
     </div>
   </section>
 
 </div>
 
-<!-- 下部固定タブ -->
-<nav class="bottom-nav">
-  <div class="nav-inner">
-    <button type="button" class="nav-btn active" id="nav-home" onclick="switchTab('home')">🏠 ホーム</button>
-    <button type="button" class="nav-btn" id="nav-forge" onclick="switchTab('forge')">⚒️ 鍛冶屋</button>
-    <button type="button" class="nav-btn" id="nav-expedition" onclick="switchTab('expedition')">🧭 遠征</button>
-    <button type="button" class="nav-btn" id="nav-tower" onclick="switchTab('tower')">🗼 塔</button>
+<!-- モーダル -->
+<div class="overlay" id="resultModal">
+  <div class="modal-box">
+    <div class="modal-title" id="modalTitle" style="color:var(--gold);">GOAL!!</div>
+    <div class="modal-desc" id="modalDesc"></div>
+    <button type="button" class="btn-modal" id="modalPrimaryBtn" style="background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;">OK</button>
+    <button type="button" class="btn-modal" style="background:#1e293b;color:#cbd5e1;" onclick="closeModal()">閉じる</button>
   </div>
-</nav>
+</div>
 
 <script>
-  const SAVE_KEY = "tiny_smith_tower_proto_v1";
+  // =========================================================================
+  // 課金は「500円チャージ」1種類のみです。
+  // Stripe Payment Links の500円用URLを設定してください。
+  // 完了時リダイレクトURL例: https://あなたのURL/?charge500=1
+  // =========================================================================
+  const STRIPE_CHARGE_500_URL = "https://buy.stripe.com/6oU7sKcJcgzldDl4Wo2Nq01";
 
-  const FLOORS = [
+  const SAVE_KEY = "horse_dash_pt_500_v1";
+
+  const HORSES = {
+    pony: {
+      id: "pony",
+      name: "ポニー（初期馬）",
+      icon: "🐴",
+      costPt: 0,
+      speedBonus: 0,
+      jumpBonus: 0,
+      hpBonus: 0,
+      maxJumps: 1,
+      skillLabel: "通常ジャンプ（1段）"
+    },
+    pegasus: {
+      id: "pegasus",
+      name: "ペガサス",
+      icon: "🦄",
+      costPt: 100, // 500円相当
+      speedBonus: 1.5,
+      jumpBonus: 2.3,
+      hpBonus: 1,
+      maxJumps: 2,
+      skillLabel: "✨ 空中2段ジャンプ ＆ 高速ダッシュ"
+    },
+    thoroughbred: {
+      id: "thoroughbred",
+      name: "サラブレッド",
+      icon: "🐎",
+      costPt: 200, // 1000円相当
+      speedBonus: 2.4,
+      jumpBonus: 3.5,
+      hpBonus: 2,
+      maxJumps: 3,
+      skillLabel: "👑 空中3段ジャンプ ＆ 最強トップスピード"
+    }
+  };
+
+  const COURSES = [
     {
-      floor: 1,
-      name: "森のゴブリン長",
-      hp: 220,
-      atk: 18,
-      breathAtk: 0,
-      breathInterval: 0,
-      feature: "入門ボス。初期装備や鉄の剣で突破可能。",
-      rewards: { scrap: 3, copper: 2, fireOre: 0, fang: 0 },
-      rewardText: "鉄くず×3、銅の欠片×2"
+      stage: 1,
+      name: "STAGE 1 草原ロード",
+      isHard: false,
+      goalX: 2200,
+      skyTop: "#1d4ed8",
+      skyBottom: "#60a5fa",
+      groundColor: "#15803d",
+      holes: [
+        { start: 620, end: 710 },
+        { start: 1380, end: 1480 }
+      ],
+      platforms: [
+        { x: 420, y: 145, w: 110, h: 16 },
+        { x: 960, y: 135, w: 120, h: 16 },
+        { x: 1680, y: 140, w: 130, h: 16 }
+      ],
+      enemies: [
+        { x: 860, minX: 760, maxX: 1100, speed: 1.3 },
+        { x: 1650, minX: 1520, maxX: 1920, speed: 1.5 }
+      ]
     },
     {
-      floor: 2,
-      name: "洞窟のストーンゴーレム",
-      hp: 340,
-      atk: 26,
-      breathAtk: 0,
-      breathInterval: 0,
-      feature: "重い物理打撃。鉄の剣や盾の強化があると安定。",
-      rewards: { scrap: 4, copper: 2, mana: 2, fireOre: 0, fang: 0 },
-      rewardText: "鉄くず×4、銅の欠片×2、魔導石×2"
+      stage: 2,
+      name: "STAGE 2 丘陵アスレチック",
+      isHard: false,
+      goalX: 2600,
+      skyTop: "#0369a1",
+      skyBottom: "#38bdf8",
+      groundColor: "#166534",
+      holes: [
+        { start: 540, end: 660 },
+        { start: 1180, end: 1320 },
+        { start: 1880, end: 2020 }
+      ],
+      platforms: [
+        { x: 380, y: 140, w: 100, h: 16 },
+        { x: 850, y: 125, w: 110, h: 16 },
+        { x: 1500, y: 130, w: 120, h: 16 },
+        { x: 2140, y: 135, w: 110, h: 16 }
+      ],
+      enemies: [
+        { x: 780, minX: 700, maxX: 1080, speed: 1.7 },
+        { x: 1520, minX: 1360, maxX: 1780, speed: 1.9 },
+        { x: 2150, minX: 2050, maxX: 2380, speed: 2.0 }
+      ]
     },
     {
-      floor: 3,
-      name: "炎尾のサラマンダー",
-      hp: 460,
-      atk: 30,
-      breathAtk: 38,
-      breathInterval: 7,
-      feature: "7秒ごとに炎の尾撃を使用。ここから耐火鉱石が手に入る。",
-      rewards: { scrap: 2, mana: 2, fireOre: 4, fang: 0 },
-      rewardText: "耐火鉱石×4、魔導石×2、鉄くず×2"
+      stage: 3,
+      name: "STAGE 3 夕暮れの渓谷",
+      isHard: false,
+      goalX: 3000,
+      skyTop: "#7c2d12",
+      skyBottom: "#f97316",
+      groundColor: "#78350f",
+      holes: [
+        { start: 520, end: 675 },
+        { start: 1120, end: 1290 },
+        { start: 1760, end: 1940 },
+        { start: 2350, end: 2520 }
+      ],
+      platforms: [
+        { x: 360, y: 135, w: 100, h: 16 },
+        { x: 820, y: 120, w: 110, h: 16 },
+        { x: 1440, y: 125, w: 110, h: 16 },
+        { x: 2080, y: 120, w: 110, h: 16 }
+      ],
+      enemies: [
+        { x: 800, minX: 700, maxX: 1050, speed: 2.1 },
+        { x: 1480, minX: 1330, maxX: 1700, speed: 2.2 },
+        { x: 2120, minX: 1980, maxX: 2300, speed: 2.4 }
+      ]
     },
     {
-      floor: 4,
-      name: "黒鉄のガーディアン",
-      hp: 620,
-      atk: 36,
-      breathAtk: 0,
-      breathInterval: 0,
-      feature: "高HP・高物理攻撃。火竜戦前の実力試し。",
-      rewards: { scrap: 4, mana: 3, fireOre: 0, fang: 0 },
-      rewardText: "魔導石×3、鉄くず×4"
+      stage: 4,
+      name: "STAGE 4 溶岩の大渓谷（名馬推奨）",
+      isHard: true,
+      goalX: 3400,
+      skyTop: "#450a0a",
+      skyBottom: "#b91c1c",
+      groundColor: "#334155",
+      holes: [
+        { start: 480, end: 690 },
+        { start: 1080, end: 1310 },
+        { start: 1720, end: 1960 },
+        { start: 2380, end: 2630 },
+        { start: 2880, end: 3090 }
+      ],
+      platforms: [
+        { x: 530, y: 130, w: 80, h: 14 },
+        { x: 1140, y: 122, w: 80, h: 14 },
+        { x: 1790, y: 120, w: 80, h: 14 },
+        { x: 2450, y: 118, w: 80, h: 14 }
+      ],
+      enemies: [
+        { x: 820, minX: 720, maxX: 1020, speed: 2.6 },
+        { x: 1480, minX: 1350, maxX: 1670, speed: 2.8 },
+        { x: 2150, minX: 2000, maxX: 2330, speed: 3.0 }
+      ]
     },
     {
-      floor: 5,
-      name: "火竜（イフリート・ドラゴ）",
-      hp: 820,
-      atk: 34,
-      breathAtk: 92,
-      breathInterval: 7,
-      feature: "7秒ごとに強力な「火のブレス（92）」を使用！耐火の盾（火40%軽減）が有効。",
-      rewards: { scrap: 3, fireOre: 3, fang: 1 },
-      rewardText: "火竜の牙×1、耐火鉱石×3、鉄くず×3"
+      stage: 5,
+      name: "STAGE 5 天空の覇者ロード",
+      isHard: true,
+      goalX: 3800,
+      skyTop: "#1e1b4b",
+      skyBottom: "#6d28d9",
+      groundColor: "#4338ca",
+      holes: [
+        { start: 460, end: 710 },
+        { start: 1060, end: 1340 },
+        { start: 1700, end: 1990 },
+        { start: 2360, end: 2660 },
+        { start: 3020, end: 3320 }
+      ],
+      platforms: [
+        { x: 540, y: 125, w: 75, h: 14 },
+        { x: 1160, y: 115, w: 75, h: 14 },
+        { x: 1800, y: 115, w: 75, h: 14 },
+        { x: 2460, y: 112, w: 75, h: 14 },
+        { x: 3120, y: 112, w: 75, h: 14 }
+      ],
+      enemies: [
+        { x: 840, minX: 740, maxX: 1020, speed: 3.0 },
+        { x: 1500, minX: 1380, maxX: 1660, speed: 3.2 },
+        { x: 2160, minX: 2030, maxX: 2320, speed: 3.4 },
+        { x: 2820, minX: 2700, maxX: 2980, speed: 3.5 }
+      ]
     }
   ];
 
-  const EQUIP_DEFS = [
-    {
-      id: "apprentice_sword",
-      slot: "weapon",
-      name: "見習いの剣",
-      baseStat: 14,
-      lvBonus: 4,
-      fireAttr: false,
-      unlockedByDefault: true,
-      recipe: null,
-      desc: "初期装備の剣。まずは基礎を固める。"
-    },
-    {
-      id: "iron_sword",
-      slot: "weapon",
-      name: "鉄の剣",
-      baseStat: 28,
-      lvBonus: 6,
-      fireAttr: false,
-      unlockedByDefault: true,
-      recipe: { scrap: 5, copper: 2 },
-      desc: "序盤〜中盤の主力となる物理剣。"
-    },
-    {
-      id: "wyvern_fire_sword",
-      slot: "weapon",
-      name: "火竜の剣",
-      baseStat: 46,
-      lvBonus: 9,
-      fireAttr: true,
-      unlockedByDefault: false,
-      recipe: { fang: 1, fireOre: 4 },
-      desc: "【火属性】5階クリアでレシピ解放。次エリアの氷の敵に有効！"
-    },
-    {
-      id: "wood_shield",
-      slot: "shield",
-      name: "木の盾",
-      basePhysCut: 0.10,
-      lvPhysBonus: 0.04,
-      fireCut: 0,
-      unlockedByDefault: true,
-      recipe: null,
-      desc: "初期装備の盾。物理ダメージを10%軽減。"
-    },
-    {
-      id: "iron_shield",
-      slot: "shield",
-      name: "鉄壁の盾",
-      basePhysCut: 0.24,
-      lvPhysBonus: 0.05,
-      fireCut: 0,
-      unlockedByDefault: true,
-      recipe: { scrap: 6, copper: 3 },
-      desc: "物理ダメージを大きく抑える堅牢な盾。"
-    },
-    {
-      id: "fire_shield",
-      slot: "shield",
-      name: "耐火の盾",
-      basePhysCut: 0.16,
-      lvPhysBonus: 0.04,
-      fireCut: 0.40,
-      unlockedByDefault: true,
-      recipe: { fireOre: 10, scrap: 3 },
-      desc: "【火ダメージ40%軽減】5階「火竜」の火のブレス対策に必須級！"
+  const defaultSave = {
+    points: 0,
+    maxStage: 1,
+    selectedStage: 1,
+    equippedHorse: "pony",
+    ownedHorses: ["pony"],
+    stats: {
+      speed: 1,
+      jump: 1,
+      stamina: 1
     }
-  ];
+  };
 
-  // 遠征先3か所（所要時間は試作で待ちやすいよう30分表記＋秒数倍率調整も可能）
-  const EXPEDITIONS = [
-    {
-      id: "ruined_mine",
-      name: "朽ちた採掘坑",
-      durationSec: 300, // 5分（300秒）
-      durationLabel: "5分",
-      unlockFloor: 1,
-      rewards: { scrap: 4, copper: 2 },
-      rewardText: "鉄くず×4、銅の欠片×2",
-      note: "鉄の剣・鉄壁の盾の素材集めに最適。"
-    },
-    {
-      id: "mana_cavern",
-      name: "魔力の晶洞",
-      durationSec: 900, // 15分（900秒）
-      durationLabel: "15分",
-      unlockFloor: 2,
-      rewards: { mana: 3, scrap: 2 },
-      rewardText: "魔導石×3、鉄くず×2",
-      note: "装備強化（Lvアップ）に必要な魔導石を獲得。"
-    },
-    {
-      id: "lava_cave",
-      name: "赤熱の溶岩洞",
-      durationSec: 1800, // 30分（1800秒）
-      durationLabel: "30分",
-      unlockFloor: 3,
-      rewards: { fireOre: 4, copper: 2 },
-      rewardText: "耐火鉱石×4、銅の欠片×2",
-      note: "耐火の盾の不足分（4個）を集める遠征先。"
+  let save = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") || JSON.parse(JSON.stringify(defaultSave));
+
+  function persist() {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+    updateAllUI();
+  }
+
+  function getComputedHorseStats() {
+    const h = HORSES[save.equippedHorse] || HORSES.pony;
+    const speed = +(4.0 + (save.stats.speed - 1) * 0.45 + h.speedBonus).toFixed(1);
+    const jumpPower = +(10.2 + (save.stats.jump - 1) * 0.75 + h.jumpBonus).toFixed(1);
+    const maxHp = 1 + save.stats.stamina + h.hpBonus;
+    return { horse: h, speed, jumpPower, maxHp, maxJumps: h.maxJumps };
+  }
+
+  function switchPane(paneName) {
+    document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById(`pane-${paneName}`).classList.add("active");
+    document.getElementById(`tabBtn-${paneName}`).classList.add("active");
+    updateAllUI();
+  }
+
+  function upgradeStat(key) {
+    const lv = save.stats[key];
+    const cost = lv * 3; // 3 PT, 6 PT, 9 PT...
+    if (save.points < cost) return;
+    save.points -= cost;
+    save.stats[key] += 1;
+    persist();
+  }
+
+  // 500円単一課金処理
+  function openChargeModal() {
+    showModal(
+      "💳 500円ポイントチャージ",
+      "1回500円の課金で <strong>⭐ 100 PT</strong> を獲得します。<br>・100 PT（500円分）で <strong>🦄 ペガサス</strong> を購入可能<br>・200 PT（1,000円分）で <strong>🐎 サラブレッド</strong> を購入可能",
+      () => triggerCharge500(),
+      "¥500 で 100 PT チャージする"
+    );
+  }
+
+  function triggerCharge500() {
+    const url = STRIPE_CHARGE_500_URL.trim();
+    if (url) {
+      window.location.href = url;
+      return;
     }
-  ];
-
-  function createDefaultState() {
-    return {
-      maxUnlockedFloor: 1,
-      selectedFloor: 1,
-      potions: 3,
-      materials: {
-        scrap: 4,
-        copper: 2,
-        mana: 2,
-        fireOre: 2,
-        fang: 0
+    // URL未設定時のテスト即時反映
+    save.points += 100;
+    persist();
+    showModal(
+      "✅ 500円チャージ完了！",
+      `<strong>⭐ +100 PT</strong> を獲得しました！（現在残高：<strong>${save.points} PT</strong>）<br>「👑 名馬・課金」タブからペガサスやサラブレッドを購入できます。`,
+      () => {
+        closeModal();
+        switchPane("shop");
       },
-      ownedGear: {
-        apprentice_sword: { lv: 1 },
-        wood_shield: { lv: 1 }
-      },
-      unlockedRecipes: {
-        wyvern_fire_sword: false
-      },
-      equippedWeapon: "apprentice_sword",
-      equippedShield: "wood_shield",
-      expedition: null // { expId, startTime, durationSec }
-    };
+      "👑 名馬ショップを見る"
+    );
   }
 
-  let state = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") || createDefaultState();
-  let battleTimer = null;
-  let isBattling = false;
-
-  function saveState() {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-  }
-
-  function resetSave() {
-    if (battleTimer) clearInterval(battleTimer);
-    isBattling = false;
-    state = createDefaultState();
-    saveState();
-    document.getElementById("battleResultArea").innerHTML = "";
-    document.getElementById("battleLog").innerHTML = "データを初期化しました。1階から挑戦できます。";
-    renderAll();
-  }
-
-  function switchTab(tabName) {
-    if (isBattling && tabName !== "tower") return;
-    document.querySelectorAll(".tab-pane").forEach(el => el.classList.remove("active"));
-    document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
-    document.getElementById(`tab-${tabName}`).classList.add("active");
-    document.getElementById(`nav-${tabName}`).classList.add("active");
-    renderAll();
-  }
-
-  function goBattleTab() {
-    state.selectedFloor = state.maxUnlockedFloor;
-    saveState();
-    switchTab("tower");
-  }
-
-  function getWeaponInfo() {
-    const def = EQUIP_DEFS.find(g => g.id === state.equippedWeapon) || EQUIP_DEFS[0];
-    const owned = state.ownedGear[def.id] || { lv: 1 };
-    const atk = def.baseStat + (owned.lv - 1) * def.lvBonus;
-    return { def, lv: owned.lv, atk };
-  }
-
-  function getShieldInfo() {
-    const def = EQUIP_DEFS.find(g => g.id === state.equippedShield) || EQUIP_DEFS[3];
-    const owned = state.ownedGear[def.id] || { lv: 1 };
-    const physCut = Math.min(0.65, def.basePhysCut + (owned.lv - 1) * def.lvPhysBonus);
-    return { def, lv: owned.lv, physCut, fireCut: def.fireCut };
-  }
-
-  function getExpeditionStatus() {
-    if (!state.expedition) return { mode: "IDLE" };
-    const elapsedSec = Math.floor((Date.now() - state.expedition.startTime) / 1000);
-    const remainSec = Math.max(0, state.expedition.durationSec - elapsedSec);
-    if (remainSec <= 0) {
-      return { mode: "READY", remainSec: 0 };
-    }
-    return { mode: "RUNNING", remainSec };
-  }
-
-  function formatSec(sec) {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${m}:${String(s).padStart(2, "0")}`;
-  }
-
-  function startExpedition(expId) {
-    if (state.expedition) return;
-    const exp = EXPEDITIONS.find(e => e.id === expId);
-    if (!exp || state.maxUnlockedFloor < exp.unlockFloor) return;
-    state.expedition = {
-      expId: exp.id,
-      startTime: Date.now(),
-      durationSec: exp.durationSec
-    };
-    saveState();
-    renderAll();
-  }
-
-  function finishExpeditionNow() {
-    if (!state.expedition) return;
-    const exp = EXPEDITIONS.find(e => e.id === state.expedition.expId);
-    if (exp && exp.rewards) {
-      for (const [k, v] of Object.entries(exp.rewards)) {
-        state.materials[k] = (state.materials[k] || 0) + v;
-      }
-    }
-    state.expedition = null;
-    saveState();
-    renderAll();
-  }
-
-  function testBuyFireOrePack() {
-    state.materials.fireOre += 4;
-    saveState();
-    renderAll();
-  }
-
-  function testBuyStarterPack() {
-    state.materials.scrap += 4;
-    state.materials.copper += 4;
-    state.materials.mana += 4;
-    state.materials.fireOre += 4;
-    if (!state.ownedGear.iron_sword) {
-      state.ownedGear.iron_sword = { lv: 1 };
-      state.equippedWeapon = "iron_sword";
-    }
-    saveState();
-    renderAll();
-  }
-
-  function hasMaterials(costObj) {
-    if (!costObj) return false;
-    for (const [k, v] of Object.entries(costObj)) {
-      if ((state.materials[k] || 0) < v) return false;
-    }
-    return true;
-  }
-
-  function payMaterials(costObj) {
-    for (const [k, v] of Object.entries(costObj)) {
-      state.materials[k] -= v;
+  function checkChargeQuery() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("charge500") === "1") {
+      save.points += 100;
+      persist();
+      const clean = window.location.pathname + window.location.hash;
+      window.history.replaceState({}, document.title, clean);
+      showModal(
+        "✅ 500円チャージ完了！",
+        `決済が完了し、<strong>⭐ +100 PT</strong> が付与されました！（現在残高：<strong>${save.points} PT</strong>）`
+      );
     }
   }
 
-  function formatCost(costObj) {
-    const labels = {
-      scrap: "鉄くず",
-      copper: "銅の欠片",
-      mana: "魔導石",
-      fireOre: "耐火鉱石",
-      fang: "火竜の牙"
-    };
-    return Object.entries(costObj)
-      .map(([k, v]) => {
-        const have = state.materials[k] || 0;
-        const mark = have >= v ? "✅" : `❌あと${v - have}`;
-        return `${labels[k]} ${have}/${v}（${mark}）`;
-      })
-      .join(" ／ ");
-  }
-
-  function craftGear(id) {
-    const def = EQUIP_DEFS.find(g => g.id === id);
-    if (!def || state.ownedGear[id]) return;
-    if (id === "wyvern_fire_sword" && !state.unlockedRecipes.wyvern_fire_sword) return;
-    if (!hasMaterials(def.recipe)) return;
-    payMaterials(def.recipe);
-    state.ownedGear[id] = { lv: 1 };
-    if (def.slot === "weapon") state.equippedWeapon = id;
-    if (def.slot === "shield") state.equippedShield = id;
-    saveState();
-    renderAll();
-  }
-
-  function upgradeGear(id) {
-    const owned = state.ownedGear[id];
-    if (!owned || owned.lv >= 3) return;
-    const cost = { mana: 2 };
-    if (!hasMaterials(cost)) return;
-    payMaterials(cost);
-    owned.lv += 1;
-    saveState();
-    renderAll();
-  }
-
-  function equipGear(id) {
-    const def = EQUIP_DEFS.find(g => g.id === id);
-    if (!def || !state.ownedGear[id]) return;
-    if (def.slot === "weapon") state.equippedWeapon = id;
-    if (def.slot === "shield") state.equippedShield = id;
-    saveState();
-    renderAll();
-  }
-
-  function selectFloor(floorNum) {
-    if (isBattling || floorNum > state.maxUnlockedFloor) return;
-    state.selectedFloor = floorNum;
-    document.getElementById("battleResultArea").innerHTML = "";
-    saveState();
-    renderTower();
-  }
-
-  // 約20秒（1秒刻み・最大20秒）の自動戦闘
-  function runAutoBattle() {
-    if (isBattling) return;
-    const floorDef = FLOORS.find(f => f.floor === state.selectedFloor) || FLOORS[0];
-    const wpn = getWeaponInfo();
-    const shd = getShieldInfo();
-
-    isBattling = true;
-    document.getElementById("startBattleBtn").disabled = true;
-    document.getElementById("battleResultArea").innerHTML = "";
-
-    let bossHp = floorDef.hp;
-    let heroHp = 240;
-    const heroMaxHp = 240;
-    let potionsLeft = state.potions;
-    let sec = 0;
-
-    const heroAtkPerHit = 12 + wpn.atk;
-    const logEl = document.getElementById("battleLog");
-    logEl.innerHTML = `<div>⚔️ ${floorDef.floor}階「${floorDef.name}」戦スタート！（武器:${wpn.def.name} Lv.${wpn.lv}／盾:${shd.def.name} Lv.${shd.lv}）</div>`;
-
-    const updateBars = () => {
-      document.getElementById("bossHpText").textContent = `HP ${Math.max(0, bossHp)} / ${floorDef.hp}`;
-      document.getElementById("bossHpBar").style.width = `${Math.max(0, (bossHp / floorDef.hp) * 100)}%`;
-      document.getElementById("heroHpText").textContent = `HP ${Math.max(0, heroHp)} / ${heroMaxHp}`;
-      document.getElementById("heroHpBar").style.width = `${Math.max(0, (heroHp / heroMaxHp) * 100)}%`;
-      document.getElementById("potionCountText").textContent = potionsLeft;
-    };
-    updateBars();
-
-    battleTimer = setInterval(() => {
-      sec++;
-
-      // 冒険者の攻撃（2秒ごと、1戦闘で約10回攻撃＋火竜戦後半の追い込み補正）
-      if (sec % 2 === 1 && heroHp > 0 && bossHp > 0) {
-        const bonus = (floorDef.floor === 5 && sec >= 11) ? 14 : 0;
-        const dmg = heroAtkPerHit + bonus;
-        bossHp = Math.max(0, bossHp - dmg);
-        logEl.innerHTML += `<div>[${sec}秒] 冒険者の攻撃！ ${floorDef.name}に ${dmg} ダメージ</div>`;
-      }
-
-      // 敵の攻撃（4秒ごとの通常攻撃、および火ブレス）
-      if (bossHp > 0 && heroHp > 0) {
-        if (floorDef.breathInterval > 0 && sec % floorDef.breathInterval === 0) {
-          const rawBreath = floorDef.breathAtk;
-          const afterPhys = rawBreath * (1 - shd.physCut * 0.5);
-          const finalBreath = Math.max(1, Math.round(afterPhys * (1 - shd.fireCut)));
-          heroHp = Math.max(0, heroHp - finalBreath);
-          const cutPct = Math.round((1 - finalBreath / rawBreath) * 100);
-          logEl.innerHTML += `<div style="color:#fdba74;">[${sec}秒] 🔥 火のブレス！ ${finalBreath} ダメージ（盾軽減 ${cutPct}%）</div>`;
-        } else if (sec % 4 === 0) {
-          const physDmg = Math.max(1, Math.round(floorDef.atk * (1 - shd.physCut)));
-          heroHp = Math.max(0, heroHp - physDmg);
-          logEl.innerHTML += `<div>[${sec}秒] 👾 ${floorDef.name}の攻撃！ ${physDmg} ダメージ</div>`;
-        }
-      }
-
-      // 回復薬の自動使用（HP40%以下で1回使用）
-      if (heroHp > 0 && heroHp <= Math.floor(heroMaxHp * 0.4) && potionsLeft > 0) {
-        potionsLeft--;
-        heroHp = Math.min(heroMaxHp, heroHp + 90);
-        logEl.innerHTML += `<div style="color:#86efac;">[${sec}秒] 🧪 回復薬を使用！HP +90回復（残${potionsLeft}個）</div>`;
-      }
-
-      updateBars();
-      logEl.scrollTop = logEl.scrollHeight;
-
-      // 勝敗または20秒タイムアップ判定
-      if (bossHp <= 0 || heroHp <= 0 || sec >= 20) {
-        clearInterval(battleTimer);
-        isBattling = false;
-        document.getElementById("startBattleBtn").disabled = false;
-
-        if (bossHp <= 0) {
-          finishWin(floorDef, sec, potionsLeft);
-        } else {
-          finishLose(floorDef, bossHp, potionsLeft);
-        }
-      }
-    }, 100); // 試作でテンポよく確認できるよう1秒＝0.1秒（約2秒で20秒分進行）
-  }
-
-  function finishWin(floorDef, clearSec, potionsLeft) {
-    state.potions = potionsLeft;
-    const r = floorDef.rewards || {};
-    if (r.scrap) state.materials.scrap += r.scrap;
-    if (r.copper) state.materials.copper += r.copper;
-    if (r.mana) state.materials.mana += r.mana;
-    if (r.fireOre) state.materials.fireOre += r.fireOre;
-    if (r.fang) {
-      state.materials.fang += r.fang;
-      state.unlockedRecipes.wyvern_fire_sword = true;
+  function buyHorseWithPoints(horseId) {
+    const h = HORSES[horseId];
+    if (!h || save.ownedHorses.includes(horseId)) return;
+    if (save.points < h.costPt) {
+      openChargeModal();
+      return;
     }
-
-    if (floorDef.floor === state.maxUnlockedFloor && floorDef.floor < 5) {
-      state.maxUnlockedFloor = floorDef.floor + 1;
-      state.selectedFloor = state.maxUnlockedFloor;
-    }
-
-    saveState();
-    renderHeaderAndMats();
-    renderTower();
-
-    const extraUnlockHtml = floorDef.floor === 5
-      ? `<div style="margin-top:6px;color:#fde047;font-weight:900;">🔥 新レシピ解放：「火竜の剣（火属性）」が鍛冶屋で作れるようになりました！次の氷エリアの敵に有効です。</div>`
-      : `<div style="margin-top:4px;color:#86efac;">次の階・遠征先が解放されました！</div>`;
-
-    document.getElementById("battleResultArea").innerHTML = `
-      <div class="result-panel win">
-        <div style="font-size:14px;font-weight:900;margin-bottom:4px;">🎉 勝利！${floorDef.floor}階 ${floorDef.name} を討伐（${clearSec}秒）</div>
-        <div>獲得報酬：<strong>${floorDef.rewardText}</strong></div>
-        ${extraUnlockHtml}
-      </div>
-    `;
+    save.points -= h.costPt;
+    save.ownedHorses.push(horseId);
+    save.equippedHorse = horseId;
+    persist();
+    showModal(
+      `${h.icon} ${h.name} 獲得！`,
+      `<strong>${h.costPt} PT</strong> で <strong>${h.name}</strong> を購入し、乗り換えました！<br><strong>${h.skillLabel}</strong>`
+    );
   }
 
-  function finishLose(floorDef, bossHpRem, potionsLeft) {
-    state.potions = potionsLeft;
-    saveState();
-    renderHeaderAndMats();
-
-    const hpPct = Math.max(1, Math.round((bossHpRem / floorDef.hp) * 100));
-    const shd = getShieldInfo();
-
-    let adviceHtml = "";
-    if (floorDef.floor === 5 && shd.def.id !== "fire_shield") {
-      const needOre = Math.max(0, 10 - state.materials.fireOre);
-      adviceHtml = `
-        <div style="margin-top:6px;">
-          <strong>【敗因】</strong>火竜の「火のブレス」で大ダメージを受けました。<br>
-          <strong>「耐火の盾」</strong>を装備すると、火ダメージを40%軽減できます。
-        </div>
-        <div style="margin-top:6px;color:#fde047;font-weight:800;">
-          【次にできること】耐火の盾には耐火鉱石があと <strong>${needOre}個</strong> 必要です（現在 ${state.materials.fireOre}/10個）。<br>
-          遠征「赤熱の溶岩洞（30分・耐火鉱石×4）」で集めるか、試作用の素材パック・即完了で作成して再挑戦しましょう！
-        </div>
-      `;
-    } else {
-      adviceHtml = `
-        <div style="margin-top:6px;">
-          <strong>【敗因】</strong>敵の攻撃を耐えきるか、HPを削り切る火力が足りませんでした。<br>
-          <strong>【次にできること】</strong>遠征で素材を集め、鍛冶屋で装備の作成・強化や盾の切り替えを行ってから再挑戦しましょう。
-        </div>
-      `;
-    }
-
-    document.getElementById("battleResultArea").innerHTML = `
-      <div class="result-panel lose">
-        <div style="font-size:14px;font-weight:900;">💀 敗北：${floorDef.floor}階 ${floorDef.name} に力尽きました</div>
-        <div style="font-size:11.5px;margin-top:2px;">残りHP：${floorDef.name} ${hpPct}%（${bossHpRem}/${floorDef.hp}）</div>
-        ${adviceHtml}
-      </div>
-    `;
+  function selectHorse(horseId) {
+    if (!save.ownedHorses.includes(horseId)) return;
+    save.equippedHorse = horseId;
+    persist();
   }
 
-  function renderHeaderAndMats() {
-    document.getElementById("headerMaxFloor").textContent = `到達: ${state.maxUnlockedFloor}階`;
-    document.getElementById("matScrap").textContent = state.materials.scrap;
-    document.getElementById("matCopper").textContent = state.materials.copper;
-    document.getElementById("matMana").textContent = state.materials.mana;
-    document.getElementById("matFireOre").textContent = state.materials.fireOre;
-    document.getElementById("matFang").textContent = state.materials.fang;
-  }
+  function updateAllUI() {
+    document.getElementById("ptCount").textContent = save.points.toLocaleString();
 
-  function renderHome() {
-    const wpn = getWeaponInfo();
-    const shd = getShieldInfo();
-    document.getElementById("homeWeaponText").textContent = `${wpn.def.name} Lv.${wpn.lv} (攻${wpn.atk})`;
-    document.getElementById("homeShieldText").textContent = `${shd.def.name} Lv.${shd.lv}`;
+    const st = getComputedHorseStats();
+    document.getElementById("trainHorseIcon").textContent = st.horse.icon;
+    document.getElementById("trainHorseName").textContent = st.horse.name;
+    document.getElementById("trainHorseSkill").textContent = `スキル：${st.horse.skillLabel}`;
 
-    const expStatus = getExpeditionStatus();
-    const titleEl = document.getElementById("homeExpTitle");
-    const descEl = document.getElementById("homeExpDesc");
-    const actEl = document.getElementById("homeExpActionArea");
+    document.getElementById("lvSpeed").textContent = save.stats.speed;
+    document.getElementById("valSpeed").textContent = st.speed;
+    const costSpd = save.stats.speed * 3;
+    const btnSpd = document.getElementById("btnUpSpeed");
+    btnSpd.textContent = `${costSpd} PT で強化`;
+    btnSpd.disabled = save.points < costSpd;
 
-    if (expStatus.mode === "IDLE") {
-      titleEl.textContent = "🧭 遠征は待機中";
-      descEl.textContent = "欲しい素材が取れる遠征先へ冒険者を送り出しましょう。アプリを閉じている間も進行します。";
-      actEl.innerHTML = `<button type="button" class="btn-sub" onclick="switchTab('expedition')">遠征先を選ぶ</button>`;
-    } else if (expStatus.mode === "RUNNING") {
-      const exp = EXPEDITIONS.find(e => e.id === state.expedition.expId);
-      titleEl.textContent = `⏳ 「${exp.name}」へ遠征中（残り ${formatSec(expStatus.remainSec)}）`;
-      descEl.textContent = `完了報酬：${exp.rewardText}`;
-      actEl.innerHTML = `<button type="button" class="btn-gold" onclick="finishExpeditionNow()">⚡ 遠征を即完了して受け取る（試作）</button>`;
-    } else {
-      const exp = EXPEDITIONS.find(e => e.id === state.expedition.expId);
-      titleEl.textContent = `✅ 「${exp.name}」から帰還しました！`;
-      descEl.textContent = `報酬を受け取れます：${exp.rewardText}`;
-      actEl.innerHTML = `<button type="button" class="btn-gold" onclick="finishExpeditionNow()">🎁 遠征報酬を受け取る</button>`;
-    }
+    document.getElementById("lvJump").textContent = save.stats.jump;
+    document.getElementById("valJump").textContent = st.jumpPower;
+    const costJmp = save.stats.jump * 3;
+    const btnJmp = document.getElementById("btnUpJump");
+    btnJmp.textContent = `${costJmp} PT で強化`;
+    btnJmp.disabled = save.points < costJmp;
 
-    const battleBtn = document.getElementById("homeBattleBtn");
-    battleBtn.textContent = `⚔️ 魔物の塔（${state.maxUnlockedFloor}階）へ挑戦する`;
-  }
+    document.getElementById("lvStamina").textContent = save.stats.stamina;
+    document.getElementById("valStamina").textContent = st.maxHp;
+    const costStm = save.stats.stamina * 3;
+    const btnStm = document.getElementById("btnUpStamina");
+    btnStm.textContent = `${costStm} PT で強化`;
+    btnStm.disabled = save.points < costStm;
 
-  function renderForge() {
-    const list = document.getElementById("forgeList");
-    list.innerHTML = "";
+    // 馬購入・乗り換えボタン
+    const ponyBtn = document.getElementById("select-pony");
+    ponyBtn.className = "btn-equip-horse" + (save.equippedHorse === "pony" ? " selected" : "");
+    ponyBtn.textContent = save.equippedHorse === "pony" ? "✅ 出走中（選択済み）" : "ポニーに乗り換える";
 
-    EQUIP_DEFS.forEach(def => {
-      const owned = state.ownedGear[def.id];
-      const isRecipeUnlocked = def.unlockedByDefault || !!state.unlockedRecipes[def.id];
-      const isEquipped = state.equippedWeapon === def.id || state.equippedShield === def.id;
-
-      const card = document.createElement("div");
-      card.className = "gear-card" + (!isRecipeUnlocked ? " locked" : "");
-
-      let statText = "";
-      if (def.slot === "weapon") {
-        const curLv = owned ? owned.lv : 1;
-        const curAtk = def.baseStat + (curLv - 1) * def.lvBonus;
-        statText = `武器 ／ 攻撃力 ${curAtk}（Lv.${curLv}）`;
+    ["pegasus", "thoroughbred"].forEach(id => {
+      const h = HORSES[id];
+      const box = document.getElementById(`action-${id}`);
+      const owned = save.ownedHorses.includes(id);
+      if (!owned) {
+        const canBuy = save.points >= h.costPt;
+        const goldClass = id === "thoroughbred" ? " gold-btn" : "";
+        box.innerHTML = `<button type="button" class="btn-unlock-pt${goldClass}" onclick="buyHorseWithPoints('${id}')">
+          ${canBuy ? `${h.costPt} PT で購入して乗り換える` : `${h.costPt} PT 必要（現在 ${save.points} PT ／ 500円チャージで補充）`}
+        </button>`;
       } else {
-        const curLv = owned ? owned.lv : 1;
-        const curPhys = Math.round((def.basePhysCut + (curLv - 1) * def.lvPhysBonus) * 100);
-        const fireTxt = def.fireCut > 0 ? ` ／ 火ダメージ ${Math.round(def.fireCut * 100)}%軽減` : "";
-        statText = `盾 ／ 物理軽減 ${curPhys}%${fireTxt}（Lv.${curLv}）`;
+        const isEq = save.equippedHorse === id;
+        box.innerHTML = `<button type="button" class="btn-equip-horse ${isEq ? "selected" : ""}" onclick="selectHorse('${id}')">${isEq ? "✅ 出走中（選択済み）" : "この名馬に乗り換える"}</button>`;
       }
-
-      let badgesHtml = "";
-      if (isEquipped) badgesHtml += `<span class="tag tag-equipped">装備中</span>`;
-      if (def.fireAttr || def.fireCut > 0) badgesHtml += `<span class="tag tag-fire">属性対策</span>`;
-      if (!isRecipeUnlocked) badgesHtml += `<span class="tag tag-lock">5階クリアで解放</span>`;
-
-      let actionHtml = "";
-      if (!isRecipeUnlocked) {
-        actionHtml = `<div class="gear-cost">必要素材：火竜の牙 ×1、耐火鉱石 ×4（5階火竜撃破で解放）</div>`;
-      } else if (!owned) {
-        const canCraft = hasMaterials(def.recipe);
-        actionHtml = `
-          <div class="gear-cost">作成素材：${formatCost(def.recipe)}</div>
-          <button type="button" class="btn-sm btn-primary" ${canCraft ? "" : "disabled"} onclick="craftGear('${def.id}')">
-            🔨 作成して装備する
-          </button>
-        `;
-      } else {
-        const canUpg = owned.lv < 3 && hasMaterials({ mana: 2 });
-        const upgLabel = owned.lv >= 3 ? "強化MAX (Lv.3)" : `強化 Lv.${owned.lv}→${owned.lv + 1} (魔導石2)`;
-        actionHtml = `
-          <div class="btn-row">
-            <button type="button" class="btn-sm btn-sub" ${isEquipped ? "disabled" : ""} onclick="equipGear('${def.id}')">
-              ${isEquipped ? "装備中" : "この装備にする"}
-            </button>
-            <button type="button" class="btn-sm btn-gold" ${canUpg ? "" : "disabled"} onclick="upgradeGear('${def.id}')">
-              ${upgLabel}
-            </button>
-          </div>
-        `;
-      }
-
-      card.innerHTML = `
-        <div class="gear-top">
-          <div class="gear-name">${def.name}</div>
-          <div style="display:flex;gap:4px;">${badgesHtml}</div>
-        </div>
-        <div class="gear-stat">${statText}</div>
-        <div style="font-size:11px;color:#cbd5e1;margin-bottom:6px;">${def.desc}</div>
-        ${actionHtml}
-      `;
-      list.appendChild(card);
     });
-  }
 
-  function renderExpedition() {
-    const list = document.getElementById("expeditionList");
-    const activeBox = document.getElementById("activeExpeditionBox");
-    list.innerHTML = "";
-
-    const expStatus = getExpeditionStatus();
-    if (state.expedition) {
-      const exp = EXPEDITIONS.find(e => e.id === state.expedition.expId);
-      activeBox.style.display = "block";
-      activeBox.innerHTML = `
-        <div class="exp-status-title">
-          ${expStatus.mode === "READY"
-            ? `✅ 「${exp.name}」遠征完了！`
-            : `⏳ 「${exp.name}」遠征中（残り ${formatSec(expStatus.remainSec)}）`}
-        </div>
-        <div class="exp-status-desc">獲得素材：${exp.rewardText}</div>
-        <button type="button" class="btn-gold" onclick="finishExpeditionNow()">
-          ${expStatus.mode === "READY" ? "🎁 報酬を受け取る" : "⚡ 遠征を即完了して受け取る（試作）"}
-        </button>
-      `;
-    } else {
-      activeBox.style.display = "none";
-    }
-
-    EXPEDITIONS.forEach(exp => {
-      const unlocked = state.maxUnlockedFloor >= exp.unlockFloor;
-      const card = document.createElement("div");
-      card.className = "exp-card" + (!unlocked ? " locked" : "");
-
-      const btnDisabled = !unlocked || !!state.expedition;
-      const btnText = !unlocked
-        ? `${exp.unlockFloor}階クリアで解放`
-        : (state.expedition ? "他の遠征を実行中" : `🚀 出発する（所要 ${exp.durationLabel}）`);
-
-      card.innerHTML = `
-        <div class="exp-title">${exp.name}</div>
-        <div class="exp-meta">⏱ 所要時間：${exp.durationLabel} ／ 解放条件：${exp.unlockFloor}階クリア</div>
-        <div class="exp-rewards">📦 入手素材：<strong>${exp.rewardText}</strong></div>
-        <div style="font-size:11px;color:#cbd5e1;margin-bottom:8px;">${exp.note}</div>
-        <button type="button" class="btn-sm btn-primary" ${btnDisabled ? "disabled" : ""} onclick="startExpedition('${exp.id}')">
-          ${btnText}
-        </button>
-      `;
-      list.appendChild(card);
-    });
-  }
-
-  function renderTower() {
-    const sel = document.getElementById("floorSelector");
-    sel.innerHTML = "";
-
-    FLOORS.forEach(f => {
+    // ステージチップ
+    const bar = document.getElementById("stageBar");
+    bar.innerHTML = "";
+    COURSES.forEach(c => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "floor-btn" + (state.selectedFloor === f.floor ? " active" : "");
-      btn.disabled = f.floor > state.maxUnlockedFloor || isBattling;
-      btn.textContent = f.floor <= state.maxUnlockedFloor ? `${f.floor}階` : `🔒${f.floor}`;
-      btn.onclick = () => selectFloor(f.floor);
-      sel.appendChild(btn);
+      btn.className = "stage-chip" + (save.selectedStage === c.stage ? " active" : "") + (c.isHard ? " hard" : "");
+      btn.textContent = c.stage <= save.maxStage ? `ST.${c.stage}` : `🔒${c.stage}`;
+      btn.disabled = c.stage > save.maxStage;
+      btn.onclick = () => {
+        save.selectedStage = c.stage;
+        persist();
+        drawIdlePreview();
+      };
+      bar.appendChild(btn);
     });
 
-    const curFloor = FLOORS.find(f => f.floor === state.selectedFloor) || FLOORS[0];
-    const wpn = getWeaponInfo();
-    const shd = getShieldInfo();
-
-    document.getElementById("towerEquipMini").textContent = `${wpn.def.name} / ${shd.def.name}`;
-    document.getElementById("bossTitleText").textContent = `${curFloor.floor}階 ${curFloor.name}`;
-    document.getElementById("bossHpText").textContent = `HP ${curFloor.hp} / ${curFloor.hp}`;
-    document.getElementById("bossHpBar").style.width = "100%";
-    document.getElementById("bossDescText").innerHTML =
-      `${curFloor.feature}<br><span style="color:var(--gold);">初回報酬：${curFloor.rewardText}</span>`;
-
-    document.getElementById("potionCountText").textContent = state.potions;
-    document.getElementById("heroHpText").textContent = "HP 240 / 240";
-    document.getElementById("heroHpBar").style.width = "100%";
-
-    const startBtn = document.getElementById("startBattleBtn");
-    startBtn.disabled = isBattling;
-    startBtn.textContent = isBattling ? "⚔️ 自動戦闘進行中…" : `⚔️ ${curFloor.floor}階に挑戦する（約20秒）`;
+    const curCourse = COURSES.find(c => c.stage === save.selectedStage) || COURSES[0];
+    document.getElementById("hudStageInfo").textContent = curCourse.name;
+    document.getElementById("hudHpInfo").textContent = `❤️ ${st.maxHp} / ${st.maxHp}`;
+    document.getElementById("startRunBtn").textContent = `🏇 STAGE ${curCourse.stage} スタート！（クリアで +3 PT）`;
   }
 
-  function renderAll() {
-    renderHeaderAndMats();
-    renderHome();
-    renderForge();
-    renderExpedition();
-    renderTower();
-  }
+  /* ===== 横スクロールアクションエンジン ===== */
+  const canvas = document.getElementById("gameCanvas");
+  const ctx = canvas.getContext("2d");
+  const GROUND_Y = 192;
+  const GRAVITY = 0.56;
 
-  setInterval(() => {
-    if (state.expedition) {
-      renderHome();
-      renderExpedition();
+  let runState = {
+    active: false,
+    x: 60,
+    y: GROUND_Y - 34,
+    vx: 0,
+    vy: 0,
+    w: 32,
+    h: 34,
+    onGround: false,
+    jumpsUsed: 0,
+    hp: 2,
+    maxHp: 2,
+    invincibleTimer: 0,
+    course: COURSES[0],
+    enemies: [],
+    starsList: []
+  };
+
+  const keys = { left: false, right: false };
+
+  function triggerJump() {
+    if (!runState.active) return;
+    const st = getComputedHorseStats();
+    if (runState.onGround || runState.jumpsUsed < st.maxJumps) {
+      runState.vy = -st.jumpPower;
+      runState.onGround = false;
+      runState.jumpsUsed++;
     }
-  }, 1000);
+  }
 
-  renderAll();
+  function bindHoldButton(id, keyName) {
+    const el = document.getElementById(id);
+    const down = (e) => {
+      e.preventDefault();
+      keys[keyName] = true;
+      el.classList.add("pressed");
+    };
+    const up = (e) => {
+      e.preventDefault();
+      keys[keyName] = false;
+      el.classList.remove("pressed");
+    };
+    el.addEventListener("touchstart", down, { passive: false });
+    el.addEventListener("touchend", up, { passive: false });
+    el.addEventListener("mousedown", down);
+    el.addEventListener("mouseup", up);
+    el.addEventListener("mouseleave", up);
+  }
+
+  bindHoldButton("btnLeft", "left");
+  bindHoldButton("btnRight", "right");
+
+  const jumpBtn = document.getElementById("btnJump");
+  jumpBtn.addEventListener("touchstart", (e) => { e.preventDefault(); triggerJump(); }, { passive: false });
+  jumpBtn.addEventListener("mousedown", (e) => { e.preventDefault(); triggerJump(); });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
+    if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
+    if (e.key === " " || e.key === "ArrowUp" || e.key === "w") triggerJump();
+  });
+  window.addEventListener("keyup", (e) => {
+    if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
+    if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
+  });
+
+  function startCourse() {
+    const course = COURSES.find(c => c.stage === save.selectedStage) || COURSES[0];
+    const st = getComputedHorseStats();
+
+    // コース上の演出用ニンジン（取得でスピード一時アップ）
+    const starsList = [];
+    for (let cx = 240; cx < course.goalX - 140; cx += 150) {
+      const overHole = course.holes.some(h => cx >= h.start - 10 && cx <= h.end + 10);
+      starsList.push({
+        x: cx,
+        y: overHole ? 92 : 156,
+        taken: false
+      });
+    }
+
+    runState = {
+      active: true,
+      x: 60,
+      y: GROUND_Y - 34,
+      vx: 0,
+      vy: 0,
+      w: 32,
+      h: 34,
+      onGround: true,
+      jumpsUsed: 0,
+      hp: st.maxHp,
+      maxHp: st.maxHp,
+      invincibleTimer: 0,
+      course,
+      enemies: course.enemies.map(e => ({
+        x: e.x,
+        y: GROUND_Y - 26,
+        w: 26,
+        h: 26,
+        minX: e.minX,
+        maxX: e.maxX,
+        speed: e.speed,
+        dir: -1,
+        alive: true
+      })),
+      starsList
+    };
+
+    document.getElementById("startRunBtn").textContent = "🏃‍♂️ 走行中！ゴールを目指せ（クリアで +3 PT）";
+  }
+
+  function isOverHole(centerX, holes) {
+    return holes.some(h => centerX > h.start + 6 && centerX < h.end - 6);
+  }
+
+  function updatePhysics() {
+    if (!runState.active) return;
+
+    const st = getComputedHorseStats();
+    const course = runState.course;
+
+    if (runState.invincibleTimer > 0) runState.invincibleTimer--;
+
+    if (keys.left) {
+      runState.vx = -st.speed * 0.75;
+    } else if (keys.right) {
+      runState.vx = st.speed;
+    } else {
+      runState.vx *= 0.78;
+      if (Math.abs(runState.vx) < 0.1) runState.vx = 0;
+    }
+
+    runState.x = Math.max(20, runState.x + runState.vx);
+
+    const prevBottom = runState.y + runState.h;
+    runState.vy += GRAVITY;
+    runState.y += runState.vy;
+    runState.onGround = false;
+
+    const footX = runState.x + runState.w * 0.5;
+
+    if (runState.vy >= 0) {
+      for (const p of course.platforms) {
+        if (
+          runState.x + runState.w - 4 > p.x &&
+          runState.x + 4 < p.x + p.w &&
+          prevBottom <= p.y + 6 &&
+          runState.y + runState.h >= p.y
+        ) {
+          runState.y = p.y - runState.h;
+          runState.vy = 0;
+          runState.onGround = true;
+          runState.jumpsUsed = 0;
+        }
+      }
+    }
+
+    if (runState.vy >= 0 && !isOverHole(footX, course.holes)) {
+      if (runState.y + runState.h >= GROUND_Y && prevBottom <= GROUND_Y + 14) {
+        runState.y = GROUND_Y - runState.h;
+        runState.vy = 0;
+        runState.onGround = true;
+        runState.jumpsUsed = 0;
+      }
+    }
+
+    if (runState.y > canvas.height + 20) {
+      endCourse(false, "谷に落ちてしまった！");
+      return;
+    }
+
+    for (const c of runState.starsList) {
+      if (!c.taken && Math.abs(runState.x + 16 - c.x) < 24 && Math.abs(runState.y + 17 - c.y) < 24) {
+        c.taken = true;
+      }
+    }
+
+    for (const en of runState.enemies) {
+      if (!en.alive) continue;
+      en.x += en.speed * en.dir;
+      if (en.x <= en.minX) en.dir = 1;
+      if (en.x >= en.maxX) en.dir = -1;
+
+      const hitX = runState.x + runState.w - 4 > en.x && runState.x + 4 < en.x + en.w;
+      const hitY = runState.y + runState.h > en.y && runState.y < en.y + en.h;
+
+      if (hitX && hitY) {
+        if (runState.vy > 0 && prevBottom <= en.y + 12) {
+          en.alive = false;
+          runState.vy = -st.jumpPower * 0.72;
+        } else if (runState.invincibleTimer === 0) {
+          runState.hp -= 1;
+          runState.invincibleTimer = 45;
+          runState.vy = -6;
+          if (runState.hp <= 0) {
+            endCourse(false, "魔物にぶつかって体力が尽きた！");
+            return;
+          }
+        }
+      }
+    }
+
+    if (runState.x >= course.goalX) {
+      endCourse(true, "");
+      return;
+    }
+
+    const remainPct = Math.max(0, Math.round(((course.goalX - runState.x) / (course.goalX - 60)) * 100));
+    document.getElementById("hudHpInfo").textContent = `❤️ ${runState.hp} / ${runState.maxHp}`;
+    document.getElementById("hudDistInfo").textContent = `残り ${remainPct}%`;
+  }
+
+  function endCourse(isWin, failReason) {
+    runState.active = false;
+    keys.left = false;
+    keys.right = false;
+
+    const course = runState.course;
+    if (isWin) {
+      // 1ステージクリアで一律 3 PT 獲得
+      save.points += 3;
+      if (course.stage === save.maxStage && course.stage < COURSES.length) {
+        save.maxStage = course.stage + 1;
+        save.selectedStage = save.maxStage;
+      }
+      persist();
+
+      showModal(
+        `🏁 STAGE ${course.stage} GOAL!!`,
+        `ゴールフラッグ到達！<br>クリア報酬：<strong>⭐ +3 PT</strong> 獲得！（現在 <strong>${save.points} PT</strong>）<br>` +
+        (save.selectedStage >= 4 && save.equippedHorse === "pony"
+          ? `<br><span style="color:#fbbf24;">⚠ 次は大きな谷がある高難度コースです。「👑 名馬・課金」のペガサス（500円相当）やサラブレッド（1,000円相当）があると突破しやすくなります！</span>`
+          : "")
+      );
+    } else {
+      persist();
+      const recommendShop = course.stage >= 4 && save.equippedHorse === "pony";
+      showModal(
+        "💥 コースアウト…",
+        `${failReason}<br>（ステージをクリアすると <strong>⭐ 3 PT</strong> を獲得できます）<br><br>` +
+        (recommendShop
+          ? `<strong style="color:#fbbf24;">【攻略ヒント】このコースの谷は1段ジャンプでは届きにくい設計です。500円チャージで「🦄 ペガサス（2段ジャンプ）」や「🐎 サラブレッド（3段ジャンプ）」を手に入れると一気に突破できます！</strong>`
+          : `クリア済みのステージでポイントを稼いで「⭐ ポイント育成」をするか、名馬を手に入れて再挑戦しましょう！`),
+        recommendShop ? () => { closeModal(); switchPane("shop"); } : null,
+        recommendShop ? "👑 名馬・500円チャージを見る" : "OK"
+      );
+    }
+  }
+
+  function drawScene() {
+    const course = runState.course;
+    const st = getComputedHorseStats();
+    const camX = Math.max(0, runState.x - 95);
+
+    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    grad.addColorStop(0, course.skyTop);
+    grad.addColorStop(1, course.skyBottom);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "rgba(255,255,255,0.22)";
+    for (let i = 0; i < 14; i++) {
+      const cx = ((i * 310 - camX * 0.35) % 1400 + 1400) % 1400 - 100;
+      ctx.beginPath();
+      ctx.arc(cx, 44 + (i % 3) * 16, 18, 0, Math.PI * 2);
+      ctx.arc(cx + 16, 44 + (i % 3) * 16, 14, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.save();
+    ctx.translate(-camX, 0);
+
+    ctx.fillStyle = course.groundColor;
+    ctx.fillRect(0, GROUND_Y, course.goalX + 450, canvas.height - GROUND_Y);
+
+    ctx.fillStyle = "#4ade80";
+    ctx.fillRect(0, GROUND_Y, course.goalX + 450, 5);
+
+    for (const h of course.holes) {
+      ctx.fillStyle = "#090d16";
+      ctx.fillRect(h.start, GROUND_Y, h.end - h.start, canvas.height - GROUND_Y);
+    }
+
+    for (const p of course.platforms) {
+      ctx.fillStyle = "#d97706";
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(p.x, p.y, p.w, p.h);
+    }
+
+    ctx.font = "18px sans-serif";
+    for (const c of runState.starsList) {
+      if (!c.taken) {
+        ctx.fillText("🥕", c.x - 9, c.y + 6);
+      }
+    }
+
+    ctx.font = "22px sans-serif";
+    for (const en of runState.enemies) {
+      if (en.alive) {
+        ctx.fillText("👾", en.x, en.y + 22);
+      }
+    }
+
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(course.goalX + 12, GROUND_Y - 115, 5, 115);
+    ctx.font = "28px sans-serif";
+    ctx.fillText("🏁", course.goalX + 15, GROUND_Y - 88);
+
+    if (runState.invincibleTimer % 4 < 2) {
+      ctx.save();
+      ctx.font = "30px sans-serif";
+      ctx.translate(runState.x + 16, runState.y + 28);
+      ctx.scale(-1, 1);
+      ctx.fillText(st.horse.icon, -15, 0);
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  function drawIdlePreview() {
+    const course = COURSES.find(c => c.stage === save.selectedStage) || COURSES[0];
+    runState.course = course;
+    runState.x = 60;
+    runState.y = GROUND_Y - 34;
+    runState.enemies = [];
+    runState.starsList = [];
+    drawScene();
+  }
+
+  function gameLoop() {
+    if (runState.active) {
+      updatePhysics();
+      drawScene();
+    }
+    requestAnimationFrame(gameLoop);
+  }
+
+  function showModal(title, descHtml, onPrimary = null, primaryText = "OK") {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalDesc").innerHTML = descHtml;
+    const btn = document.getElementById("modalPrimaryBtn");
+    btn.textContent = primaryText;
+    btn.onclick = onPrimary || closeModal;
+    document.getElementById("resultModal").classList.add("show");
+  }
+
+  function closeModal() {
+    document.getElementById("resultModal").classList.remove("show");
+  }
+
+  checkChargeQuery();
+  updateAllUI();
+  drawIdlePreview();
+  requestAnimationFrame(gameLoop);
 </script>
 </body>
 </html>
