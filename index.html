@@ -566,7 +566,7 @@
 
     <div class="wallet-banner">
       <div>
-        <div class="wallet-label">保有チップ残高</div>
+        <div class="wallet-label">保有チップ残高（初期300枚）</div>
         <div class="wallet-amount"><span id="titleChips">300</span> 枚</div>
       </div>
       <button class="btn-mini-charge" onclick="openChargeModal()">＋ 110円チャージ</button>
@@ -584,12 +584,12 @@
     </div>
 
     <div class="rule-box">
-      ・<strong>期待値・損益・スキャン費用（ポットの25%）</strong>を計算して勝負<br>
+      ・<strong>初期チップ300枚</strong>からBET額を選んで勝負<br>
+      ・<strong>期待値・損益・スキャン費用（ポットの25%）</strong>を計算して判断<br>
       ・AIヒントは<strong>真実とブラフ（罠）</strong>が混在、履歴からクセを読め<br>
-      ・<strong>「50%利確」</strong>で半分確保し、残り半分で攻める戦術も可能<br>
-      ・<strong>「利確して降りる」</strong>までポットは幻、外せば全没収
+      ・<strong>「50%利確」</strong>で半分確保し、残り半分で攻める戦術も可能
     </div>
-    <button class="btn-start" onclick="startGame()">期待値勝負を始める</button>
+    <button class="btn-start" onclick="startGame()">チップ300枚で勝負を始める</button>
   </section>
 
   <!-- ゲーム画面 -->
@@ -606,7 +606,7 @@
       <div class="multiplier-pill" id="multiplierBadge">NORMAL ×2 ROUND</div>
       <div class="pot-label" id="streakText">現在のテーブルポット（0連勝）</div>
       <div class="score" id="currentScore">0</div>
-      <div class="next-reward" id="nextText">BET 100 枚 → 成功で <span>200 枚</span></div>
+      <div class="next-reward" id="nextText">対象 100 枚 → 成功で <span>200 枚</span></div>
     </div>
 
     <!-- 期待値＆リスク計算 -->
@@ -706,7 +706,7 @@
     <button class="btn-start" onclick="openChargeModalFromCrash()">
       🪙 110円で500枚チャージして取り返す
     </button>
-    <button class="btn-retry" onclick="continueWithRemainingChips()">残りの手持ちチップで続ける</button>
+    <button class="btn-retry" id="continueOrResetBtn" onclick="continueWithRemainingChips()">残りの手持ちチップで続ける</button>
   </div>
 </div>
 
@@ -735,13 +735,13 @@
   const STRIPE_CHARGE_110_URL = "https://buy.stripe.com/4gMcN424yfvhar9ewY2Nq00";
   const CHARGE_110_AMOUNT = 500;
   const INITIAL_CHIPS = 300;
-  const CHIP_STORAGE_KEY = "doz_chips_v2";
+  const CHIP_STORAGE_KEY = "doz_chips_v3";
 
   if (localStorage.getItem(CHIP_STORAGE_KEY) === null) {
     localStorage.setItem(CHIP_STORAGE_KEY, String(INITIAL_CHIPS));
   }
 
-  let chips = Number(localStorage.getItem(CHIP_STORAGE_KEY) || INITIAL_CHIPS);
+  let chips = Number(localStorage.getItem(CHIP_STORAGE_KEY) ?? INITIAL_CHIPS);
   let selectedBetMode = 100;
   let streak = 0;
   let pot = 0;
@@ -759,12 +759,21 @@
   let bluffChanceCurrent = 0.28;
   let currentMultiplier = 2;
   let isScanActive = false;
-  let winHistory = []; // 0=左, 1=右
-  let aiTruthLog = []; // true=AIの注目通りが正解, false=ブラフ
+  let winHistory = [];
+  let aiTruthLog = [];
 
   function saveChips() {
     localStorage.setItem(CHIP_STORAGE_KEY, String(chips));
     updateWalletUI();
+  }
+
+  function resetToInitial300() {
+    chips = INITIAL_CHIPS;
+    selectedBetMode = 100;
+    pot = 0;
+    streak = 0;
+    saveChips();
+    resetRoundToBet();
   }
 
   function updateWalletUI() {
@@ -1001,6 +1010,10 @@
   }
 
   function startGame() {
+    if (chips <= 0) {
+      chips = INITIAL_CHIPS;
+      saveChips();
+    }
     document.getElementById("startScreen").classList.add("hidden");
     document.getElementById("gameScreen").classList.add("active");
     resetRoundToBet();
@@ -1031,7 +1044,6 @@
       ? `対象 ${baseStake.toLocaleString()} 枚 → 成功で <span>${nextPts.toLocaleString()} 枚</span>`
       : `チップ不足です（＋110円からチャージしてください）`;
 
-    // 期待値計算：成功確率(0.5) * 勝利後ポット + 失敗確率(0.5) * 0
     const ev = baseStake > 0 ? Math.round(nextPts * 0.5) : 0;
     document.getElementById("evValue").textContent = `${ev.toLocaleString()} 枚`;
     document.getElementById("riskValue").textContent = `-${pot.toLocaleString()} 枚`;
@@ -1143,6 +1155,16 @@
           document.getElementById("bluffResultText").textContent = isCurrentHintBluff
             ? "※今のAIヒントは「ブラフ（罠）」でした！"
             : "※今のAIヒントは「真実」でした…！";
+
+          const contBtn = document.getElementById("continueOrResetBtn");
+          if (chips <= 0) {
+            contBtn.textContent = "初期チップ300枚に戻して再挑戦";
+            contBtn.onclick = resetToInitial300;
+          } else {
+            contBtn.textContent = `残りの手持ちチップ（${chips.toLocaleString()}枚）で続ける`;
+            contBtn.onclick = continueWithRemainingChips;
+          }
+
           document.getElementById("gameoverModal").classList.add("show");
         }, 620);
       }
@@ -1225,7 +1247,7 @@
 
   function continueWithRemainingChips() {
     if (chips <= 0) {
-      openChargeModal("手持ちチップが0枚です！110円チャージして続けよう");
+      resetToInitial300();
       return;
     }
     resetRoundToBet();
