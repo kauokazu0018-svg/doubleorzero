@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>HORSE DASH DX - 全15ステージ＆ボス戦</title>
+<title>HORSE DASH EX15 - コレクション＆ボスバトル</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -58,7 +58,7 @@
     gap: 5px;
   }
   .title-text {
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 900;
     color: #fff;
   }
@@ -71,7 +71,7 @@
     background: rgba(251, 191, 36, 0.16);
     border: 1px solid rgba(251, 191, 36, 0.45);
     color: var(--gold);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 900;
     padding: 3px 8px;
     border-radius: 999px;
@@ -83,7 +83,7 @@
     border: 1px solid #475569;
     background: #1e293b;
     color: #e2e8f0;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
@@ -94,7 +94,7 @@
     border: none;
     background: linear-gradient(90deg, #f59e0b, #ef4444);
     color: #fff;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
@@ -112,7 +112,7 @@
     background: #162036;
     border: 1px solid #334155;
     color: var(--muted);
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
     cursor: pointer;
   }
@@ -130,7 +130,7 @@
   .pane { display: none; flex-direction: column; gap: 6px; }
   .pane.active { display: flex; }
 
-  /* ステージ選択（5列スクロール/折り返し対応） */
+  /* ステージ選択 */
   .stage-bar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -152,15 +152,15 @@
     color: #fff;
   }
   .stage-chip.boss-chip {
-    border-color: rgba(239, 68, 68, 0.7);
+    border-color: rgba(239, 68, 68, 0.75);
     color: #fca5a5;
   }
   .stage-chip.extra-chip {
-    border-color: rgba(168, 85, 247, 0.7);
+    border-color: rgba(168, 85, 247, 0.75);
     color: #e9d5ff;
   }
 
-  /* アクションキャンバス */
+  /* キャンバス */
   .canvas-wrap {
     position: relative;
     width: 100%;
@@ -181,10 +181,10 @@
     right: 8px;
     display: flex;
     justify-content: space-between;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 900;
     pointer-events: none;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
   }
 
   .btn-go {
@@ -194,12 +194,12 @@
     border: none;
     background: linear-gradient(90deg, #22c55e, #16a34a);
     color: #fff;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 900;
     cursor: pointer;
   }
 
-  /* コントローラー領域（左：十字キー ／ 右：JUMP） */
+  /* コントローラー（左：十字キー ／ 右：JUMP） */
   .controller-area {
     display: flex;
     justify-content: space-between;
@@ -269,52 +269,52 @@
     filter: brightness(1.15);
   }
   .pad-hint {
-    font-size: 10px;
+    font-size: 9.5px;
     color: var(--muted);
     text-align: center;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
-  /* 育成・ショップカード */
+  /* カード */
   .card {
     background: rgba(19, 28, 49, 0.96);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 12px;
+    padding: 11px;
   }
   .horse-hero {
     background: linear-gradient(145deg, #1e293b, #0f172a);
     border: 1px solid #475569;
     border-radius: 15px;
-    padding: 10px;
+    padding: 9px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  .horse-name { font-size: 14.5px; font-weight: 900; color: #fff; }
-  .horse-skill { font-size: 11px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+  .horse-name { font-size: 13.5px; font-weight: 900; color: #fff; }
+  .horse-skill { font-size: 10.5px; font-weight: 800; color: var(--gold); margin-top: 2px; }
 
-  .train-list { display: flex; flex-direction: column; gap: 7px; }
+  .train-list { display: flex; flex-direction: column; gap: 6px; }
   .train-row {
     background: rgba(15, 23, 42, 0.92);
     border: 1px solid #334155;
-    border-radius: 13px;
-    padding: 9px 10px;
+    border-radius: 12px;
+    padding: 8px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 8px;
   }
-  .train-label { font-size: 12.5px; font-weight: 900; color: #f8fafc; }
-  .train-sub { font-size: 10.5px; color: var(--accent); margin-top: 2px; }
+  .train-label { font-size: 12px; font-weight: 900; color: #f8fafc; }
+  .train-sub { font-size: 10px; color: var(--accent); margin-top: 2px; }
   .btn-train {
-    padding: 8px 11px;
+    padding: 7px 10px;
     border-radius: 10px;
     background: linear-gradient(90deg, #f59e0b, #ea580c);
     border: none;
     color: #fff;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
@@ -329,7 +329,7 @@
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.16));
     border: 1.5px solid var(--gold);
     border-radius: 15px;
-    padding: 11px;
+    padding: 10px;
   }
   .charge-head {
     display: flex;
@@ -337,25 +337,34 @@
     align-items: center;
     margin-bottom: 4px;
   }
-  .charge-title { font-size: 13px; font-weight: 900; color: var(--gold); }
-  .charge-desc { font-size: 11px; color: #e2e8f0; line-height: 1.45; margin-bottom: 8px; }
+  .charge-title { font-size: 12.5px; font-weight: 900; color: var(--gold); }
+  .charge-desc { font-size: 10.5px; color: #e2e8f0; line-height: 1.45; margin-bottom: 7px; }
   .btn-charge-500 {
     width: 100%;
-    padding: 10px;
+    padding: 9px;
     border-radius: 11px;
     border: none;
     background: linear-gradient(90deg, #f59e0b, #ef4444);
     color: #fff;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 900;
     cursor: pointer;
+  }
+
+  .collection-scroll {
+    max-height: 330px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-right: 2px;
   }
 
   .breed-card {
     background: rgba(15, 23, 42, 0.94);
     border: 1.5px solid #334155;
-    border-radius: 15px;
-    padding: 11px;
+    border-radius: 14px;
+    padding: 9px 10px;
   }
   .breed-card.pegasus {
     border-color: var(--accent);
@@ -369,25 +378,26 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
-  .breed-title { font-size: 13.5px; font-weight: 900; color: #fff; }
+  .breed-title { font-size: 12.5px; font-weight: 900; color: #fff; }
   .price-tag {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 900;
-    padding: 3px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
-    background: var(--accent);
-    color: #090d16;
+    background: #334155;
+    color: #f8fafc;
   }
+  .price-tag.cyan-tag { background: var(--accent); color: #090d16; }
   .price-tag.gold-tag { background: var(--gold); color: #090d16; }
-  .breed-stats { font-size: 11px; color: #cbd5e1; line-height: 1.5; margin-bottom: 8px; }
+  .breed-stats { font-size: 10.5px; color: #cbd5e1; line-height: 1.45; margin-bottom: 6px; }
   .btn-unlock-pt {
     width: 100%;
-    padding: 9px;
-    border-radius: 11px;
+    padding: 7px;
+    border-radius: 10px;
     border: none;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
     cursor: pointer;
     background: linear-gradient(90deg, #0284c7, #6366f1);
@@ -396,12 +406,12 @@
   .btn-unlock-pt.gold-btn { background: linear-gradient(90deg, #f59e0b, #ea580c); }
   .btn-equip-horse {
     width: 100%;
-    padding: 9px;
-    border-radius: 11px;
+    padding: 7px;
+    border-radius: 10px;
     border: 1px solid #475569;
     background: #1e293b;
     color: #e2e8f0;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
   }
@@ -411,16 +421,16 @@
     color: #86efac;
   }
 
-  /* モーダル */
+  /* モーダル＆SNSシェアボタン */
   .overlay {
     position: fixed;
     inset: 0;
-    background: rgba(9, 13, 22, 0.9);
+    background: rgba(9, 13, 22, 0.92);
     backdrop-filter: blur(6px);
     display: none;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 14px;
     z-index: 30;
     text-align: center;
   }
@@ -428,22 +438,50 @@
   .modal-box {
     background: var(--panel);
     border: 1px solid #475569;
-    border-radius: 22px;
-    padding: 20px 16px;
+    border-radius: 20px;
+    padding: 18px 15px;
     width: 100%;
-    max-width: 370px;
+    max-width: 375px;
+    max-height: 88vh;
+    overflow-y: auto;
   }
-  .modal-title { font-size: 20px; font-weight: 900; margin: 0 0 8px; }
-  .modal-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; }
-  .btn-modal {
-    width: 100%;
-    padding: 11px;
-    border-radius: 12px;
+  .modal-title { font-size: 18px; font-weight: 900; margin: 0 0 7px; }
+  .modal-desc { font-size: 12px; color: #cbd5e1; line-height: 1.5; margin-bottom: 11px; text-align: left; }
+  .share-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .btn-line {
+    padding: 9px 6px;
+    border-radius: 11px;
     border: none;
-    font-size: 13px;
+    background: #06c755;
+    color: #fff;
+    font-size: 11.5px;
     font-weight: 900;
     cursor: pointer;
-    margin-bottom: 7px;
+  }
+  .btn-x {
+    padding: 9px 6px;
+    border-radius: 11px;
+    border: 1px solid #64748b;
+    background: #0f172a;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .btn-modal {
+    width: 100%;
+    padding: 10px;
+    border-radius: 11px;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-bottom: 6px;
   }
 </style>
 </head>
@@ -453,7 +491,7 @@
   <header class="header">
     <div class="title-text">🐎 HORSE DASH EX15</div>
     <div class="header-right">
-      <button type="button" class="btn-sound" id="soundToggleBtn" onclick="toggleSound()">🔊 BGM ON</button>
+      <button type="button" class="btn-sound" id="soundToggleBtn" onclick="toggleSound()">🔊 ON</button>
       <div class="pt-badge">⭐ <span id="ptCount">0</span> PT</div>
       <button type="button" class="btn-charge-mini" onclick="openChargeModal()">＋500円</button>
     </div>
@@ -461,8 +499,8 @@
 
   <nav class="top-tabs">
     <button type="button" class="tab-btn active" id="tabBtn-run" onclick="switchPane('run')">🏁 コース出走</button>
-    <button type="button" class="tab-btn" id="tabBtn-train" onclick="switchPane('train')">⭐ ポイント育成</button>
-    <button type="button" class="tab-btn shop-tab" id="tabBtn-shop" onclick="switchPane('shop')">👑 名馬・課金</button>
+    <button type="button" class="tab-btn" id="tabBtn-train" onclick="switchPane('train')">⭐ 育成（+1PT）</button>
+    <button type="button" class="tab-btn shop-tab" id="tabBtn-shop" onclick="switchPane('shop')">👑 馬図鑑・課金</button>
   </nav>
 
   <!-- 1. コース出走 -->
@@ -471,15 +509,15 @@
 
     <div class="canvas-wrap">
       <div class="hud-overlay">
-        <span id="hudStageInfo">STAGE 1</span>
-        <span id="hudHpInfo">❤️ 2 / 2</span>
-        <span id="hudDistInfo">残り 100%</span>
+        <span id="hudStageInfo">ST.1</span>
+        <span id="hudTimeInfo">⏱ 00.00s</span>
+        <span id="hudHpInfo">❤️ 2/2</span>
       </div>
       <canvas id="gameCanvas" width="400" height="230"></canvas>
     </div>
 
     <button type="button" class="btn-go" id="startRunBtn" onclick="startCourse()">
-      🏇 STAGE 1 スタート！（クリアで +3 PT）
+      🏇 ST.1 スタート！（クリアで +1 PT）
     </button>
 
     <div class="controller-area">
@@ -497,7 +535,7 @@
 
       <div class="action-pad">
         <button type="button" class="btn-jump-big" id="btnJump">🐎 JUMP</button>
-        <div class="pad-hint">敵・樽・ボスは上から踏みつけ！<br>▲▼:ハシゴ・足場すり抜け</div>
+        <div class="pad-hint">？箱から人参🥕出現！<br>ボスは防御中を避けて踏みつけ</div>
       </div>
     </div>
   </section>
@@ -513,15 +551,15 @@
         </div>
       </div>
 
-      <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:8px;">
-        1ステージクリアで <strong>⭐ 3 PT</strong> 獲得！STAGE 1〜7は無課金育成でもギリギリ突破できる設計です。
+      <div style="font-size:11px;color:#cbd5e1;margin-bottom:7px;">
+        クリア報酬は <strong>⭐ +1 PT</strong> に制限中。育成だけでは大ボス突破が厳しく、名馬や500円チャージの活用が鍵になります。
       </div>
 
       <div class="train-list">
         <div class="train-row">
           <div>
             <div class="train-label">⚡ スピード Lv.<span id="lvSpeed">1</span></div>
-            <div class="train-sub">最高速度（現在: <span id="valSpeed">4.0</span>）</div>
+            <div class="train-sub">最高速度（現在: <span id="valSpeed">3.9</span>）</div>
           </div>
           <button type="button" class="btn-train" id="btnUpSpeed" onclick="upgradeStat('speed')">3 PT で強化</button>
         </div>
@@ -529,7 +567,7 @@
         <div class="train-row">
           <div>
             <div class="train-label">🦘 ジャンプ力 Lv.<span id="lvJump">1</span></div>
-            <div class="train-sub">跳躍力（現在: <span id="valJump">10.2</span>）</div>
+            <div class="train-sub">跳躍力（現在: <span id="valJump">9.9</span>）</div>
           </div>
           <button type="button" class="btn-train" id="btnUpJump" onclick="upgradeStat('jump')">3 PT で強化</button>
         </div>
@@ -545,7 +583,7 @@
     </div>
   </section>
 
-  <!-- 3. 名馬交換 ＆ 500円単一課金 -->
+  <!-- 3. 名馬コレクション（全10頭）＆ 500円単一課金 -->
   <section class="pane" id="pane-shop">
     <div class="card" style="display:flex;flex-direction:column;gap:8px;">
 
@@ -556,48 +594,18 @@
         </div>
         <div class="charge-desc">
           1回500円で <strong>⭐ 100 PT</strong> を獲得！<br>
-          100 PTで<strong>🦄 ペガサス</strong>、200 PTで<strong>🐎 サラブレッド</strong>と交換できます。
+          100 PTで<strong>🦄 ペガサス</strong>、200 PTで<strong>🐎 サラブレッド</strong>と交換でき、大ボス攻略に圧倒的優位を作れます。
         </div>
         <button type="button" class="btn-charge-500" onclick="triggerCharge500()">
           ¥500 で 100 PT をチャージする
         </button>
       </div>
 
-      <div class="breed-card">
-        <div class="breed-top">
-          <div class="breed-title">🐴 ポニー（初期馬）</div>
-          <span class="price-tag" style="background:#475569;color:#fff;">0 PT</span>
-        </div>
-        <div class="breed-stats">
-          ・基礎スピード：標準 ／ ジャンプ：1段ジャンプ<br>
-          ・STAGE 1〜7の無課金ギリギリ攻略にも挑戦可能
-        </div>
-        <button type="button" class="btn-equip-horse" id="select-pony" onclick="selectHorse('pony')">乗り換える</button>
+      <div style="font-size:11px;font-weight:900;color:var(--accent);">
+        🏆 コレクション図鑑（<span id="ownedCount">1</span> / 10 頭 獲得済み）
       </div>
 
-      <div class="breed-card pegasus">
-        <div class="breed-top">
-          <div class="breed-title">🦄 ペガサス</div>
-          <span class="price-tag">100 PT（500円相当）</span>
-        </div>
-        <div class="breed-stats">
-          ・<strong>スピード＋1.5 ／ ジャンプ力＋2.3 ／ 体力＋1</strong><br>
-          ・特殊能力：<strong>空中2段ジャンプ解放</strong>（STAGE 8〜10のボス戦に強力）
-        </div>
-        <div id="action-pegasus"></div>
-      </div>
-
-      <div class="breed-card thoroughbred">
-        <div class="breed-top">
-          <div class="breed-title">🐎 サラブレッド（最高峰名馬）</div>
-          <span class="price-tag gold-tag">200 PT（1,000円相当）</span>
-        </div>
-        <div class="breed-stats">
-          ・<strong>スピード＋2.4 ／ ジャンプ力＋3.5 ／ 体力＋2</strong><br>
-          ・特殊能力：<strong>空中3段ジャンプ ＆ 最強トップスピード</strong>
-        </div>
-        <div id="action-thoroughbred"></div>
-      </div>
+      <div class="collection-scroll" id="horseCollectionList"></div>
 
     </div>
   </section>
@@ -609,211 +617,269 @@
   <div class="modal-box">
     <div class="modal-title" id="modalTitle" style="color:var(--gold);">GOAL!!</div>
     <div class="modal-desc" id="modalDesc"></div>
+    <div id="modalShareArea" style="display:none;">
+      <div class="share-row">
+        <button type="button" class="btn-line" onclick="shareToLine()">💬 LINEで誘う</button>
+        <button type="button" class="btn-x" onclick="shareToX()">𝕏 Xで誘う</button>
+      </div>
+    </div>
     <button type="button" class="btn-modal" id="modalPrimaryBtn" style="background:linear-gradient(90deg,#f59e0b,#ef4444);color:#fff;">OK</button>
     <button type="button" class="btn-modal" style="background:#1e293b;color:#cbd5e1;" onclick="closeModal()">閉じる</button>
   </div>
 </div>
 
 <script>
-  const STRIPE_CHARGE_500_URL = "";
-  const SAVE_KEY = "horse_dash_ex15_v1";
+  const STRIPE_CHARGE_500_URL = "https://buy.stripe.com/00w9ASaB4erd1UD88A2Nq02";
+  const SAVE_KEY = "horse_dash_ex15_col_v1";
 
+  /* ===== 全10頭（ポニー＋追加8頭＋ペガサス＋サラブレッド） ===== */
   const HORSES = {
     pony: {
-      id: "pony", name: "ポニー（初期馬）", bodyColor: "#a16207", maneColor: "#451a03",
+      id: "pony", name: "🐴 ポニー（初期馬）", bodyColor: "#a16207", maneColor: "#451a03",
       hasWings: false, hasHorn: false, costPt: 0, speedBonus: 0, jumpBonus: 0, hpBonus: 0,
-      maxJumps: 1, skillLabel: "通常ジャンプ（1段）"
+      stompPower: 1, shieldChance: 0, maxJumps: 1,
+      skillLabel: "標準（1段ジャンプ・踏みつけ1）"
+    },
+    kurokoma: {
+      id: "kurokoma", name: "🖤 黒駒（疾風の黒馬）", bodyColor: "#1e293b", maneColor: "#94a3b8",
+      hasWings: false, hasHorn: false, costPt: 2, speedBonus: 1.1, jumpBonus: 0.4, hpBonus: 0,
+      stompPower: 1, shieldChance: 0.15, maxJumps: 1,
+      skillLabel: "⚡ 高速ダッシュ＋15%盾防御"
+    },
+    ashige: {
+      id: "ashige", name: "🤍 芦毛（アイアン・グレイ）", bodyColor: "#cbd5e1", maneColor: "#475569",
+      hasWings: false, hasHorn: false, costPt: 3, speedBonus: 0.3, jumpBonus: 0.6, hpBonus: 1,
+      stompPower: 1, shieldChance: 0.35, maxJumps: 1,
+      skillLabel: "🛡️ 鉄壁ガード（35%防御＋HP+1）"
+    },
+    kurige: {
+      id: "kurige", name: "🤎 栗毛（クラッシャー）", bodyColor: "#92400e", maneColor: "#fef08a",
+      hasWings: false, hasHorn: false, costPt: 4, speedBonus: 0.5, jumpBonus: 0.8, hpBonus: 1,
+      stompPower: 2, shieldChance: 0.10, maxJumps: 1,
+      skillLabel: "💥 剛脚踏みつけ（ボスに2ダメージ）"
+    },
+    tsukige: {
+      id: "tsukige", name: "🌙 月毛（ナイト・ランナー）", bodyColor: "#fef3c7", maneColor: "#c084fc",
+      hasWings: false, hasHorn: false, costPt: 5, speedBonus: 0.9, jumpBonus: 1.2, hpBonus: 0,
+      stompPower: 1, shieldChance: 0.20, maxJumps: 2,
+      skillLabel: "🌙 月光2段ジャンプ＋20%防御"
+    },
+    akage: {
+      id: "akage", name: "🔥 赤毛（ブレイズ・ホース）", bodyColor: "#dc2626", maneColor: "#fde047",
+      hasWings: false, hasHorn: false, costPt: 6, speedBonus: 1.2, jumpBonus: 1.0, hpBonus: 1,
+      stompPower: 2, shieldChance: 0.20, maxJumps: 1,
+      skillLabel: "🔥 炎の踏みつけ（2ダメ＋20%防御）"
+    },
+    aoige: {
+      id: "aoige", name: "💎 青毛（サファイア・ガード）", bodyColor: "#1d4ed8", maneColor: "#7dd3fc",
+      hasWings: false, hasHorn: false, costPt: 7, speedBonus: 0.8, jumpBonus: 1.3, hpBonus: 1,
+      stompPower: 1, shieldChance: 0.45, maxJumps: 2,
+      skillLabel: "💎 青の結界（45%防御＋2段ジャンプ）"
+    },
+    kageuma: {
+      id: "kageuma", name: "👻 影馬（シャドウ・ストライカー）", bodyColor: "#312e81", maneColor: "#f472b6",
+      hasWings: false, hasHorn: true, costPt: 8, speedBonus: 1.3, jumpBonus: 1.5, hpBonus: 1,
+      stompPower: 2, shieldChance: 0.30, maxJumps: 2,
+      skillLabel: "👻 影の突撃（2ダメ＋30%防御＋2段）"
+    },
+    ougonba: {
+      id: "ougonba", name: "✨ 黄金馬（ゴールド・イージス）", bodyColor: "#eab308", maneColor: "#fffbeb",
+      hasWings: true, hasHorn: false, costPt: 10, speedBonus: 1.4, jumpBonus: 1.8, hpBonus: 2,
+      stompPower: 2, shieldChance: 0.50, maxJumps: 2,
+      skillLabel: "✨ 黄金の守護（50%防御＋2ダメ＋翼）"
     },
     pegasus: {
-      id: "pegasus", name: "ペガサス", bodyColor: "#f8fafc", maneColor: "#38bdf8",
-      hasWings: true, hasHorn: true, costPt: 100, speedBonus: 1.5, jumpBonus: 2.3, hpBonus: 1,
-      maxJumps: 2, skillLabel: "✨ 空中2段ジャンプ ＆ 高速ダッシュ"
+      id: "pegasus", name: "🦄 ペガサス", bodyColor: "#f8fafc", maneColor: "#38bdf8",
+      hasWings: true, hasHorn: true, costPt: 100, speedBonus: 1.7, jumpBonus: 2.5, hpBonus: 2,
+      stompPower: 2, shieldChance: 0.40, maxJumps: 2,
+      skillLabel: "🦄 天翔ける2段ジャンプ＋2ダメ＋40%防御"
     },
     thoroughbred: {
-      id: "thoroughbred", name: "サラブレッド", bodyColor: "#78350f", maneColor: "#fbbf24",
-      hasWings: true, hasHorn: false, costPt: 200, speedBonus: 2.4, jumpBonus: 3.5, hpBonus: 2,
-      maxJumps: 3, skillLabel: "👑 空中3段ジャンプ ＆ 最強トップスピード"
+      id: "thoroughbred", name: "🐎 サラブレッド（最高峰名馬）", bodyColor: "#78350f", maneColor: "#fbbf24",
+      hasWings: true, hasHorn: false, costPt: 200, speedBonus: 2.6, jumpBonus: 3.7, hpBonus: 3,
+      stompPower: 3, shieldChance: 0.55, maxJumps: 3,
+      skillLabel: "👑 3段ジャンプ＋踏みつけ3ダメ＋55%防御"
     }
   };
 
-  /* ===== 全15ステージ定義（1〜7:無課金ギリギリ調整 / 8:小ボス / 9:中ボス / 10:大ボス / 11〜15:新エリア） ===== */
+  /* ===== 全15ステージ（2〜7難度強化 / 8小ボス・9中ボス・10大ボス / 11〜15新エリア） ===== */
   const COURSES = [
     {
       stage: 1, name: "ST.1 草原の序章", theme: "grass", bossType: null,
       goalX: 2150, skyTop: "#1d4ed8", skyBottom: "#60a5fa", groundColor: "#15803d",
-      holes: [{ start: 640, end: 720 }, { start: 1420, end: 1505 }],
-      platforms: [{ x: 420, y: 140, w: 120, h: 14, oneWay: true }, { x: 960, y: 128, w: 135, h: 14, oneWay: true }],
+      holes: [{ start: 650, end: 735 }, { start: 1450, end: 1545 }],
+      platforms: [{ x: 420, y: 140, w: 115, h: 14, oneWay: true }, { x: 960, y: 126, w: 130, h: 14, oneWay: true }],
       ladders: [{ x: 480, topY: 140, bottomY: 192 }],
-      lifts: [{ x: 1220, y: 150, w: 66, h: 12, minY: 112, maxY: 175, vy: 0.9 }],
-      qBlocks: [{ x: 450, y: 90, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 1120, y: 112, vx: -1.6, active: true }],
-      enemies: [{ x: 860, minX: 760, maxX: 950, speed: 1.2 }, { x: 1750, minX: 1620, maxX: 1920, speed: 1.3 }]
+      lifts: [{ x: 1230, y: 150, w: 64, h: 12, minY: 110, maxY: 175, vy: 1.0 }],
+      qBlocks: [{ x: 450, y: 90, hit: false, effect: "boost" }, { x: 1000, y: 76, hit: false, effect: "heal" }],
+      barrels: [{ spawnX: 1120, y: 174, vx: -1.8, active: true }],
+      enemies: [{ x: 860, minX: 760, maxX: 950, speed: 1.3 }, { x: 1760, minX: 1620, maxX: 1930, speed: 1.4 }]
     },
     {
-      stage: 2, name: "ST.2 丘陵の谷越え", theme: "grass", bossType: null,
-      goalX: 2350, skyTop: "#0284c7", skyBottom: "#7dd3fc", groundColor: "#166534",
-      holes: [{ start: 560, end: 655 }, { start: 1260, end: 1365 }, { start: 1850, end: 1950 }],
-      platforms: [{ x: 380, y: 136, w: 115, h: 14, oneWay: true }, { x: 920, y: 122, w: 130, h: 14, oneWay: true }],
-      ladders: [{ x: 430, topY: 136, bottomY: 192 }, { x: 980, topY: 122, bottomY: 192 }],
-      lifts: [{ x: 1520, y: 145, w: 64, h: 12, minY: 105, maxY: 175, vy: 1.1 }],
-      qBlocks: [{ x: 410, y: 86, hit: false, effect: "heal" }, { x: 960, y: 72, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 1120, y: 174, vx: -1.8, active: true }, { spawnX: 1720, y: 174, vx: -1.9, active: true }],
-      enemies: [{ x: 800, minX: 690, maxX: 900, speed: 1.4 }, { x: 1650, minX: 1560, maxX: 1800, speed: 1.5 }]
+      stage: 2, name: "ST.2 難関の谷と樽街道", theme: "grass", bossType: null,
+      goalX: 2450, skyTop: "#0284c7", skyBottom: "#7dd3fc", groundColor: "#166534",
+      holes: [{ start: 530, end: 660 }, { start: 1220, end: 1365 }, { start: 1850, end: 2000 }],
+      platforms: [{ x: 360, y: 132, w: 100, h: 14, oneWay: true }, { x: 900, y: 118, w: 115, h: 14, oneWay: true }],
+      ladders: [{ x: 410, topY: 132, bottomY: 192 }, { x: 955, topY: 118, bottomY: 192 }],
+      lifts: [{ x: 1520, y: 142, w: 58, h: 12, minY: 98, maxY: 175, vy: 1.5 }],
+      qBlocks: [{ x: 390, y: 82, hit: false, effect: "heal" }, { x: 935, y: 68, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 1080, y: 174, vx: -2.3, active: true }, { spawnX: 1720, y: 174, vx: -2.4, active: true }, { spawnX: 2200, y: 174, vx: -2.4, active: true }],
+      enemies: [{ x: 780, minX: 680, maxX: 890, speed: 1.9 }, { x: 2120, minX: 2020, maxX: 2300, speed: 2.0 }]
     },
     {
-      stage: 3, name: "ST.3 夕暮れのハシゴ道", theme: "sunset", bossType: null,
-      goalX: 2550, skyTop: "#7c2d12", skyBottom: "#fb923c", groundColor: "#78350f",
-      holes: [{ start: 540, end: 645 }, { start: 1180, end: 1295 }, { start: 1880, end: 1995 }],
-      platforms: [{ x: 360, y: 132, w: 110, h: 14, oneWay: true }, { x: 880, y: 116, w: 130, h: 14, oneWay: true }, { x: 1520, y: 122, w: 125, h: 14, oneWay: true }],
-      ladders: [{ x: 410, topY: 132, bottomY: 192 }, { x: 940, topY: 116, bottomY: 192 }, { x: 1580, topY: 122, bottomY: 192 }],
-      lifts: [{ x: 1380, y: 145, w: 62, h: 12, minY: 100, maxY: 175, vy: 1.25 }],
-      qBlocks: [{ x: 390, y: 82, hit: false, effect: "boost" }, { x: 920, y: 66, hit: false, effect: "heal" }],
-      barrels: [{ spawnX: 1040, y: 174, vx: -2.0, active: true }, { spawnX: 1740, y: 174, vx: -2.1, active: true }],
-      enemies: [{ x: 790, minX: 680, maxX: 860, speed: 1.6 }, { x: 2150, minX: 2020, maxX: 2340, speed: 1.7 }]
+      stage: 3, name: "ST.3 夕暮れの激流ハシゴ", theme: "sunset", bossType: null,
+      goalX: 2650, skyTop: "#7c2d12", skyBottom: "#fb923c", groundColor: "#78350f",
+      holes: [{ start: 510, end: 650 }, { start: 1140, end: 1295 }, { start: 1820, end: 1985 }, { start: 2240, end: 2390 }],
+      platforms: [{ x: 345, y: 128, w: 96, h: 14, oneWay: true }, { x: 860, y: 112, w: 110, h: 14, oneWay: true }],
+      ladders: [{ x: 390, topY: 128, bottomY: 192 }, { x: 910, topY: 112, bottomY: 192 }],
+      lifts: [{ x: 1440, y: 140, w: 56, h: 12, minY: 94, maxY: 175, vy: 1.7 }],
+      qBlocks: [{ x: 375, y: 78, hit: false, effect: "boost" }, { x: 895, y: 62, hit: false, effect: "heal" }],
+      barrels: [{ spawnX: 1010, y: 174, vx: -2.5, active: true }, { spawnX: 1680, y: 174, vx: -2.6, active: true }, { spawnX: 2150, y: 174, vx: -2.6, active: true }],
+      enemies: [{ x: 760, minX: 670, maxX: 850, speed: 2.1 }, { x: 2060, minX: 2000, maxX: 2220, speed: 2.2 }]
     },
     {
-      stage: 4, name: "ST.4 岩場とリフトの試練", theme: "sunset", bossType: null,
-      goalX: 2700, skyTop: "#9a3412", skyBottom: "#f59e0b", groundColor: "#57534e",
-      holes: [{ start: 520, end: 630 }, { start: 1140, end: 1265 }, { start: 1780, end: 1905 }, { start: 2260, end: 2375 }],
-      platforms: [{ x: 350, y: 130, w: 105, h: 14, oneWay: true }, { x: 860, y: 114, w: 120, h: 14, oneWay: true }, { x: 1460, y: 118, w: 120, h: 14, oneWay: true }],
-      ladders: [{ x: 400, topY: 130, bottomY: 192 }, { x: 920, topY: 114, bottomY: 192 }],
-      lifts: [{ x: 1320, y: 142, w: 60, h: 12, minY: 98, maxY: 175, vy: 1.4 }, { x: 2020, y: 142, w: 60, h: 12, minY: 98, maxY: 175, vy: -1.4 }],
-      qBlocks: [{ x: 380, y: 80, hit: false, effect: "heal" }, { x: 900, y: 64, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 1020, y: 174, vx: -2.2, active: true }, { spawnX: 1660, y: 174, vx: -2.3, active: true }],
-      enemies: [{ x: 760, minX: 660, maxX: 840, speed: 1.8 }, { x: 2140, minX: 2050, maxX: 2230, speed: 1.9 }]
+      stage: 4, name: "ST.4 断崖リフトの難所", theme: "sunset", bossType: null,
+      goalX: 2800, skyTop: "#9a3412", skyBottom: "#f59e0b", groundColor: "#57534e",
+      holes: [{ start: 495, end: 645 }, { start: 1100, end: 1265 }, { start: 1740, end: 1915 }, { start: 2260, end: 2425 }],
+      platforms: [{ x: 335, y: 126, w: 92, h: 14, oneWay: true }, { x: 840, y: 110, w: 105, h: 14, oneWay: true }],
+      ladders: [{ x: 380, topY: 126, bottomY: 192 }, { x: 890, topY: 110, bottomY: 192 }],
+      lifts: [{ x: 1380, y: 138, w: 54, h: 12, minY: 90, maxY: 175, vy: 1.9 }, { x: 2040, y: 138, w: 54, h: 12, minY: 90, maxY: 175, vy: -1.9 }],
+      qBlocks: [{ x: 365, y: 76, hit: false, effect: "heal" }, { x: 875, y: 60, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 980, y: 174, vx: -2.7, active: true }, { spawnX: 1620, y: 174, vx: -2.8, active: true }, { spawnX: 2180, y: 174, vx: -2.8, active: true }],
+      enemies: [{ x: 740, minX: 660, maxX: 830, speed: 2.3 }, { x: 2540, minX: 2445, maxX: 2700, speed: 2.4 }]
     },
     {
-      stage: 5, name: "ST.5 樽転がしの渓谷", theme: "sunset", bossType: null,
-      goalX: 2850, skyTop: "#7f1d1d", skyBottom: "#ea580c", groundColor: "#44403c",
-      holes: [{ start: 500, end: 615 }, { start: 1100, end: 1230 }, { start: 1740, end: 1875 }, { start: 2320, end: 2445 }],
-      platforms: [{ x: 340, y: 128, w: 100, h: 14, oneWay: true }, { x: 840, y: 112, w: 115, h: 14, oneWay: true }, { x: 1440, y: 114, w: 115, h: 14, oneWay: true }],
-      ladders: [{ x: 390, topY: 128, bottomY: 192 }, { x: 890, topY: 112, bottomY: 192 }],
-      lifts: [{ x: 1300, y: 140, w: 58, h: 12, minY: 95, maxY: 175, vy: 1.55 }, { x: 1980, y: 140, w: 58, h: 12, minY: 95, maxY: 175, vy: -1.55 }],
-      qBlocks: [{ x: 370, y: 78, hit: false, effect: "boost" }, { x: 875, y: 62, hit: false, effect: "heal" }, { x: 1475, y: 64, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 980, y: 174, vx: -2.4, active: true }, { spawnX: 1620, y: 174, vx: -2.5, active: true }, { spawnX: 2220, y: 174, vx: -2.5, active: true }],
-      enemies: [{ x: 740, minX: 640, maxX: 820, speed: 2.0 }, { x: 2120, minX: 2020, maxX: 2280, speed: 2.1 }]
+      stage: 5, name: "ST.5 樽嵐の溶岩渓谷", theme: "sunset", bossType: null,
+      goalX: 2950, skyTop: "#7f1d1d", skyBottom: "#ea580c", groundColor: "#44403c",
+      holes: [{ start: 485, end: 640 }, { start: 1080, end: 1250 }, { start: 1700, end: 1880 }, { start: 2280, end: 2455 }],
+      platforms: [{ x: 330, y: 124, w: 90, h: 14, oneWay: true }, { x: 820, y: 108, w: 100, h: 14, oneWay: true }],
+      ladders: [{ x: 375, topY: 124, bottomY: 192 }, { x: 870, topY: 108, bottomY: 192 }],
+      lifts: [{ x: 1360, y: 135, w: 52, h: 12, minY: 88, maxY: 175, vy: 2.05 }, { x: 2020, y: 135, w: 52, h: 12, minY: 88, maxY: 175, vy: -2.05 }],
+      qBlocks: [{ x: 360, y: 74, hit: false, effect: "boost" }, { x: 855, y: 58, hit: false, effect: "heal" }],
+      barrels: [{ spawnX: 960, y: 174, vx: -2.9, active: true }, { spawnX: 1580, y: 174, vx: -3.0, active: true }, { spawnX: 2160, y: 174, vx: -3.0, active: true }],
+      enemies: [{ x: 720, minX: 655, maxX: 810, speed: 2.5 }, { x: 2580, minX: 2475, maxX: 2840, speed: 2.55 }]
     },
     {
-      stage: 6, name: "ST.6 断崖の空中回廊", theme: "sunset", bossType: null,
-      goalX: 2980, skyTop: "#581c87", skyBottom: "#c026d3", groundColor: "#334155",
-      holes: [{ start: 490, end: 610 }, { start: 1080, end: 1215 }, { start: 1700, end: 1840 }, { start: 2280, end: 2415 }],
-      platforms: [{ x: 330, y: 126, w: 98, h: 14, oneWay: true }, { x: 820, y: 110, w: 110, h: 14, oneWay: true }, { x: 1420, y: 112, w: 110, h: 14, oneWay: true }],
-      ladders: [{ x: 380, topY: 126, bottomY: 192 }, { x: 1470, topY: 112, bottomY: 192 }],
-      lifts: [{ x: 1280, y: 138, w: 56, h: 12, minY: 92, maxY: 175, vy: 1.7 }, { x: 1950, y: 138, w: 56, h: 12, minY: 92, maxY: 175, vy: -1.7 }],
-      qBlocks: [{ x: 360, y: 76, hit: false, effect: "heal" }, { x: 855, y: 60, hit: false, effect: "boost" }, { x: 1455, y: 62, hit: false, effect: "heal" }],
-      barrels: [{ spawnX: 960, y: 174, vx: -2.6, active: true }, { spawnX: 1600, y: 174, vx: -2.7, active: true }, { spawnX: 2200, y: 174, vx: -2.7, active: true }],
-      enemies: [{ x: 720, minX: 630, maxX: 800, speed: 2.15 }, { x: 2080, minX: 1990, maxX: 2250, speed: 2.25 }]
+      stage: 6, name: "ST.6 魔界の跳躍回廊", theme: "sunset", bossType: null,
+      goalX: 3080, skyTop: "#581c87", skyBottom: "#c026d3", groundColor: "#334155",
+      holes: [{ start: 475, end: 635 }, { start: 1060, end: 1235 }, { start: 1680, end: 1865 }, { start: 2260, end: 2445 }],
+      platforms: [{ x: 325, y: 122, w: 88, h: 14, oneWay: true }, { x: 810, y: 106, w: 96, h: 14, oneWay: true }],
+      ladders: [{ x: 370, topY: 122, bottomY: 192 }, { x: 855, topY: 106, bottomY: 192 }],
+      lifts: [{ x: 1340, y: 132, w: 50, h: 12, minY: 86, maxY: 175, vy: 2.2 }, { x: 2000, y: 132, w: 50, h: 12, minY: 86, maxY: 175, vy: -2.2 }],
+      qBlocks: [{ x: 355, y: 72, hit: false, effect: "heal" }, { x: 845, y: 56, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 940, y: 174, vx: -3.1, active: true }, { spawnX: 1560, y: 174, vx: -3.15, active: true }, { spawnX: 2140, y: 174, vx: -3.2, active: true }],
+      enemies: [{ x: 710, minX: 650, maxX: 800, speed: 2.65 }, { x: 2620, minX: 2465, maxX: 2960, speed: 2.7 }]
     },
     {
-      stage: 7, name: "ST.7 無課金最終関門（ギリギリ調整）", theme: "sunset", bossType: null,
-      goalX: 3100, skyTop: "#450a0a", skyBottom: "#dc2626", groundColor: "#27272a",
-      holes: [{ start: 480, end: 605 }, { start: 1060, end: 1200 }, { start: 1680, end: 1825 }, { start: 2260, end: 2400 }],
-      platforms: [{ x: 325, y: 124, w: 96, h: 14, oneWay: true }, { x: 810, y: 108, w: 105, h: 14, oneWay: true }, { x: 1400, y: 110, w: 105, h: 14, oneWay: true }],
-      ladders: [{ x: 370, topY: 124, bottomY: 192 }, { x: 855, topY: 108, bottomY: 192 }],
-      lifts: [{ x: 1270, y: 136, w: 56, h: 12, minY: 90, maxY: 175, vy: 1.8 }, { x: 1930, y: 136, w: 56, h: 12, minY: 90, maxY: 175, vy: -1.8 }],
-      qBlocks: [{ x: 355, y: 74, hit: false, effect: "heal" }, { x: 845, y: 58, hit: false, effect: "boost" }, { x: 1435, y: 60, hit: false, effect: "heal" }],
-      barrels: [{ spawnX: 950, y: 174, vx: -2.75, active: true }, { spawnX: 1580, y: 174, vx: -2.85, active: true }, { spawnX: 2180, y: 174, vx: -2.9, active: true }],
-      enemies: [{ x: 710, minX: 625, maxX: 790, speed: 2.3 }, { x: 2060, minX: 1970, maxX: 2230, speed: 2.4 }]
+      stage: 7, name: "ST.7 煉獄の最終難関", theme: "sunset", bossType: null,
+      goalX: 3200, skyTop: "#450a0a", skyBottom: "#dc2626", groundColor: "#27272a",
+      holes: [{ start: 465, end: 630 }, { start: 1040, end: 1220 }, { start: 1660, end: 1850 }, { start: 2240, end: 2435 }],
+      platforms: [{ x: 320, y: 120, w: 86, h: 14, oneWay: true }, { x: 800, y: 104, w: 92, h: 14, oneWay: true }],
+      ladders: [{ x: 365, topY: 120, bottomY: 192 }, { x: 845, topY: 104, bottomY: 192 }],
+      lifts: [{ x: 1330, y: 130, w: 50, h: 12, minY: 84, maxY: 175, vy: 2.35 }, { x: 1980, y: 130, w: 50, h: 12, minY: 84, maxY: 175, vy: -2.35 }],
+      qBlocks: [{ x: 350, y: 70, hit: false, effect: "heal" }, { x: 835, y: 54, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 920, y: 174, vx: -3.25, active: true }, { spawnX: 1540, y: 174, vx: -3.3, active: true }, { spawnX: 2120, y: 174, vx: -3.35, active: true }],
+      enemies: [{ x: 700, minX: 645, maxX: 790, speed: 2.8 }, { x: 2640, minX: 2455, maxX: 3060, speed: 2.85 }]
     },
 
-    /* ===== STAGE 8：小ボス ===== */
+    /* ===== STAGE 8：小ボス（攻撃＆盾防御） ===== */
     {
-      stage: 8, name: "ST.8【小ボス】ストーン・ミニボス", theme: "boss",
-      bossType: "MINI", bossName: "ストーン・ミニボス", bossHp: 4, bossColor: "#78716c",
-      goalX: 2500, skyTop: "#3f1d1d", skyBottom: "#991b1b", groundColor: "#292524",
-      holes: [{ start: 520, end: 640 }, { start: 1180, end: 1310 }],
-      platforms: [{ x: 360, y: 126, w: 100, h: 14, oneWay: true }, { x: 920, y: 114, w: 110, h: 14, oneWay: true }],
-      ladders: [{ x: 410, topY: 126, bottomY: 192 }],
-      lifts: [{ x: 1400, y: 138, w: 60, h: 12, minY: 95, maxY: 175, vy: 1.7 }],
-      qBlocks: [{ x: 390, y: 76, hit: false, effect: "heal" }, { x: 955, y: 64, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 1060, y: 174, vx: -2.8, active: true }],
-      enemies: [{ x: 800, minX: 680, maxX: 900, speed: 2.4 }]
+      stage: 8, name: "ST.8【小ボス】アイアン・ミニボス", theme: "boss",
+      bossType: "MINI", bossName: "アイアン・ミニボス", bossHp: 6, bossColor: "#78716c",
+      goalX: 2550, skyTop: "#3f1d1d", skyBottom: "#991b1b", groundColor: "#292524",
+      holes: [{ start: 510, end: 645 }, { start: 1160, end: 1305 }],
+      platforms: [{ x: 350, y: 124, w: 92, h: 14, oneWay: true }, { x: 900, y: 110, w: 100, h: 14, oneWay: true }],
+      ladders: [{ x: 395, topY: 124, bottomY: 192 }],
+      lifts: [{ x: 1390, y: 135, w: 54, h: 12, minY: 90, maxY: 175, vy: 2.0 }],
+      qBlocks: [{ x: 380, y: 74, hit: false, effect: "heal" }, { x: 935, y: 60, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 1040, y: 174, vx: -3.2, active: true }],
+      enemies: [{ x: 780, minX: 660, maxX: 880, speed: 2.7 }]
     },
 
-    /* ===== STAGE 9：中ボス ===== */
+    /* ===== STAGE 9：中ボス（高頻度弾攻撃＆防御） ===== */
     {
       stage: 9, name: "ST.9【中ボス】フレイム・ワイバーン", theme: "boss",
-      bossType: "MID", bossName: "フレイム・ワイバーン", bossHp: 7, bossColor: "#ea580c",
-      goalX: 2650, skyTop: "#450a0a", skyBottom: "#c2410c", groundColor: "#1c1917",
-      holes: [{ start: 500, end: 635 }, { start: 1150, end: 1300 }],
-      platforms: [{ x: 350, y: 124, w: 96, h: 14, oneWay: true }, { x: 900, y: 112, w: 105, h: 14, oneWay: true }],
-      ladders: [{ x: 395, topY: 124, bottomY: 192 }],
-      lifts: [{ x: 1380, y: 136, w: 58, h: 12, minY: 90, maxY: 175, vy: 1.9 }],
-      qBlocks: [{ x: 380, y: 74, hit: false, effect: "heal" }, { x: 935, y: 62, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 1040, y: 174, vx: -3.1, active: true }, { spawnX: 1580, y: 174, vx: -3.1, active: true }],
-      enemies: [{ x: 780, minX: 660, maxX: 880, speed: 2.6 }]
+      bossType: "MID", bossName: "フレイム・ワイバーン", bossHp: 11, bossColor: "#ea580c",
+      goalX: 2700, skyTop: "#450a0a", skyBottom: "#c2410c", groundColor: "#1c1917",
+      holes: [{ start: 495, end: 640 }, { start: 1140, end: 1295 }],
+      platforms: [{ x: 340, y: 122, w: 90, h: 14, oneWay: true }, { x: 880, y: 108, w: 96, h: 14, oneWay: true }],
+      ladders: [{ x: 385, topY: 122, bottomY: 192 }],
+      lifts: [{ x: 1370, y: 132, w: 52, h: 12, minY: 88, maxY: 175, vy: 2.2 }],
+      qBlocks: [{ x: 370, y: 72, hit: false, effect: "heal" }, { x: 915, y: 58, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 1020, y: 174, vx: -3.4, active: true }, { spawnX: 1560, y: 174, vx: -3.4, active: true }],
+      enemies: [{ x: 760, minX: 655, maxX: 865, speed: 2.9 }]
     },
 
-    /* ===== STAGE 10：大ボス ===== */
+    /* ===== STAGE 10：大ボス（課金・名馬推奨の超強敵） ===== */
     {
       stage: 10, name: "ST.10【大ボス】キング・ドラゴ", theme: "boss",
-      bossType: "BIG", bossName: "キング・ドラゴ", bossHp: 11, bossColor: "#9333ea",
-      goalX: 2800, skyTop: "#1e1b4b", skyBottom: "#9f1239", groundColor: "#090d16",
-      holes: [{ start: 490, end: 640 }, { start: 1140, end: 1305 }],
-      platforms: [{ x: 340, y: 122, w: 94, h: 14, oneWay: true }, { x: 890, y: 110, w: 100, h: 14, oneWay: true }],
-      ladders: [{ x: 385, topY: 122, bottomY: 192 }],
-      lifts: [{ x: 1380, y: 135, w: 56, h: 12, minY: 88, maxY: 175, vy: 2.1 }],
-      qBlocks: [{ x: 370, y: 72, hit: false, effect: "heal" }, { x: 925, y: 60, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 1020, y: 174, vx: -3.3, active: true }, { spawnX: 1560, y: 174, vx: -3.4, active: true }],
-      enemies: [{ x: 770, minX: 660, maxX: 870, speed: 2.8 }]
+      bossType: "BIG", bossName: "キング・ドラゴ", bossHp: 22, bossColor: "#9333ea",
+      goalX: 2850, skyTop: "#1e1b4b", skyBottom: "#9f1239", groundColor: "#090d16",
+      holes: [{ start: 485, end: 645 }, { start: 1130, end: 1300 }],
+      platforms: [{ x: 335, y: 120, w: 88, h: 14, oneWay: true }, { x: 875, y: 106, w: 92, h: 14, oneWay: true }],
+      ladders: [{ x: 380, topY: 120, bottomY: 192 }],
+      lifts: [{ x: 1370, y: 130, w: 50, h: 12, minY: 86, maxY: 175, vy: 2.4 }],
+      qBlocks: [{ x: 365, y: 70, hit: false, effect: "heal" }, { x: 910, y: 56, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 1010, y: 174, vx: -3.6, active: true }, { spawnX: 1540, y: 174, vx: -3.6, active: true }],
+      enemies: [{ x: 750, minX: 655, maxX: 860, speed: 3.1 }]
     },
 
-    /* ===== STAGE 11〜15：10ステージクリア後に解放される新エリア ===== */
+    /* ===== STAGE 11〜15：10ステージクリア後の新エリア ===== */
     {
       stage: 11, name: "ST.11【新エリア】星界の跳ね橋", theme: "extra", bossType: null,
-      goalX: 2750, skyTop: "#0f172a", skyBottom: "#2563eb", groundColor: "#1e3a8a",
-      holes: [{ start: 500, end: 650 }, { start: 1160, end: 1320 }, { start: 1840, end: 2010 }],
-      platforms: [{ x: 350, y: 122, w: 95, h: 14, oneWay: true }, { x: 900, y: 108, w: 100, h: 14, oneWay: true }, { x: 1520, y: 112, w: 100, h: 14, oneWay: true }],
-      ladders: [{ x: 395, topY: 122, bottomY: 192 }, { x: 1565, topY: 112, bottomY: 192 }],
-      lifts: [{ x: 1400, y: 135, w: 56, h: 12, minY: 88, maxY: 175, vy: 2.0 }, { x: 2100, y: 135, w: 56, h: 12, minY: 88, maxY: 175, vy: -2.0 }],
-      qBlocks: [{ x: 380, y: 72, hit: false, effect: "boost" }, { x: 935, y: 58, hit: false, effect: "heal" }],
-      barrels: [{ spawnX: 1040, y: 174, vx: -3.2, active: true }, { spawnX: 1700, y: 174, vx: -3.3, active: true }],
-      enemies: [{ x: 780, minX: 670, maxX: 880, speed: 2.7 }, { x: 2240, minX: 2170, maxX: 2420, speed: 2.8 }]
+      goalX: 2800, skyTop: "#0f172a", skyBottom: "#2563eb", groundColor: "#1e3a8a",
+      holes: [{ start: 490, end: 650 }, { start: 1140, end: 1310 }, { start: 1820, end: 2000 }],
+      platforms: [{ x: 340, y: 120, w: 90, h: 14, oneWay: true }, { x: 880, y: 106, w: 95, h: 14, oneWay: true }],
+      ladders: [{ x: 385, topY: 120, bottomY: 192 }],
+      lifts: [{ x: 1380, y: 132, w: 52, h: 12, minY: 86, maxY: 175, vy: 2.2 }, { x: 2080, y: 132, w: 52, h: 12, minY: 86, maxY: 175, vy: -2.2 }],
+      qBlocks: [{ x: 370, y: 70, hit: false, effect: "boost" }, { x: 915, y: 56, hit: false, effect: "heal" }],
+      barrels: [{ spawnX: 1020, y: 174, vx: -3.4, active: true }, { spawnX: 1680, y: 174, vx: -3.5, active: true }],
+      enemies: [{ x: 770, minX: 665, maxX: 865, speed: 2.9 }, { x: 2240, minX: 2150, maxX: 2420, speed: 3.0 }]
     },
     {
       stage: 12, name: "ST.12【新エリア】銀河リフト回廊", theme: "extra", bossType: null,
-      goalX: 2900, skyTop: "#172554", skyBottom: "#7c3aed", groundColor: "#312e81",
-      holes: [{ start: 490, end: 655 }, { start: 1140, end: 1315 }, { start: 1820, end: 2005 }, { start: 2360, end: 2520 }],
-      platforms: [{ x: 340, y: 120, w: 92, h: 14, oneWay: true }, { x: 880, y: 106, w: 98, h: 14, oneWay: true }, { x: 1500, y: 110, w: 98, h: 14, oneWay: true }],
-      ladders: [{ x: 385, topY: 120, bottomY: 192 }, { x: 925, topY: 106, bottomY: 192 }],
-      lifts: [{ x: 1380, y: 132, w: 54, h: 12, minY: 86, maxY: 175, vy: 2.2 }, { x: 2080, y: 132, w: 54, h: 12, minY: 86, maxY: 175, vy: -2.2 }],
-      qBlocks: [{ x: 370, y: 70, hit: false, effect: "heal" }, { x: 915, y: 56, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 1020, y: 174, vx: -3.4, active: true }, { spawnX: 1680, y: 174, vx: -3.4, active: true }],
-      enemies: [{ x: 770, minX: 670, maxX: 860, speed: 2.9 }, { x: 2220, minX: 2140, maxX: 2340, speed: 3.0 }]
+      goalX: 2950, skyTop: "#172554", skyBottom: "#7c3aed", groundColor: "#312e81",
+      holes: [{ start: 480, end: 655 }, { start: 1120, end: 1305 }, { start: 1800, end: 1995 }, { start: 2360, end: 2530 }],
+      platforms: [{ x: 335, y: 118, w: 88, h: 14, oneWay: true }, { x: 870, y: 104, w: 92, h: 14, oneWay: true }],
+      ladders: [{ x: 380, topY: 118, bottomY: 192 }],
+      lifts: [{ x: 1370, y: 130, w: 50, h: 12, minY: 84, maxY: 175, vy: 2.35 }, { x: 2060, y: 130, w: 50, h: 12, minY: 84, maxY: 175, vy: -2.35 }],
+      qBlocks: [{ x: 365, y: 68, hit: false, effect: "heal" }, { x: 905, y: 54, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 1000, y: 174, vx: -3.5, active: true }, { spawnX: 1660, y: 174, vx: -3.6, active: true }],
+      enemies: [{ x: 760, minX: 665, maxX: 855, speed: 3.1 }, { x: 2220, minX: 2120, maxX: 2340, speed: 3.15 }]
     },
     {
       stage: 13, name: "ST.13【新エリア】流星ハシゴ迷宮", theme: "extra", bossType: null,
-      goalX: 3050, skyTop: "#311042", skyBottom: "#db2777", groundColor: "#4c1d95",
-      holes: [{ start: 480, end: 660 }, { start: 1120, end: 1310 }, { start: 1800, end: 1995 }, { start: 2380, end: 2560 }],
-      platforms: [{ x: 330, y: 118, w: 90, h: 14, oneWay: true }, { x: 870, y: 104, w: 95, h: 14, oneWay: true }, { x: 1480, y: 108, w: 95, h: 14, oneWay: true }],
-      ladders: [{ x: 375, topY: 118, bottomY: 192 }, { x: 915, topY: 104, bottomY: 192 }, { x: 1525, topY: 108, bottomY: 192 }],
-      lifts: [{ x: 1370, y: 130, w: 54, h: 12, minY: 84, maxY: 175, vy: 2.3 }, { x: 2060, y: 130, w: 54, h: 12, minY: 84, maxY: 175, vy: -2.3 }],
-      qBlocks: [{ x: 360, y: 68, hit: false, effect: "boost" }, { x: 905, y: 54, hit: false, effect: "heal" }],
-      barrels: [{ spawnX: 1010, y: 174, vx: -3.5, active: true }, { spawnX: 1660, y: 174, vx: -3.6, active: true }],
-      enemies: [{ x: 760, minX: 670, maxX: 850, speed: 3.0 }, { x: 2220, minX: 2120, maxX: 2350, speed: 3.1 }]
+      goalX: 3100, skyTop: "#311042", skyBottom: "#db2777", groundColor: "#4c1d95",
+      holes: [{ start: 475, end: 660 }, { start: 1100, end: 1300 }, { start: 1780, end: 1985 }, { start: 2380, end: 2570 }],
+      platforms: [{ x: 330, y: 116, w: 86, h: 14, oneWay: true }, { x: 860, y: 102, w: 90, h: 14, oneWay: true }],
+      ladders: [{ x: 375, topY: 116, bottomY: 192 }],
+      lifts: [{ x: 1360, y: 128, w: 50, h: 12, minY: 82, maxY: 175, vy: 2.5 }, { x: 2040, y: 128, w: 50, h: 12, minY: 82, maxY: 175, vy: -2.5 }],
+      qBlocks: [{ x: 360, y: 66, hit: false, effect: "boost" }, { x: 895, y: 52, hit: false, effect: "heal" }],
+      barrels: [{ spawnX: 990, y: 174, vx: -3.65, active: true }, { spawnX: 1640, y: 174, vx: -3.7, active: true }],
+      enemies: [{ x: 750, minX: 670, maxX: 845, speed: 3.25 }, { x: 2220, minX: 2100, maxX: 2350, speed: 3.3 }]
     },
     {
       stage: 14, name: "ST.14【新エリア】オーロラ断崖", theme: "extra", bossType: null,
-      goalX: 3200, skyTop: "#042f2e", skyBottom: "#0ea5e9", groundColor: "#134e4a",
-      holes: [{ start: 470, end: 665 }, { start: 1100, end: 1305 }, { start: 1780, end: 1990 }, { start: 2420, end: 2620 }],
-      platforms: [{ x: 325, y: 116, w: 88, h: 14, oneWay: true }, { x: 860, y: 102, w: 92, h: 14, oneWay: true }, { x: 1460, y: 106, w: 92, h: 14, oneWay: true }],
-      ladders: [{ x: 370, topY: 116, bottomY: 192 }, { x: 905, topY: 102, bottomY: 192 }],
-      lifts: [{ x: 1360, y: 128, w: 52, h: 12, minY: 82, maxY: 175, vy: 2.45 }, { x: 2050, y: 128, w: 52, h: 12, minY: 82, maxY: 175, vy: -2.45 }],
-      qBlocks: [{ x: 355, y: 66, hit: false, effect: "heal" }, { x: 895, y: 52, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 1000, y: 174, vx: -3.6, active: true }, { spawnX: 1640, y: 174, vx: -3.7, active: true }],
-      enemies: [{ x: 750, minX: 670, maxX: 840, speed: 3.2 }, { x: 2240, minX: 2120, maxX: 2390, speed: 3.25 }]
+      goalX: 3250, skyTop: "#042f2e", skyBottom: "#0ea5e9", groundColor: "#134e4a",
+      holes: [{ start: 465, end: 665 }, { start: 1090, end: 1300 }, { start: 1760, end: 1980 }, { start: 2420, end: 2630 }],
+      platforms: [{ x: 325, y: 114, w: 84, h: 14, oneWay: true }, { x: 850, y: 100, w: 88, h: 14, oneWay: true }],
+      ladders: [{ x: 370, topY: 114, bottomY: 192 }],
+      lifts: [{ x: 1350, y: 126, w: 48, h: 12, minY: 80, maxY: 175, vy: 2.6 }, { x: 2030, y: 126, w: 48, h: 12, minY: 80, maxY: 175, vy: -2.6 }],
+      qBlocks: [{ x: 355, y: 64, hit: false, effect: "heal" }, { x: 885, y: 50, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 980, y: 174, vx: -3.75, active: true }, { spawnX: 1620, y: 174, vx: -3.8, active: true }],
+      enemies: [{ x: 740, minX: 675, maxX: 835, speed: 3.35 }, { x: 2240, minX: 2100, maxX: 2390, speed: 3.4 }]
     },
     {
-      stage: 15, name: "ST.15【新エリア頂上】天頂の覇王戦", theme: "extra",
-      bossType: "BIG", bossName: "天頂のカイザードラゴ", bossHp: 14, bossColor: "#eab308",
-      goalX: 3350, skyTop: "#090d16", skyBottom: "#6d28d9", groundColor: "#1e1b4b",
-      holes: [{ start: 465, end: 670 }, { start: 1090, end: 1305 }, { start: 1760, end: 1980 }],
-      platforms: [{ x: 320, y: 114, w: 88, h: 14, oneWay: true }, { x: 850, y: 100, w: 90, h: 14, oneWay: true }],
-      ladders: [{ x: 365, topY: 114, bottomY: 192 }],
-      lifts: [{ x: 1360, y: 128, w: 52, h: 12, minY: 82, maxY: 175, vy: 2.5 }],
-      qBlocks: [{ x: 350, y: 64, hit: false, effect: "heal" }, { x: 885, y: 50, hit: false, effect: "boost" }],
-      barrels: [{ spawnX: 990, y: 174, vx: -3.7, active: true }, { spawnX: 1620, y: 174, vx: -3.8, active: true }],
-      enemies: [{ x: 740, minX: 675, maxX: 830, speed: 3.3 }]
+      stage: 15, name: "ST.15【大ボス】天頂のカイザードラゴ", theme: "extra",
+      bossType: "BIG", bossName: "天頂のカイザードラゴ", bossHp: 28, bossColor: "#eab308",
+      goalX: 3400, skyTop: "#090d16", skyBottom: "#6d28d9", groundColor: "#1e1b4b",
+      holes: [{ start: 460, end: 670 }, { start: 1080, end: 1300 }, { start: 1740, end: 1970 }],
+      platforms: [{ x: 320, y: 112, w: 84, h: 14, oneWay: true }, { x: 840, y: 98, w: 86, h: 14, oneWay: true }],
+      ladders: [{ x: 365, topY: 112, bottomY: 192 }],
+      lifts: [{ x: 1350, y: 126, w: 48, h: 12, minY: 80, maxY: 175, vy: 2.7 }],
+      qBlocks: [{ x: 350, y: 62, hit: false, effect: "heal" }, { x: 875, y: 48, hit: false, effect: "boost" }],
+      barrels: [{ spawnX: 970, y: 174, vx: -3.85, active: true }, { spawnX: 1600, y: 174, vx: -3.9, active: true }],
+      enemies: [{ x: 730, minX: 680, maxX: 825, speed: 3.45 }]
     }
   ];
 
@@ -823,12 +889,16 @@
     selectedStage: 1,
     equippedHorse: "pony",
     ownedHorses: ["pony"],
-    stats: { speed: 1, jump: 1, stamina: 1 }
+    stats: { speed: 1, jump: 1, stamina: 1 },
+    bestTimes: {}
   };
 
   let save = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") || JSON.parse(JSON.stringify(defaultSave));
+  if (!save.bestTimes) save.bestTimes = {};
 
-  /* ===== Web Audio API 音楽＆効果音システム ===== */
+  let lastShareText = "";
+
+  /* ===== Web Audio API 音楽＆効果音 ===== */
   let audioCtx = null;
   let bgmTimer = null;
   let bgmStep = 0;
@@ -869,7 +939,6 @@
     osc.stop(now + duration + 0.01);
   }
 
-  // 踏みつけ時の爽快な跳ね＋撃破音
   function playStompSound(isBoss = false) {
     if (isBoss) {
       playNote(260, 0.08, "square", 0.09, 0);
@@ -886,9 +955,14 @@
     playNote(560, 0.11, "sine", 0.06, 0.05);
   }
 
-  function playBlockSound() {
-    playNote(587.33, 0.08, "square", 0.07, 0);
-    playNote(880.00, 0.14, "square", 0.07, 0.07);
+  function playCarrotSound() {
+    playNote(523.25, 0.08, "triangle", 0.08, 0);
+    playNote(659.25, 0.08, "triangle", 0.08, 0.06);
+    playNote(1046.5, 0.14, "triangle", 0.08, 0.12);
+  }
+
+  function playShieldBlockSound() {
+    playNote(180, 0.12, "square", 0.07, 0);
   }
 
   function playGoalFanfare() {
@@ -904,11 +978,11 @@
     ensureAudio();
     const notes = BGM_PATTERNS[theme] || BGM_PATTERNS.grass;
     bgmStep = 0;
-    const tempoMs = theme === "boss" ? 175 : 220;
+    const tempoMs = theme === "boss" ? 165 : 210;
     bgmTimer = setInterval(() => {
       if (!soundEnabled || !runState.active) return;
       const freq = notes[bgmStep % notes.length];
-      playNote(freq, 0.16, theme === "boss" ? "sawtooth" : "triangle", 0.032, 0);
+      playNote(freq, 0.15, theme === "boss" ? "sawtooth" : "triangle", 0.03, 0);
       bgmStep++;
     }, tempoMs);
   }
@@ -922,7 +996,7 @@
 
   function toggleSound() {
     soundEnabled = !soundEnabled;
-    document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊 BGM ON" : "🔇 OFF";
+    document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊 ON" : "🔇 OFF";
     if (!soundEnabled) {
       stopStageBgm();
     } else if (runState.active) {
@@ -932,7 +1006,7 @@
     }
   }
 
-  /* ===== セーブ・育成・500円課金 ===== */
+  /* ===== セーブ・育成・500円課金・コレクション ===== */
   function persist() {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
     updateAllUI();
@@ -941,10 +1015,18 @@
 
   function getComputedHorseStats() {
     const h = HORSES[save.equippedHorse] || HORSES.pony;
-    const speed = +(4.0 + (save.stats.speed - 1) * 0.45 + h.speedBonus).toFixed(1);
-    const jumpPower = +(10.2 + (save.stats.jump - 1) * 0.75 + h.jumpBonus).toFixed(1);
+    const speed = +(3.9 + (save.stats.speed - 1) * 0.35 + h.speedBonus).toFixed(1);
+    const jumpPower = +(9.9 + (save.stats.jump - 1) * 0.55 + h.jumpBonus).toFixed(1);
     const maxHp = 1 + save.stats.stamina + h.hpBonus;
-    return { horse: h, speed, jumpPower, maxHp, maxJumps: h.maxJumps };
+    return {
+      horse: h,
+      speed,
+      jumpPower,
+      maxHp,
+      maxJumps: h.maxJumps,
+      stompPower: h.stompPower,
+      shieldChance: h.shieldChance
+    };
   }
 
   function switchPane(paneName) {
@@ -962,14 +1044,14 @@
     if (save.points < cost) return;
     save.points -= cost;
     save.stats[key] += 1;
-    playBlockSound();
+    playCarrotSound();
     persist();
   }
 
   function openChargeModal() {
     showModal(
       "💳 500円ポイントチャージ",
-      "1回500円で <strong>⭐ 100 PT</strong> を獲得します。<br>・100 PTで <strong>🦄 ペガサス</strong><br>・200 PTで <strong>🐎 サラブレッド</strong> と交換可能",
+      "1回500円で <strong>⭐ 100 PT</strong> を獲得します。<br>・100 PTで <strong>🦄 ペガサス</strong><br>・200 PTで <strong>🐎 サラブレッド</strong> と交換でき、大ボス攻略に有利になります。",
       () => triggerCharge500(),
       "¥500 で 100 PT チャージする"
     );
@@ -987,7 +1069,7 @@
       "✅ 500円チャージ完了！",
       `<strong>⭐ +100 PT</strong> を獲得しました！（現在残高：<strong>${save.points} PT</strong>）`,
       () => { closeModal(); switchPane("shop"); },
-      "👑 名馬ショップを見る"
+      "👑 馬図鑑・ショップを見る"
     );
   }
 
@@ -1014,13 +1096,52 @@
     save.equippedHorse = horseId;
     playGoalFanfare();
     persist();
-    showModal(`${h.name} 獲得！`, `<strong>${h.costPt} PT</strong> で <strong>${h.name}</strong> を購入し、乗り換えました！<br><strong>${h.skillLabel}</strong>`);
+    showModal(`${h.name} 獲得！`, `<strong>${h.costPt} PT</strong> で <strong>${h.name}</strong> を図鑑に追加し、乗り換えました！<br><strong>${h.skillLabel}</strong>`);
   }
 
   function selectHorse(horseId) {
     if (!save.ownedHorses.includes(horseId)) return;
     save.equippedHorse = horseId;
     persist();
+  }
+
+  function renderHorseCollection() {
+    const listEl = document.getElementById("horseCollectionList");
+    const keys = Object.keys(HORSES);
+    document.getElementById("ownedCount").textContent = save.ownedHorses.length;
+
+    listEl.innerHTML = "";
+    keys.forEach(id => {
+      const h = HORSES[id];
+      const owned = save.ownedHorses.includes(id);
+      const isEq = save.equippedHorse === id;
+      const card = document.createElement("div");
+      card.className = "breed-card" + (id === "pegasus" ? " pegasus" : "") + (id === "thoroughbred" ? " thoroughbred" : "");
+
+      const tagClass = id === "thoroughbred" ? "price-tag gold-tag" : (id === "pegasus" ? "price-tag cyan-tag" : "price-tag");
+      const tagLabel = h.costPt === 0 ? "初期馬" : `${h.costPt} PT`;
+
+      let actionHtml = "";
+      if (owned) {
+        actionHtml = `<button type="button" class="btn-equip-horse ${isEq ? "selected" : ""}" onclick="selectHorse('${id}')">${isEq ? "✅ 出走中（選択済み）" : "この馬に乗り換える"}</button>`;
+      } else {
+        const canBuy = save.points >= h.costPt;
+        const goldBtn = id === "thoroughbred" ? " gold-btn" : "";
+        actionHtml = `<button type="button" class="btn-unlock-pt${goldBtn}" onclick="buyHorseWithPoints('${id}')">${canBuy ? `${h.costPt} PT で獲得する` : `${h.costPt} PT 必要（所持 ${save.points} PT ／ 500円チャージ）`}</button>`;
+      }
+
+      card.innerHTML = `
+        <div class="breed-top">
+          <div class="breed-title">${h.name}</div>
+          <span class="${tagClass}">${tagLabel}</span>
+        </div>
+        <div class="breed-stats">
+          ${h.skillLabel}（速+${h.speedBonus} / 跳+${h.jumpBonus} / 守${Math.round(h.shieldChance * 100)}%）
+        </div>
+        ${actionHtml}
+      `;
+      listEl.appendChild(card);
+    });
   }
 
   function updateAllUI() {
@@ -1051,27 +1172,8 @@
     btnStm.textContent = `${costStm} PT で強化`;
     btnStm.disabled = save.points < costStm;
 
-    const ponyBtn = document.getElementById("select-pony");
-    ponyBtn.className = "btn-equip-horse" + (save.equippedHorse === "pony" ? " selected" : "");
-    ponyBtn.textContent = save.equippedHorse === "pony" ? "✅ 出走中（選択済み）" : "ポニーに乗り換える";
+    renderHorseCollection();
 
-    ["pegasus", "thoroughbred"].forEach(id => {
-      const h = HORSES[id];
-      const box = document.getElementById(`action-${id}`);
-      const owned = save.ownedHorses.includes(id);
-      if (!owned) {
-        const canBuy = save.points >= h.costPt;
-        const goldClass = id === "thoroughbred" ? " gold-btn" : "";
-        box.innerHTML = `<button type="button" class="btn-unlock-pt${goldClass}" onclick="buyHorseWithPoints('${id}')">
-          ${canBuy ? `${h.costPt} PT で購入して乗り換える` : `${h.costPt} PT 必要（現在 ${save.points} PT ／ 500円チャージ）`}
-        </button>`;
-      } else {
-        const isEq = save.equippedHorse === id;
-        box.innerHTML = `<button type="button" class="btn-equip-horse ${isEq ? "selected" : ""}" onclick="selectHorse('${id}')">${isEq ? "✅ 出走中（選択済み）" : "この名馬に乗り換える"}</button>`;
-      }
-    });
-
-    // 10ステージクリア後は15ステージまで表示（それ以外は1〜10を表示）
     const maxVisibleStage = save.maxStage > 10 ? 15 : 10;
     const visibleCourses = COURSES.slice(0, maxVisibleStage);
 
@@ -1099,11 +1201,11 @@
 
     const curCourse = COURSES.find(c => c.stage === save.selectedStage) || COURSES[0];
     document.getElementById("hudStageInfo").textContent = curCourse.name;
-    document.getElementById("hudHpInfo").textContent = `❤️ ${st.maxHp} / ${st.maxHp}`;
-    document.getElementById("startRunBtn").textContent = `🏇 ${curCourse.name} スタート！（+3 PT）`;
+    document.getElementById("hudHpInfo").textContent = `❤️ ${st.maxHp}/${st.maxHp}`;
+    document.getElementById("startRunBtn").textContent = `🏇 ${curCourse.name} スタート！（+1 PT）`;
   }
 
-  /* ===== 馬キャラクター描画 ===== */
+  /* ===== 馬スプライト描画 ===== */
   function drawHorseSprite(targetCtx, x, y, facing, legPhase, horseDef, boostActive = false) {
     targetCtx.save();
     targetCtx.translate(x, y);
@@ -1204,7 +1306,7 @@
     drawHorseSprite(pCtx, 18, 14, 1, 0.7, st.horse, false);
   }
 
-  /* ===== 十字キー＋ボス＆アクション物理エンジン ===== */
+  /* ===== 十字キー＋人参＋攻撃＆防御ボス＋タイム計測エンジン ===== */
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const GROUND_Y = 192;
@@ -1214,6 +1316,8 @@
 
   let runState = {
     active: false,
+    startTimeMs: 0,
+    elapsedSec: 0,
     x: 50,
     y: GROUND_Y - 32,
     vx: 0,
@@ -1233,8 +1337,10 @@
     course: COURSES[0],
     lifts: [],
     qBlocks: [],
+    carrots: [],
     barrels: [],
     enemies: [],
+    projectiles: [],
     boss: null
   };
 
@@ -1301,13 +1407,13 @@
 
   function createBossForCourse(course) {
     if (!course.bossType) return null;
-    const sizeMap = {
-      MINI: { w: 42, h: 42, speed: 1.5 },
-      MID:  { w: 50, h: 48, speed: 2.0 },
-      BIG:  { w: 62, h: 56, speed: 2.4 }
+    const cfgMap = {
+      MINI: { w: 42, h: 42, speed: 1.8, attackInterval: 115, guardInterval: 170 },
+      MID:  { w: 50, h: 48, speed: 2.3, attackInterval: 88,  guardInterval: 145 },
+      BIG:  { w: 62, h: 56, speed: 2.7, attackInterval: 68,  guardInterval: 120 }
     };
-    const cfg = sizeMap[course.bossType] || sizeMap.MINI;
-    const minX = course.goalX - 360;
+    const cfg = cfgMap[course.bossType] || cfgMap.MINI;
+    const minX = course.goalX - 380;
     const maxX = course.goalX - 60;
     return {
       name: course.bossName,
@@ -1323,6 +1429,11 @@
       maxX,
       speed: cfg.speed,
       dir: -1,
+      attackTimer: cfg.attackInterval,
+      attackInterval: cfg.attackInterval,
+      guardTimer: 0,
+      guardCooldown: cfg.guardInterval,
+      guardInterval: cfg.guardInterval,
       hitCooldown: 0,
       alive: true
     };
@@ -1334,6 +1445,8 @@
 
     runState = {
       active: true,
+      startTimeMs: performance.now(),
+      elapsedSec: 0,
       x: 50,
       y: GROUND_Y - 32,
       vx: 0,
@@ -1353,16 +1466,18 @@
       course,
       lifts: course.lifts.map(l => ({ ...l, dir: l.vy >= 0 ? 1 : -1, speedY: Math.abs(l.vy) })),
       qBlocks: course.qBlocks.map(q => ({ ...q, w: 22, h: 22, hit: false })),
+      carrots: [],
       barrels: course.barrels.map(b => ({ ...b, x: b.spawnX, r: 10, alive: true })),
       enemies: course.enemies.map(e => ({
         x: e.x, y: GROUND_Y - 24, w: 24, h: 24,
         minX: e.minX, maxX: e.maxX, speed: e.speed, dir: -1, alive: true
       })),
+      projectiles: [],
       boss: createBossForCourse(course)
     };
 
     startStageBgm(course.theme);
-    document.getElementById("startRunBtn").textContent = "🏃‍♂️ 走行中！ボスを踏みつけてゴールへ！";
+    document.getElementById("startRunBtn").textContent = "🏃‍♂️ タイム計測中！ゴールを目指せ！";
   }
 
   function isOverHole(centerX, holes) {
@@ -1371,6 +1486,8 @@
 
   function updatePhysics() {
     if (!runState.active) return;
+
+    runState.elapsedSec = (performance.now() - runState.startTimeMs) / 1000;
 
     const st = getComputedHorseStats();
     const course = runState.course;
@@ -1431,6 +1548,7 @@
     }
     runState.onGround = false;
 
+    // ？ボックスを叩いて人参（🥕）を出現させる
     for (const qb of runState.qBlocks) {
       if (!qb.hit && runState.vy < 0) {
         const overlapX = runState.x + runState.w - 4 > qb.x && runState.x + 4 < qb.x + qb.w;
@@ -1438,12 +1556,30 @@
         if (overlapX && hitBottom) {
           qb.hit = true;
           runState.vy = 1.5;
-          playBlockSound();
-          if (qb.effect === "boost") {
-            runState.boostTimer = 210;
-          } else {
-            runState.hp = Math.min(runState.maxHp, runState.hp + 1);
-          }
+          playCarrotSound();
+          runState.carrots.push({
+            x: qb.x + 2,
+            y: qb.y - 20,
+            vy: -4.2,
+            effect: qb.effect,
+            collected: false
+          });
+        }
+      }
+    }
+
+    // 人参の落下と取得
+    for (const c of runState.carrots) {
+      if (c.collected) continue;
+      c.vy += 0.25;
+      c.y = Math.min(GROUND_Y - 18, c.y + c.vy);
+      if (runState.x + runState.w > c.x && runState.x < c.x + 18 && runState.y + runState.h > c.y && runState.y < c.y + 18) {
+        c.collected = true;
+        playCarrotSound();
+        if (c.effect === "boost") {
+          runState.boostTimer = 220;
+        } else {
+          runState.hp = Math.min(runState.maxHp, runState.hp + 1);
         }
       }
     }
@@ -1492,7 +1628,7 @@
       return;
     }
 
-    // 樽の移動＆踏みつけ判定
+    // 樽
     for (const br of runState.barrels) {
       if (!br.alive) continue;
       if (Math.abs(br.x - runState.x) < 420) br.x += br.vx;
@@ -1512,7 +1648,7 @@
       }
     }
 
-    // ザコ敵の移動＆踏みつけ判定
+    // ザコ敵
     for (const en of runState.enemies) {
       if (!en.alive) continue;
       en.x += en.speed * en.dir;
@@ -1534,47 +1670,101 @@
       }
     }
 
-    // 小ボス・中ボス・大ボスの移動＆踏みつけ判定
+    // ボス行動（移動・弾攻撃・防御シールド・踏みつけ判定）
     const b = runState.boss;
     if (b && b.alive) {
       if (b.hitCooldown > 0) b.hitCooldown--;
-      b.x += b.speed * b.dir;
-      if (b.x <= b.minX) b.dir = 1;
-      if (b.x >= b.maxX) b.dir = -1;
+      if (b.guardTimer > 0) {
+        b.guardTimer--;
+      } else {
+        b.x += b.speed * b.dir;
+        if (b.x <= b.minX) b.dir = 1;
+        if (b.x >= b.maxX) b.dir = -1;
+
+        b.guardCooldown--;
+        if (b.guardCooldown <= 0) {
+          b.guardTimer = 46; // 約0.75秒の防御態勢
+          b.guardCooldown = b.guardInterval;
+        }
+      }
+
+      // プレイヤーがボス付近に入ったら攻撃弾を発射
+      if (Math.abs(b.x - runState.x) < 420) {
+        b.attackTimer--;
+        if (b.attackTimer <= 0) {
+          b.attackTimer = b.attackInterval;
+          const aimDir = runState.x < b.x ? -1 : 1;
+          runState.projectiles.push({
+            x: b.x + b.w * 0.5,
+            y: b.y + b.h * 0.55,
+            vx: aimDir * (b.type === "BIG" ? 3.8 : 3.1),
+            r: 6,
+            alive: true
+          });
+        }
+      }
 
       const hitX = runState.x + runState.w - 5 > b.x && runState.x + 5 < b.x + b.w;
       const hitY = runState.y + runState.h > b.y && runState.y < b.y + b.h;
       if (hitX && hitY) {
         if (runState.vy > 0 && prevBottom <= b.y + 16 && b.hitCooldown === 0) {
-          b.hp -= 1;
-          b.hitCooldown = 28;
           runState.vy = -st.jumpPower * 0.8;
           runState.jumpsUsed = 1;
-          playStompSound(true);
-          if (b.hp <= 0) {
-            b.alive = false;
+          if (b.guardTimer > 0) {
+            // 防御中はダメージ無効で弾かれる
+            b.hitCooldown = 18;
+            playShieldBlockSound();
+          } else {
+            b.hp -= st.stompPower;
+            b.hitCooldown = 26;
+            playStompSound(true);
+            if (b.hp <= 0) {
+              b.hp = 0;
+              b.alive = false;
+            }
           }
         } else if (runState.invincibleTimer === 0 && b.hitCooldown === 0) {
-          damageHero(`${b.name}の攻撃を受けた！`);
+          damageHero(`${b.name}の体当たりを受けた！`);
           if (!runState.active) return;
         }
       }
     }
 
-    // ボスがいるステージはボス撃破＋ゴール到達でクリア
+    // ボスの弾判定
+    for (const pr of runState.projectiles) {
+      if (!pr.alive) continue;
+      pr.x += pr.vx;
+      if (pr.x < 0 || pr.x > course.goalX + 300) {
+        pr.alive = false;
+        continue;
+      }
+      const hitX = runState.x + runState.w - 5 > pr.x - pr.r && runState.x + 5 < pr.x + pr.r;
+      const hitY = runState.y + runState.h > pr.y - pr.r && runState.y < pr.y + pr.r;
+      if (hitX && hitY && runState.invincibleTimer === 0) {
+        pr.alive = false;
+        damageHero(`${b ? b.name : "ボス"}の攻撃弾に当たった！`);
+        if (!runState.active) return;
+      }
+    }
+
     const bossCleared = !b || !b.alive;
     if (runState.x >= course.goalX && bossCleared) {
       endCourse(true, "");
       return;
     }
 
-    const remainPct = Math.max(0, Math.round(((course.goalX - runState.x) / (course.goalX - 50)) * 100));
-    const bossHud = (b && b.alive) ? ` ／ ${b.name} HP:${b.hp}` : "";
+    const bossHud = (b && b.alive) ? ` ／ ${b.guardTimer > 0 ? "🛡防御中" : "HP:" + b.hp}` : "";
+    document.getElementById("hudTimeInfo").textContent = `⏱ ${runState.elapsedSec.toFixed(2)}s`;
     document.getElementById("hudHpInfo").textContent = `❤️ ${runState.hp}/${runState.maxHp}${bossHud}`;
-    document.getElementById("hudDistInfo").textContent = `残り ${remainPct}%`;
   }
 
   function damageHero(reason) {
+    const st = getComputedHorseStats();
+    if (st.shieldChance > 0 && Math.random() < st.shieldChance) {
+      runState.invincibleTimer = 35;
+      playShieldBlockSound();
+      return;
+    }
     runState.hp -= 1;
     runState.invincibleTimer = 45;
     runState.vy = -6;
@@ -1584,15 +1774,49 @@
     }
   }
 
+  function buildShareMessage(course, sec, horseName, isNewBest) {
+    const bestSec = save.bestTimes[course.stage];
+    const bestText = bestSec ? `（ベスト ${bestSec.toFixed(2)}s）` : "";
+    const crown = isNewBest ? "🏆自己ベスト更新！" : "";
+    return (
+      `🐎HORSE DASH EX15 挑戦結果${crown}\n` +
+      `【${course.name}】クリアタイム：${sec.toFixed(2)}秒${bestText}\n` +
+      `使用馬：${horseName}\n` +
+      `このタイム超えられる？ボス＆難関ステージで勝負しよう！`
+    );
+  }
+
+  function shareToLine() {
+    if (!lastShareText) return;
+    const url = `https://line.me/R/msg/text/?${encodeURIComponent(lastShareText)}`;
+    window.open(url, "_blank", "noopener");
+  }
+
+  function shareToX() {
+    if (!lastShareText) return;
+    const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}`;
+    window.open(url, "_blank", "noopener");
+  }
+
   function endCourse(isWin, failReason) {
     runState.active = false;
     stopStageBgm();
     dpad.up = dpad.down = dpad.left = dpad.right = false;
 
     const course = runState.course;
+    const st = getComputedHorseStats();
+
     if (isWin) {
       playGoalFanfare();
-      save.points += 3; // 1ステージクリアで +3 PT
+      save.points += 1; // 1ステージクリアで +1 PT
+
+      const finalSec = +runState.elapsedSec.toFixed(2);
+      const prevBest = save.bestTimes[course.stage];
+      const isNewBest = !prevBest || finalSec < prevBest;
+      if (isNewBest) {
+        save.bestTimes[course.stage] = finalSec;
+      }
+
       const wasStage10 = course.stage === 10;
       if (course.stage === save.maxStage && course.stage < COURSES.length) {
         save.maxStage = course.stage + 1;
@@ -1600,28 +1824,33 @@
       }
       persist();
 
+      lastShareText = buildShareMessage(course, finalSec, st.horse.name, isNewBest);
+
       let extraMsg = "";
       if (wasStage10) {
-        extraMsg = `<br><br><strong style="color:#e9d5ff;">🎉 10ステージ大ボス撃破！新エリア（STAGE 11〜15）が解放されました！</strong>`;
-      } else if (course.stage === 7) {
-        extraMsg = `<br><br><span style="color:#fca5a5;">⚠ 次はSTAGE 8【小ボス】〜10【大ボス】の難関ボスラッシュです。500円チャージで名馬（ペガサス／サラブレッド）も活用できます！</span>`;
+        extraMsg = `<br><strong style="color:#e9d5ff;">🎉 大ボス撃破！新エリア（STAGE 11〜15）が解放されました！</strong>`;
       }
 
       showModal(
         `🏁 ${course.name} CLEAR!`,
-        `クリア報酬：<strong>⭐ +3 PT</strong> 獲得！（現在 <strong>${save.points} PT</strong>）${extraMsg}`
+        `クリアタイム：<strong>${finalSec.toFixed(2)}秒</strong> ${isNewBest ? "<span style='color:#4ade80;'>（★ベスト更新！）</span>" : prevBest ? `(ベスト ${prevBest.toFixed(2)}s)` : ""}<br>` +
+        `クリア報酬：<strong>⭐ +1 PT</strong>（現在 <strong>${save.points} PT</strong>）${extraMsg}`,
+        null,
+        "OK",
+        true
       );
     } else {
       persist();
-      const hardTip = course.stage >= 8
-        ? `<br><br><strong style="color:#fbbf24;">【ボス攻略ヒント】ボスは上から踏みつけるとHPを削れます。500円チャージで「🦄 ペガサス（100 PT）」や「🐎 サラブレッド（200 PT）」に強化すると空中ジャンプで踏みやすくなります！</strong>`
-        : `<br><br>クリア済みのステージでポイントを貯めて「⭐ ポイント育成」をするか、500円チャージで名馬を手に入れて再挑戦しましょう！`;
+      const bigBossTip = course.stage >= 8
+        ? `<br><br><strong style="color:#fbbf24;">【攻略ヒント】ボスは防御シールド中を避け、上から踏みつけましょう。大ボス（ST.10 / ST.15）は500円チャージで交換できる「🦄 ペガサス」や「🐎 サラブレッド」が強力です！</strong>`
+        : `<br><br>？ボックスから人参（🥕）を出して加速・回復を狙い、十字キー＋JUMPで攻略しましょう！`;
 
       showModal(
         "💥 コースアウト…",
-        `${failReason}${hardTip}`,
+        `${failReason}${bigBossTip}`,
         course.stage >= 8 ? () => { closeModal(); switchPane("shop"); } : null,
-        course.stage >= 8 ? "👑 名馬・500円チャージへ" : "OK"
+        course.stage >= 8 ? "👑 馬図鑑・500円チャージへ" : "OK",
+        false
       );
     }
   }
@@ -1698,6 +1927,12 @@
       ctx.fillText(qb.hit ? "・" : "?", qb.x + 6, qb.y + 16);
     }
 
+    // 人参（🥕）
+    ctx.font = "16px sans-serif";
+    for (const c of runState.carrots) {
+      if (!c.collected) ctx.fillText("🥕", c.x, c.y + 15);
+    }
+
     // 樽
     for (const br of runState.barrels) {
       if (!br.alive) continue;
@@ -1716,7 +1951,7 @@
       if (en.alive) ctx.fillText("👾", en.x, en.y + 20);
     }
 
-    // ボス描画（小ボス・中ボス・大ボス）
+    // ボス描画＆防御シールド
     const b = runState.boss;
     if (b && b.alive) {
       ctx.fillStyle = b.hitCooldown > 0 ? "#fca5a5" : b.color;
@@ -1727,7 +1962,6 @@
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // ボスの目と角/王冠
       ctx.fillStyle = "#fff";
       ctx.fillRect(b.x + 8, b.y + 12, 7, 7);
       ctx.fillRect(b.x + b.w - 15, b.y + 12, 7, 7);
@@ -1735,12 +1969,30 @@
       ctx.fillRect(b.x + 10, b.y + 14, 3, 3);
       ctx.fillRect(b.x + b.w - 13, b.y + 14, 3, 3);
 
-      // ボスHPバー
+      // 防御シールド表示
+      if (b.guardTimer > 0) {
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(b.x - 4, b.y - 4, b.w + 8, b.h + 8);
+      }
+
       const hpRatio = Math.max(0, b.hp / b.maxHp);
       ctx.fillStyle = "rgba(0,0,0,0.65)";
       ctx.fillRect(b.x - 6, b.y - 11, b.w + 12, 6);
       ctx.fillStyle = "#ef4444";
       ctx.fillRect(b.x - 5, b.y - 10, (b.w + 10) * hpRatio, 4);
+    }
+
+    // ボスの攻撃弾
+    for (const pr of runState.projectiles) {
+      if (!pr.alive) continue;
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fef08a";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
     }
 
     // ゴールフラッグ
@@ -1764,8 +2016,10 @@
     runState.y = GROUND_Y - 32;
     runState.lifts = course.lifts.map(l => ({ ...l, dir: 1, speedY: 0 }));
     runState.qBlocks = course.qBlocks.map(q => ({ ...q, w: 22, h: 22, hit: false }));
+    runState.carrots = [];
     runState.barrels = [];
     runState.enemies = [];
+    runState.projectiles = [];
     runState.boss = createBossForCourse(course);
     drawScene();
   }
@@ -1778,9 +2032,10 @@
     requestAnimationFrame(gameLoop);
   }
 
-  function showModal(title, descHtml, onPrimary = null, primaryText = "OK") {
+  function showModal(title, descHtml, onPrimary = null, primaryText = "OK", showShare = false) {
     document.getElementById("modalTitle").textContent = title;
     document.getElementById("modalDesc").innerHTML = descHtml;
+    document.getElementById("modalShareArea").style.display = showShare ? "block" : "none";
     const btn = document.getElementById("modalPrimaryBtn");
     btn.textContent = primaryText;
     btn.onclick = onPrimary || closeModal;
