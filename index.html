@@ -686,7 +686,7 @@
       <ul class="rule-list">
         <li><strong>操作：</strong>十字キー（◀▶で移動、▲▼でハシゴ昇降・足場すり抜け）と <strong>JUMP</strong> で走破。</li>
         <li><strong>人参（🥕）：</strong>？ブロックを叩くと人参が出現し、スピードアップまたはHP回復。</li>
-        <li><strong>ギミック＆ボス：</strong>3〜20ステージは縦横リフトや上下ハシゴ分岐、敵弾が増加。8小ボス・9中ボス・10/20大ボスは防御シールドを避けて上から踏みつけ！</li>
+        <li><strong>ギミック＆ボス：</strong>ステージ1〜20まで徐々に縦横リフト・上下ハシゴ分岐・敵弾・穴が強化！8小ボス・9中ボス・10/20大ボスは防御シールドを避けて上から踏みつけ！</li>
         <li><strong>ポイント＆名馬：</strong>1クリアで <strong>+0.3 PT</strong>。全11頭コレクションや500円チャージ（100 PT）で名馬を獲得可能。</li>
       </ul>
     </div>
@@ -925,102 +925,154 @@
     }
   };
 
-  /* ===== 全20ステージ生成（3〜20は縦横リフト・上下ハシゴ分岐・敵弾・樽・穴を段階強化） ===== */
+  /* ===== 全20ステージ生成（1〜20までステージ毎に地形・分岐・移動床・敵配置が段階的に変化＆難化） ===== */
   const GROUND_Y = 192;
 
   function buildCourses() {
     const list = [];
     for (let s = 1; s <= 20; s++) {
-      const t = Math.max(0, s - 3) / 17;
-      const theme = s >= 11 ? "extra" : (s >= 8 ? "boss" : (s >= 3 ? "sunset" : "grass"));
+      const pRatio = (s - 1) / 19; // ST.1 = 0.0 -> ST.20 = 1.0 の連続難易度カーブ
+      const theme = s >= 15 ? "extra" : (s >= 8 ? "boss" : (s >= 4 ? "sunset" : "grass"));
 
       let bossType = null;
       let bossName = null;
       let bossHp = 0;
       let bossColor = "#ef4444";
-      if (s === 8) { bossType = "MINI"; bossName = "アイアン・ミニボス"; bossHp = 6; bossColor = "#78716c"; }
-      else if (s === 9) { bossType = "MID"; bossName = "フレイム・ワイバーン"; bossHp = 11; bossColor = "#ea580c"; }
-      else if (s === 10) { bossType = "BIG"; bossName = "キング・ドラゴ"; bossHp = 22; bossColor = "#9333ea"; }
-      else if (s === 20) { bossType = "BIG"; bossName = "天頂のカイザードラゴEX"; bossHp = 32; bossColor = "#eab308"; }
+      if (s === 8) { bossType = "MINI"; bossName = "アイアン・ミニボス"; bossHp = 7; bossColor = "#78716c"; }
+      else if (s === 9) { bossType = "MID"; bossName = "フレイム・ワイバーン"; bossHp = 13; bossColor = "#ea580c"; }
+      else if (s === 10) { bossType = "BIG"; bossName = "キング・ドラゴ"; bossHp = 24; bossColor = "#9333ea"; }
+      else if (s === 15) { bossType = "MID"; bossName = "アビス・ナイト"; bossHp = 26; bossColor = "#0ea5e9"; }
+      else if (s === 20) { bossType = "BIG"; bossName = "天頂のカイザードラゴEX"; bossHp = 36; bossColor = "#eab308"; }
 
-      const goalX = 2150 + (s - 1) * 75;
-      const holeCount = s <= 2 ? 2 : Math.min(6, 3 + Math.floor(s / 4));
+      // 距離もST.1(2000)からST.20(4280)まで毎ステージ延長
+      const goalX = 2000 + (s - 1) * 120;
+
+      // 落とし穴（ST.1は2個〜ST.20は9個、間隔と幅もステージごとに変化）
+      const holeCount = Math.min(9, 2 + Math.floor((s + 1) / 3));
       const holes = [];
+      const holeStep = Math.floor((goalX - 750) / holeCount);
       for (let h = 0; h < holeCount; h++) {
-        const start = 500 + h * 430;
-        const width = 125 + Math.round(t * 55) + (s >= 2 ? 15 : 0);
+        const jitter = ((s * 53 + h * 37) % 60) - 30;
+        const start = 430 + h * holeStep + jitter;
+        const width = Math.min(205, 108 + s * 4 + (h % 2) * 14);
         holes.push({ start, end: start + width });
       }
 
-      const branchCount = s <= 2 ? 2 : Math.min(6, 3 + Math.floor((s - 2) / 3));
+      // 上ルート足場＆下ルート（谷底回避用）ハシゴ分岐（ST.1〜20まで毎ステージ増設・高度化）
+      const branchCount = Math.min(8, 1 + Math.ceil(s / 2.5));
       const platforms = [];
       const ladders = [];
+      const branchStep = Math.floor((goalX - 650) / branchCount);
       for (let b = 0; b < branchCount; b++) {
-        const bx = 360 + b * 430;
-        const topY = Math.max(88, 126 - Math.round(t * 28));
-        const midY = 154;
-        platforms.push({ x: bx, y: topY, w: Math.max(76, 108 - Math.round(t * 24)), h: 13, oneWay: true });
-        if (s >= 3) {
-          platforms.push({ x: bx + 110, y: midY, w: 92, h: 13, oneWay: true });
+        const bx = 310 + b * branchStep + ((s * 29 + b * 41) % 45);
+        const topY = Math.max(76, 134 - s * 2 - (b % 2) * 14);
+        const midY = Math.min(162, 146 + (b % 2) * 10);
+        const platW = Math.max(66, 114 - s * 2);
+
+        // 上ルート足場
+        platforms.push({ x: bx, y: topY, w: platW, h: 13, oneWay: true });
+        // 上へ登るハシゴ
+        ladders.push({ x: bx + Math.floor(platW * 0.45), topY, bottomY: GROUND_Y });
+
+        // ST.2以降：上ルートからさらに高所へ繋ぐ2段目足場
+        if (s >= 2) {
+          platforms.push({
+            x: bx + platW + 28,
+            y: Math.max(64, topY - 18),
+            w: Math.max(58, platW - 12),
+            h: 13,
+            oneWay: true
+          });
         }
-        ladders.push({ x: bx + 38, topY, bottomY: GROUND_Y });
+
+        // ST.3以降：下ルート（地面から下へ降りる地下足場＆ハシゴ、または穴上の空中足場）
         if (s >= 3) {
-          ladders.push({ x: bx + 145, topY: midY, bottomY: GROUND_Y });
+          const lowerY = 160;
+          platforms.push({ x: bx + 95, y: lowerY, w: 84, h: 12, oneWay: true });
+          ladders.push({ x: bx + 132, topY: topY + 24, bottomY: GROUND_Y });
         }
       }
 
+      // 縦移動リフト＆横移動リフト（ST.1は1基〜ST.20は8基まで段階的に増加＆高速化）
       const lifts = [];
-      const liftCount = s <= 2 ? 1 : Math.min(5, 2 + Math.floor((s - 2) / 4));
+      const liftCount = Math.min(8, 1 + Math.floor(s / 2.5));
+      const liftStep = Math.floor((goalX - 720) / liftCount);
       for (let l = 0; l < liftCount; l++) {
-        const lx = 680 + l * 460;
-        const speed = +(1.1 + t * 1.9).toFixed(2);
-        if (s >= 3 && l % 2 === 1) {
+        const lx = 560 + l * liftStep + ((s * 19 + l * 31) % 40);
+        const liftSpeed = +(0.95 + pRatio * 2.4 + (l % 2) * 0.25).toFixed(2);
+        const liftW = Math.max(42, 66 - s);
+
+        if (s >= 2 && (l + s) % 2 === 1) {
+          // 横移動リフト（ステージが進むほど移動幅が広く速い）
+          const span = 44 + Math.min(60, s * 3);
           lifts.push({
             mode: "H",
-            x: lx, y: 136, w: Math.max(46, 62 - Math.round(t * 14)), h: 12,
-            minX: lx - 48, maxX: lx + 56, minY: 136, maxY: 136,
-            vx: speed, vy: 0
+            x: lx,
+            y: 124 + ((l * 17) % 26),
+            w: liftW,
+            h: 12,
+            minX: lx - span,
+            maxX: lx + span,
+            minY: 132,
+            maxY: 132,
+            vx: liftSpeed * (l % 2 === 0 ? 1 : -1),
+            vy: 0
           });
         } else {
+          // 縦移動リフト（ステージが進むほど上下ストロークが大きく速い）
           lifts.push({
             mode: "V",
-            x: lx, y: 140, w: Math.max(46, 62 - Math.round(t * 14)), h: 12,
-            minX: lx, maxX: lx, minY: 82, maxY: 176,
-            vx: 0, vy: speed * (l % 2 === 0 ? 1 : -1)
+            x: lx,
+            y: 136,
+            w: liftW,
+            h: 12,
+            minX: lx,
+            maxX: lx,
+            minY: Math.max(68, 102 - s * 1.5),
+            maxY: 178,
+            vx: 0,
+            vy: liftSpeed * ((l + s) % 2 === 0 ? 1 : -1)
           });
         }
       }
 
+      // ？ブロック（ステージごとに配置位置が変化）
       const qBlocks = [
-        { x: 385, y: 74, hit: false, effect: "boost" },
-        { x: 815, y: 68, hit: false, effect: "heal" },
-        { x: 1245, y: 72, hit: false, effect: "boost" }
+        { x: 340 + (s % 4) * 35, y: 74, hit: false, effect: "boost" },
+        { x: Math.floor(goalX * 0.45), y: 68, hit: false, effect: "heal" },
+        { x: Math.floor(goalX * 0.74), y: 72, hit: false, effect: "boost" }
       ];
 
-      const barrelCount = s <= 2 ? 2 : Math.min(6, 3 + Math.floor(s / 4));
+      // 転がる樽（ST.1は1個〜ST.20は8個、速度も毎ステージ上昇）
+      const barrelCount = Math.min(8, 1 + Math.floor(s / 2.5));
       const barrels = [];
+      const barrelStep = Math.floor((goalX - 650) / barrelCount);
       for (let r = 0; r < barrelCount; r++) {
         barrels.push({
-          spawnX: 920 + r * 360,
+          spawnX: 780 + r * barrelStep + ((s * 23) % 50),
           y: GROUND_Y - 10,
-          vx: -(1.9 + t * 2.1 + (s >= 2 ? 0.35 : 0)),
+          vx: -(1.6 + pRatio * 2.9 + (r % 2) * 0.35),
           active: true
         });
       }
 
-      const enemyCount = s <= 2 ? 2 : Math.min(7, 3 + Math.floor(s / 3));
+      // ザコ敵＆弾を撃つ敵（ST.1は1体〜ST.20は10体、射撃頻度と弾速も上昇）
+      const enemyCount = Math.min(10, 1 + Math.floor(s / 2));
       const enemies = [];
+      const enemyStep = Math.floor((goalX - 620) / enemyCount);
       for (let e = 0; e < enemyCount; e++) {
-        const ex = 740 + e * 350;
-        const shoots = s >= 3 && e % 2 === 0;
+        const ex = 620 + e * enemyStep + ((s * 31 + e * 17) % 45);
+        // ST.2から射撃敵が出現し、高ステージほど射撃敵の割合が増加
+        const shoots = s >= 2 && ((e + s) % 2 === 0 || s >= 12);
         enemies.push({
           x: ex,
-          minX: ex - 70,
-          maxX: ex + 90,
-          speed: +(1.4 + t * 2.1 + (s >= 2 ? 0.35 : 0)).toFixed(2),
+          minX: ex - (55 + s * 2),
+          maxX: ex + (70 + s * 2),
+          speed: +(1.2 + pRatio * 2.7 + (e % 2) * 0.3).toFixed(2),
           shoots,
-          shootInterval: Math.max(55, 130 - Math.round(t * 65)),
-          shootTimer: 45 + e * 20
+          bulletSpeed: +(2.6 + pRatio * 2.4).toFixed(2),
+          shootInterval: Math.max(46, 138 - s * 4),
+          shootTimer: 35 + ((e * 19 + s * 11) % 45)
         });
       }
 
@@ -1033,7 +1085,9 @@
 
       list.push({
         stage: s,
-        name: bossType ? `ST.${s}【${bossType === "MINI" ? "小ボス" : bossType === "MID" ? "中ボス" : "大ボス"}】${bossName}` : `ST.${s}${s >= 11 ? "【新エリア】" : ""}`,
+        name: bossType
+          ? `ST.${s}【${bossType === "MINI" ? "小ボス" : bossType === "MID" ? "中ボス" : "大ボス"}】${bossName}`
+          : `ST.${s}${s >= 11 ? "【新エリア】" : ""}`,
         theme,
         bossType,
         bossName,
@@ -1758,12 +1812,12 @@
   function createBossForCourse(course) {
     if (!course.bossType) return null;
     const cfgMap = {
-      MINI: { w: 42, h: 42, speed: 1.9, attackInterval: 110, guardInterval: 165 },
-      MID:  { w: 50, h: 48, speed: 2.4, attackInterval: 85,  guardInterval: 140 },
-      BIG:  { w: 62, h: 56, speed: 2.8, attackInterval: 65,  guardInterval: 115 }
+      MINI: { w: 42, h: 42, speed: 2.0, attackInterval: 105, guardInterval: 160 },
+      MID:  { w: 50, h: 48, speed: 2.5 + (course.stage >= 15 ? 0.4 : 0), attackInterval: 80,  guardInterval: 135 },
+      BIG:  { w: 62, h: 56, speed: 2.9 + (course.stage >= 20 ? 0.5 : 0), attackInterval: 60,  guardInterval: 110 }
     };
     const cfg = cfgMap[course.bossType] || cfgMap.MINI;
-    const minX = course.goalX - 380;
+    const minX = course.goalX - 420;
     const maxX = course.goalX - 60;
     return {
       name: course.bossName,
@@ -1827,7 +1881,10 @@
       enemies: course.enemies.map(e => ({
         x: e.x, y: GROUND_Y - 24, w: 24, h: 24,
         minX: e.minX, maxX: e.maxX, speed: e.speed, dir: -1,
-        shoots: !!e.shoots, shootInterval: e.shootInterval || 100, shootTimer: e.shootTimer || 60,
+        shoots: !!e.shoots,
+        bulletSpeed: e.bulletSpeed || 3.0,
+        shootInterval: e.shootInterval || 100,
+        shootTimer: e.shootTimer || 60,
         alive: true
       })),
       projectiles: [],
@@ -1997,7 +2054,7 @@
     // 樽
     for (const br of runState.barrels) {
       if (!br.alive) continue;
-      if (Math.abs(br.x - runState.x) < 420) br.x += br.vx;
+      if (Math.abs(br.x - runState.x) < 460) br.x += br.vx;
       const hitX = runState.x + runState.w - 5 > br.x - br.r && runState.x + 5 < br.x + br.r;
       const hitY = runState.y + runState.h > br.y - br.r && runState.y < br.y + br.r;
       if (hitX && hitY) {
@@ -2021,7 +2078,7 @@
       if (en.x <= en.minX) en.dir = 1;
       if (en.x >= en.maxX) en.dir = -1;
 
-      if (en.shoots && Math.abs(en.x - runState.x) < 340) {
+      if (en.shoots && Math.abs(en.x - runState.x) < 380) {
         en.shootTimer--;
         if (en.shootTimer <= 0) {
           en.shootTimer = en.shootInterval;
@@ -2029,7 +2086,7 @@
           runState.projectiles.push({
             x: en.x + 12,
             y: en.y + 12,
-            vx: aim * 3.0,
+            vx: aim * en.bulletSpeed,
             r: 5,
             alive: true
           });
@@ -2069,7 +2126,7 @@
         }
       }
 
-      if (Math.abs(b.x - runState.x) < 420) {
+      if (Math.abs(b.x - runState.x) < 440) {
         b.attackTimer--;
         if (b.attackTimer <= 0) {
           b.attackTimer = b.attackInterval;
@@ -2077,7 +2134,7 @@
           runState.projectiles.push({
             x: b.x + b.w * 0.5,
             y: b.y + b.h * 0.55,
-            vx: aimDir * (b.type === "BIG" ? 3.9 : 3.2),
+            vx: aimDir * (b.type === "BIG" ? 4.2 : 3.4),
             r: 6,
             alive: true
           });
@@ -2227,7 +2284,7 @@
       persist();
       const bigBossTip = course.stage >= 8
         ? `<br><br><strong style="color:#fbbf24;">【攻略ヒント】ボスは防御シールド中を避け、上から踏みつけましょう。大ボス（ST.10 / ST.20）は500円チャージで交換できる「🦄 ペガサス」や「🐎 サラブレッド」が強力です！</strong>`
-        : `<br><br>3ステージ以降は縦横リフトや上下ハシゴ分岐・敵弾が増加します。？箱から人参（🥕）を出して加速・回復しましょう！`;
+        : `<br><br>ステージが進むほど縦横リフト・上下ハシゴ分岐・敵弾が増えます。？箱から人参（🥕）を出して加速・回復しましょう！`;
 
       showModal(
         "💥 コースアウト…",
@@ -2401,7 +2458,7 @@
     runState.qBlocks = course.qBlocks.map(q => ({ ...q, w: 22, h: 22, hit: false }));
     runState.carrots = [];
     runState.barrels = [];
-    runState.enemies = [];
+    runState.enemies = course.enemies.map(e => ({ ...e, y: GROUND_Y - 24, alive: true }));
     runState.projectiles = [];
     runState.boss = createBossForCourse(course);
     drawScene();
