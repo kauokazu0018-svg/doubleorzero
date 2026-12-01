@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>HORSE DASH - ポイント育成＆名馬アクション</title>
+<title>HORSE DASH - 十字キー＆複合アクション版</title>
 <style>
   :root {
     --bg: #0b1120;
@@ -36,29 +36,29 @@
   body {
     display: flex;
     justify-content: center;
-    padding: 8px 10px calc(24px + env(safe-area-inset-bottom));
+    padding: 7px 9px calc(22px + env(safe-area-inset-bottom));
   }
   .app {
     width: 100%;
     max-width: 420px;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
   }
 
   /* ヘッダー */
   .header {
     background: rgba(19, 28, 49, 0.96);
     border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 8px 11px;
+    border-radius: 14px;
+    padding: 7px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 6px;
   }
   .title-text {
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 900;
     color: #fff;
   }
@@ -71,19 +71,19 @@
     background: rgba(251, 191, 36, 0.16);
     border: 1px solid rgba(251, 191, 36, 0.45);
     color: var(--gold);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 900;
-    padding: 4px 9px;
+    padding: 3px 9px;
     border-radius: 999px;
     white-space: nowrap;
   }
   .btn-charge-mini {
-    padding: 5px 9px;
+    padding: 5px 8px;
     border-radius: 999px;
     border: none;
     background: linear-gradient(90deg, #f59e0b, #ef4444);
     color: #fff;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 900;
     cursor: pointer;
     white-space: nowrap;
@@ -93,15 +93,15 @@
   .top-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 5px;
   }
   .tab-btn {
-    padding: 9px 6px;
-    border-radius: 12px;
+    padding: 8px 4px;
+    border-radius: 11px;
     background: #162036;
     border: 1px solid #334155;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 900;
     cursor: pointer;
   }
@@ -116,10 +116,154 @@
     color: var(--gold);
   }
 
-  .pane { display: none; flex-direction: column; gap: 7px; }
+  .pane { display: none; flex-direction: column; gap: 6px; }
   .pane.active { display: flex; }
 
-  /* 育成・厩舎パネル */
+  /* ステージ選択バー */
+  .stage-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .stage-chip {
+    padding: 6px 2px;
+    border-radius: 8px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    font-size: 10.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .stage-chip.active {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .stage-chip.hard {
+    border-color: rgba(245, 158, 11, 0.55);
+  }
+
+  /* アクションキャンバス */
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #334155;
+    background: #0f172a;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    height: 230px;
+  }
+  .hud-overlay {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 900;
+    pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  }
+
+  .btn-go {
+    width: 100%;
+    padding: 9px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(90deg, #22c55e, #16a34a);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  /* コントローラー領域（左：十字キー ／ 右：JUMPボタン） */
+  .controller-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid #334155;
+    border-radius: 16px;
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  /* 十字キー（3x3グリッド） */
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 46px);
+    grid-template-rows: repeat(3, 42px);
+    gap: 3px;
+  }
+  .dpad-btn {
+    border-radius: 10px;
+    background: #1e293b;
+    border: 1.5px solid #475569;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dpad-btn:active, .dpad-btn.pressed {
+    background: rgba(56, 189, 248, 0.38);
+    border-color: var(--accent);
+    transform: scale(0.95);
+  }
+  .dpad-center {
+    border-radius: 8px;
+    background: rgba(30, 41, 59, 0.45);
+    border: 1px dashed #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 800;
+  }
+
+  /* 右側アクション（JUMP） */
+  .action-pad {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .btn-jump-big {
+    width: 100%;
+    height: 86px;
+    border-radius: 18px;
+    border: 2px solid #7dd3fc;
+    background: linear-gradient(145deg, #0284c7, #4f46e5);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+  }
+  .btn-jump-big:active, .btn-jump-big.pressed {
+    transform: scale(0.96);
+    filter: brightness(1.15);
+  }
+  .pad-hint {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* 育成・ショップカード */
   .card {
     background: rgba(19, 28, 49, 0.96);
     border: 1px solid var(--border);
@@ -130,37 +274,16 @@
     background: linear-gradient(145deg, #1e293b, #0f172a);
     border: 1px solid #475569;
     border-radius: 15px;
-    padding: 11px;
+    padding: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 10px;
   }
-  .horse-avatar {
-    font-size: 38px;
-    line-height: 1;
-  }
-  .horse-info {
-    flex: 1;
-    margin-left: 11px;
-  }
-  .horse-name {
-    font-size: 15px;
-    font-weight: 900;
-    color: #fff;
-  }
-  .horse-skill {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--gold);
-    margin-top: 2px;
-  }
+  .horse-name { font-size: 14.5px; font-weight: 900; color: #fff; }
+  .horse-skill { font-size: 11px; font-weight: 800; color: var(--gold); margin-top: 2px; }
 
-  .train-list {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
+  .train-list { display: flex; flex-direction: column; gap: 7px; }
   .train-row {
     background: rgba(15, 23, 42, 0.92);
     border: 1px solid #334155;
@@ -171,16 +294,8 @@
     align-items: center;
     gap: 8px;
   }
-  .train-label {
-    font-size: 12.5px;
-    font-weight: 900;
-    color: #f8fafc;
-  }
-  .train-sub {
-    font-size: 10.5px;
-    color: var(--accent);
-    margin-top: 2px;
-  }
+  .train-label { font-size: 12.5px; font-weight: 900; color: #f8fafc; }
+  .train-sub { font-size: 10.5px; color: var(--accent); margin-top: 2px; }
   .btn-train {
     padding: 8px 11px;
     border-radius: 10px;
@@ -198,7 +313,6 @@
     cursor: not-allowed;
   }
 
-  /* 名馬ショップ＆500円単一課金 */
   .charge-box {
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(239, 68, 68, 0.16));
     border: 1.5px solid var(--gold);
@@ -211,25 +325,16 @@
     align-items: center;
     margin-bottom: 4px;
   }
-  .charge-title {
-    font-size: 13.5px;
-    font-weight: 900;
-    color: var(--gold);
-  }
-  .charge-desc {
-    font-size: 11px;
-    color: #e2e8f0;
-    line-height: 1.45;
-    margin-bottom: 8px;
-  }
+  .charge-title { font-size: 13px; font-weight: 900; color: var(--gold); }
+  .charge-desc { font-size: 11px; color: #e2e8f0; line-height: 1.45; margin-bottom: 8px; }
   .btn-charge-500 {
     width: 100%;
-    padding: 11px;
+    padding: 10px;
     border-radius: 11px;
     border: none;
     background: linear-gradient(90deg, #f59e0b, #ef4444);
     color: #fff;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 900;
     cursor: pointer;
   }
@@ -252,50 +357,31 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
-  .breed-title {
-    font-size: 14px;
-    font-weight: 900;
-    color: #fff;
-  }
+  .breed-title { font-size: 13.5px; font-weight: 900; color: #fff; }
   .price-tag {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 900;
-    padding: 3px 9px;
+    padding: 3px 8px;
     border-radius: 999px;
     background: var(--accent);
     color: #090d16;
   }
-  .price-tag.gold-tag {
-    background: var(--gold);
-    color: #090d16;
-  }
-  .breed-stats {
-    font-size: 11px;
-    color: #cbd5e1;
-    line-height: 1.5;
-    margin-bottom: 8px;
-  }
+  .price-tag.gold-tag { background: var(--gold); color: #090d16; }
+  .breed-stats { font-size: 11px; color: #cbd5e1; line-height: 1.5; margin-bottom: 8px; }
   .btn-unlock-pt {
     width: 100%;
-    padding: 10px;
+    padding: 9px;
     border-radius: 11px;
     border: none;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 900;
     cursor: pointer;
     background: linear-gradient(90deg, #0284c7, #6366f1);
     color: #fff;
   }
-  .btn-unlock-pt.gold-btn {
-    background: linear-gradient(90deg, #f59e0b, #ea580c);
-  }
-  .btn-unlock-pt:disabled {
-    background: #1e293b;
-    color: #64748b;
-    cursor: not-allowed;
-  }
+  .btn-unlock-pt.gold-btn { background: linear-gradient(90deg, #f59e0b, #ea580c); }
   .btn-equip-horse {
     width: 100%;
     padding: 9px;
@@ -311,97 +397,6 @@
     background: rgba(34, 197, 94, 0.22);
     border-color: #4ade80;
     color: #86efac;
-  }
-
-  /* コース選択＆アクションキャンバス */
-  .stage-bar {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-  }
-  .stage-chip {
-    padding: 7px 2px;
-    border-radius: 9px;
-    background: #1e293b;
-    border: 1px solid #334155;
-    color: #cbd5e1;
-    font-size: 11px;
-    font-weight: 900;
-    cursor: pointer;
-  }
-  .stage-chip.active {
-    background: rgba(56, 189, 248, 0.24);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  .stage-chip.hard {
-    border-color: rgba(245, 158, 11, 0.5);
-  }
-
-  .canvas-wrap {
-    position: relative;
-    width: 100%;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 2px solid #334155;
-    background: #0f172a;
-  }
-  canvas {
-    display: block;
-    width: 100%;
-    height: 235px;
-  }
-  .hud-overlay {
-    position: absolute;
-    top: 7px;
-    left: 8px;
-    right: 8px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 900;
-    pointer-events: none;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
-  }
-
-  /* スマホ操作ボタン */
-  .pad-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.6fr;
-    gap: 8px;
-    margin-top: 2px;
-  }
-  .pad-btn {
-    padding: 15px 8px;
-    border-radius: 14px;
-    background: #1e293b;
-    border: 2px solid #475569;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
-  .pad-btn:active, .pad-btn.pressed {
-    background: rgba(56, 189, 248, 0.35);
-    border-color: var(--accent);
-    transform: scale(0.96);
-  }
-  .pad-btn.jump {
-    background: linear-gradient(145deg, #0284c7, #4f46e5);
-    border-color: #7dd3fc;
-  }
-
-  .btn-go {
-    width: 100%;
-    padding: 11px;
-    border-radius: 13px;
-    border: none;
-    background: linear-gradient(90deg, #22c55e, #16a34a);
-    color: #fff;
-    font-size: 14px;
-    font-weight: 900;
-    cursor: pointer;
   }
 
   /* モーダル */
@@ -426,17 +421,8 @@
     width: 100%;
     max-width: 370px;
   }
-  .modal-title {
-    font-size: 21px;
-    font-weight: 900;
-    margin: 0 0 8px;
-  }
-  .modal-desc {
-    font-size: 12.5px;
-    color: #cbd5e1;
-    line-height: 1.55;
-    margin-bottom: 14px;
-  }
+  .modal-title { font-size: 20px; font-weight: 900; margin: 0 0 8px; }
+  .modal-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.55; margin-bottom: 14px; }
   .btn-modal {
     width: 100%;
     padding: 11px;
@@ -453,7 +439,7 @@
 <div class="app">
 
   <header class="header">
-    <div class="title-text">🐎 HORSE DASH</div>
+    <div class="title-text">🐎 HORSE DASH DX</div>
     <div class="header-right">
       <div class="pt-badge">⭐ <span id="ptCount">0</span> PT</div>
       <button type="button" class="btn-charge-mini" onclick="openChargeModal()">＋500円チャージ</button>
@@ -466,27 +452,41 @@
     <button type="button" class="tab-btn shop-tab" id="tabBtn-shop" onclick="switchPane('shop')">👑 名馬・課金</button>
   </nav>
 
-  <!-- 1. コース出走 -->
+  <!-- 1. コース出走（十字キー＆立体ギミック） -->
   <section class="pane active" id="pane-run">
     <div class="stage-bar" id="stageBar"></div>
 
     <div class="canvas-wrap">
       <div class="hud-overlay">
-        <span id="hudStageInfo">STAGE 1 草原ロード</span>
+        <span id="hudStageInfo">STAGE 1</span>
         <span id="hudHpInfo">❤️ 2 / 2</span>
         <span id="hudDistInfo">残り 100%</span>
       </div>
-      <canvas id="gameCanvas" width="400" height="235"></canvas>
+      <canvas id="gameCanvas" width="400" height="230"></canvas>
     </div>
 
     <button type="button" class="btn-go" id="startRunBtn" onclick="startCourse()">
       🏇 STAGE 1 スタート！（クリアで +3 PT）
     </button>
 
-    <div class="pad-row">
-      <button type="button" class="pad-btn" id="btnLeft">◀ 左</button>
-      <button type="button" class="pad-btn" id="btnRight">右 ▶</button>
-      <button type="button" class="pad-btn jump" id="btnJump">🐎 JUMP</button>
+    <!-- 左：十字キー ／ 右：JUMP -->
+    <div class="controller-area">
+      <div class="dpad" aria-label="十字キー">
+        <div></div>
+        <button type="button" class="dpad-btn" id="btnUp">▲</button>
+        <div></div>
+        <button type="button" class="dpad-btn" id="btnLeft">◀</button>
+        <div class="dpad-center">十字</div>
+        <button type="button" class="dpad-btn" id="btnRight">▶</button>
+        <div></div>
+        <button type="button" class="dpad-btn" id="btnDown">▼</button>
+        <div></div>
+      </div>
+
+      <div class="action-pad">
+        <button type="button" class="btn-jump-big" id="btnJump">🐎 JUMP</button>
+        <div class="pad-hint">▲▼:ハシゴ昇降・足場降下<br>？叩き・樽踏み・リフト活用</div>
+      </div>
     </div>
   </section>
 
@@ -494,7 +494,7 @@
   <section class="pane" id="pane-train">
     <div class="card">
       <div class="horse-hero">
-        <div class="horse-avatar" id="trainHorseIcon">🐴</div>
+        <canvas id="previewHorseCanvas" width="76" height="58"></canvas>
         <div class="horse-info">
           <div class="horse-name" id="trainHorseName">ポニー（初期馬）</div>
           <div class="horse-skill" id="trainHorseSkill">スキル：通常ジャンプ（1段）</div>
@@ -535,24 +535,22 @@
 
   <!-- 3. 名馬交換 ＆ 500円単一課金 -->
   <section class="pane" id="pane-shop">
-    <div class="card" style="display:flex;flex-direction:column;gap:9px;">
+    <div class="card" style="display:flex;flex-direction:column;gap:8px;">
 
-      <!-- 課金は500円チャージ1種類のみ -->
       <div class="charge-box">
         <div class="charge-head">
           <div class="charge-title">💳 500円ポイントチャージ（課金はこれ1つ）</div>
           <span class="price-tag gold-tag">¥500</span>
         </div>
         <div class="charge-desc">
-          1回500円の課金で <strong>⭐ 100 PT</strong> を即時獲得！<br>
-          （1回分で<strong>ペガサス</strong>、2回分で最高峰の<strong>サラブレッド</strong>と交換できます）
+          1回500円の課金で <strong>⭐ 100 PT</strong> を獲得！<br>
+          100 PTで<strong>🦄 ペガサス</strong>、200 PTで<strong>🐎 サラブレッド</strong>と交換できます。
         </div>
         <button type="button" class="btn-charge-500" onclick="triggerCharge500()">
           ¥500 で 100 PT をチャージする
         </button>
       </div>
 
-      <!-- ポニー（初期馬） -->
       <div class="breed-card">
         <div class="breed-top">
           <div class="breed-title">🐴 ポニー（初期馬）</div>
@@ -565,7 +563,6 @@
         <button type="button" class="btn-equip-horse" id="select-pony" onclick="selectHorse('pony')">乗り換える</button>
       </div>
 
-      <!-- ペガサス（500円相当 = 100 PT） -->
       <div class="breed-card pegasus">
         <div class="breed-top">
           <div class="breed-title">🦄 ペガサス</div>
@@ -573,12 +570,11 @@
         </div>
         <div class="breed-stats">
           ・<strong>スピード＋1.5 ／ ジャンプ力＋2.3 ／ 体力＋1</strong><br>
-          ・特殊能力：<strong>空中2段ジャンプ解放</strong>（STAGE 4の谷を突破可能）
+          ・特殊能力：<strong>空中2段ジャンプ解放</strong>（大きな谷・高所も突破可能）
         </div>
         <div id="action-pegasus"></div>
       </div>
 
-      <!-- サラブレッド（1000円相当 = 200 PT） -->
       <div class="breed-card thoroughbred">
         <div class="breed-top">
           <div class="breed-title">🐎 サラブレッド（最高峰名馬）</div>
@@ -607,20 +603,18 @@
 </div>
 
 <script>
-  // =========================================================================
-  // 課金は「500円チャージ」1種類のみです。
-  // Stripe Payment Links の500円用URLを設定してください。
-  // 完了時リダイレクトURL例: https://あなたのURL/?charge500=1
-  // =========================================================================
-  const STRIPE_CHARGE_500_URL = "https://buy.stripe.com/00w9ASaB4erd1UD88A2Nq02";
-
-  const SAVE_KEY = "horse_dash_pt_500_v1";
+  // 課金は「500円チャージ」1種類のみ（Stripe Payment Links URLを設定可能）
+  const STRIPE_CHARGE_500_URL = "";
+  const SAVE_KEY = "horse_dash_dpad_500_v1";
 
   const HORSES = {
     pony: {
       id: "pony",
       name: "ポニー（初期馬）",
-      icon: "🐴",
+      bodyColor: "#a16207",
+      maneColor: "#451a03",
+      hasWings: false,
+      hasHorn: false,
       costPt: 0,
       speedBonus: 0,
       jumpBonus: 0,
@@ -631,8 +625,11 @@
     pegasus: {
       id: "pegasus",
       name: "ペガサス",
-      icon: "🦄",
-      costPt: 100, // 500円相当
+      bodyColor: "#f8fafc",
+      maneColor: "#38bdf8",
+      hasWings: true,
+      hasHorn: true,
+      costPt: 100,
       speedBonus: 1.5,
       jumpBonus: 2.3,
       hpBonus: 1,
@@ -642,8 +639,11 @@
     thoroughbred: {
       id: "thoroughbred",
       name: "サラブレッド",
-      icon: "🐎",
-      costPt: 200, // 1000円相当
+      bodyColor: "#78350f",
+      maneColor: "#fbbf24",
+      hasWings: true,
+      hasHorn: false,
+      costPt: 200,
       speedBonus: 2.4,
       jumpBonus: 3.5,
       hpBonus: 2,
@@ -652,134 +652,198 @@
     }
   };
 
+  // マリオ＆ドンキーコング風複合ギミックコース（ハシゴ・？ブロック・移動リフト・転がる樽・谷）
   const COURSES = [
     {
       stage: 1,
-      name: "STAGE 1 草原ロード",
+      name: "STAGE 1 草原とハシゴ砦",
       isHard: false,
-      goalX: 2200,
+      goalX: 2300,
       skyTop: "#1d4ed8",
       skyBottom: "#60a5fa",
       groundColor: "#15803d",
-      holes: [
-        { start: 620, end: 710 },
-        { start: 1380, end: 1480 }
-      ],
+      holes: [{ start: 650, end: 745 }, { start: 1460, end: 1565 }],
       platforms: [
-        { x: 420, y: 145, w: 110, h: 16 },
-        { x: 960, y: 135, w: 120, h: 16 },
-        { x: 1680, y: 140, w: 130, h: 16 }
+        { x: 420, y: 138, w: 120, h: 14, oneWay: true },
+        { x: 960, y: 124, w: 140, h: 14, oneWay: true },
+        { x: 1740, y: 128, w: 130, h: 14, oneWay: true }
+      ],
+      ladders: [
+        { x: 500, topY: 138, bottomY: 192 },
+        { x: 1030, topY: 124, bottomY: 192 }
+      ],
+      lifts: [
+        { x: 1240, y: 150, w: 66, h: 12, minY: 105, maxY: 175, vy: 1.0 }
+      ],
+      qBlocks: [
+        { x: 455, y: 88, hit: false, effect: "boost" },
+        { x: 1000, y: 74, hit: false, effect: "heal" }
+      ],
+      barrels: [
+        { spawnX: 1110, y: 108, vx: -1.9, active: true },
+        { spawnX: 1850, y: 112, vx: -2.1, active: true }
       ],
       enemies: [
-        { x: 860, minX: 760, maxX: 1100, speed: 1.3 },
-        { x: 1650, minX: 1520, maxX: 1920, speed: 1.5 }
+        { x: 850, minX: 760, maxX: 960, speed: 1.4 }
       ]
     },
     {
       stage: 2,
-      name: "STAGE 2 丘陵アスレチック",
+      name: "STAGE 2 ドンキー足場と樽渓谷",
       isHard: false,
-      goalX: 2600,
+      goalX: 2700,
       skyTop: "#0369a1",
       skyBottom: "#38bdf8",
       groundColor: "#166534",
-      holes: [
-        { start: 540, end: 660 },
-        { start: 1180, end: 1320 },
-        { start: 1880, end: 2020 }
-      ],
+      holes: [{ start: 540, end: 665 }, { start: 1240, end: 1390 }, { start: 1980, end: 2130 }],
       platforms: [
-        { x: 380, y: 140, w: 100, h: 16 },
-        { x: 850, y: 125, w: 110, h: 16 },
-        { x: 1500, y: 130, w: 120, h: 16 },
-        { x: 2140, y: 135, w: 110, h: 16 }
+        { x: 360, y: 134, w: 115, h: 14, oneWay: true },
+        { x: 880, y: 118, w: 145, h: 14, oneWay: true },
+        { x: 1620, y: 122, w: 135, h: 14, oneWay: true }
+      ],
+      ladders: [
+        { x: 420, topY: 134, bottomY: 192 },
+        { x: 940, topY: 118, bottomY: 192 },
+        { x: 1680, topY: 122, bottomY: 192 }
+      ],
+      lifts: [
+        { x: 1450, y: 145, w: 66, h: 12, minY: 100, maxY: 175, vy: 1.3 },
+        { x: 2220, y: 145, w: 66, h: 12, minY: 105, maxY: 175, vy: -1.3 }
+      ],
+      qBlocks: [
+        { x: 390, y: 84, hit: false, effect: "heal" },
+        { x: 920, y: 70, hit: false, effect: "boost" },
+        { x: 1650, y: 72, hit: false, effect: "heal" }
+      ],
+      barrels: [
+        { spawnX: 1010, y: 102, vx: -2.2, active: true },
+        { spawnX: 1730, y: 106, vx: -2.4, active: true },
+        { spawnX: 2420, y: 174, vx: -2.5, active: true }
       ],
       enemies: [
-        { x: 780, minX: 700, maxX: 1080, speed: 1.7 },
-        { x: 1520, minX: 1360, maxX: 1780, speed: 1.9 },
-        { x: 2150, minX: 2050, maxX: 2380, speed: 2.0 }
+        { x: 800, minX: 690, maxX: 880, speed: 1.8 },
+        { x: 1840, minX: 1720, maxX: 1950, speed: 2.0 }
       ]
     },
     {
       stage: 3,
-      name: "STAGE 3 夕暮れの渓谷",
+      name: "STAGE 3 夕暮れの多段足場",
       isHard: false,
-      goalX: 3000,
+      goalX: 3100,
       skyTop: "#7c2d12",
       skyBottom: "#f97316",
       groundColor: "#78350f",
-      holes: [
-        { start: 520, end: 675 },
-        { start: 1120, end: 1290 },
-        { start: 1760, end: 1940 },
-        { start: 2350, end: 2520 }
-      ],
+      holes: [{ start: 520, end: 685 }, { start: 1180, end: 1350 }, { start: 1860, end: 2040 }, { start: 2500, end: 2680 }],
       platforms: [
-        { x: 360, y: 135, w: 100, h: 16 },
-        { x: 820, y: 120, w: 110, h: 16 },
-        { x: 1440, y: 125, w: 110, h: 16 },
-        { x: 2080, y: 120, w: 110, h: 16 }
+        { x: 340, y: 130, w: 110, h: 14, oneWay: true },
+        { x: 860, y: 112, w: 140, h: 14, oneWay: true },
+        { x: 1540, y: 116, w: 140, h: 14, oneWay: true },
+        { x: 2220, y: 120, w: 130, h: 14, oneWay: true }
+      ],
+      ladders: [
+        { x: 400, topY: 130, bottomY: 192 },
+        { x: 920, topY: 112, bottomY: 192 },
+        { x: 1600, topY: 116, bottomY: 192 }
+      ],
+      lifts: [
+        { x: 1410, y: 145, w: 64, h: 12, minY: 95, maxY: 175, vy: 1.5 },
+        { x: 2090, y: 140, w: 64, h: 12, minY: 95, maxY: 175, vy: -1.5 }
+      ],
+      qBlocks: [
+        { x: 375, y: 80, hit: false, effect: "boost" },
+        { x: 900, y: 64, hit: false, effect: "heal" },
+        { x: 1580, y: 66, hit: false, effect: "boost" }
+      ],
+      barrels: [
+        { spawnX: 980, y: 96, vx: -2.5, active: true },
+        { spawnX: 1660, y: 100, vx: -2.6, active: true },
+        { spawnX: 2320, y: 104, vx: -2.8, active: true }
       ],
       enemies: [
-        { x: 800, minX: 700, maxX: 1050, speed: 2.1 },
-        { x: 1480, minX: 1330, maxX: 1700, speed: 2.2 },
-        { x: 2120, minX: 1980, maxX: 2300, speed: 2.4 }
+        { x: 780, minX: 700, maxX: 860, speed: 2.2 },
+        { x: 1760, minX: 1660, maxX: 1840, speed: 2.3 }
       ]
     },
     {
       stage: 4,
-      name: "STAGE 4 溶岩の大渓谷（名馬推奨）",
+      name: "STAGE 4 溶岩要塞（名馬推奨）",
       isHard: true,
-      goalX: 3400,
+      goalX: 3500,
       skyTop: "#450a0a",
       skyBottom: "#b91c1c",
       groundColor: "#334155",
-      holes: [
-        { start: 480, end: 690 },
-        { start: 1080, end: 1310 },
-        { start: 1720, end: 1960 },
-        { start: 2380, end: 2630 },
-        { start: 2880, end: 3090 }
-      ],
+      holes: [{ start: 480, end: 705 }, { start: 1120, end: 1355 }, { start: 1780, end: 2030 }, { start: 2460, end: 2720 }, { start: 2980, end: 3200 }],
       platforms: [
-        { x: 530, y: 130, w: 80, h: 14 },
-        { x: 1140, y: 122, w: 80, h: 14 },
-        { x: 1790, y: 120, w: 80, h: 14 },
-        { x: 2450, y: 118, w: 80, h: 14 }
+        { x: 530, y: 124, w: 90, h: 14, oneWay: true },
+        { x: 1180, y: 114, w: 95, h: 14, oneWay: true },
+        { x: 1840, y: 112, w: 95, h: 14, oneWay: true },
+        { x: 2520, y: 110, w: 95, h: 14, oneWay: true }
+      ],
+      ladders: [
+        { x: 920, topY: 114, bottomY: 192 },
+        { x: 1580, topY: 112, bottomY: 192 }
+      ],
+      lifts: [
+        { x: 1420, y: 140, w: 62, h: 12, minY: 92, maxY: 175, vy: 1.8 },
+        { x: 2100, y: 140, w: 62, h: 12, minY: 92, maxY: 175, vy: -1.8 }
+      ],
+      qBlocks: [
+        { x: 560, y: 74, hit: false, effect: "heal" },
+        { x: 1210, y: 64, hit: false, effect: "boost" },
+        { x: 1870, y: 62, hit: false, effect: "heal" }
+      ],
+      barrels: [
+        { spawnX: 1260, y: 98, vx: -2.9, active: true },
+        { spawnX: 1920, y: 96, vx: -3.1, active: true },
+        { spawnX: 2600, y: 94, vx: -3.2, active: true }
       ],
       enemies: [
-        { x: 820, minX: 720, maxX: 1020, speed: 2.6 },
-        { x: 1480, minX: 1350, maxX: 1670, speed: 2.8 },
-        { x: 2150, minX: 2000, maxX: 2330, speed: 3.0 }
+        { x: 840, minX: 730, maxX: 1060, speed: 2.7 },
+        { x: 1650, minX: 1520, maxX: 1750, speed: 2.9 }
       ]
     },
     {
       stage: 5,
-      name: "STAGE 5 天空の覇者ロード",
+      name: "STAGE 5 天空の覇者キャッスル",
       isHard: true,
-      goalX: 3800,
+      goalX: 3900,
       skyTop: "#1e1b4b",
       skyBottom: "#6d28d9",
       groundColor: "#4338ca",
-      holes: [
-        { start: 460, end: 710 },
-        { start: 1060, end: 1340 },
-        { start: 1700, end: 1990 },
-        { start: 2360, end: 2660 },
-        { start: 3020, end: 3320 }
-      ],
+      holes: [{ start: 460, end: 720 }, { start: 1080, end: 1365 }, { start: 1740, end: 2040 }, { start: 2420, end: 2730 }, { start: 3080, end: 3390 }],
       platforms: [
-        { x: 540, y: 125, w: 75, h: 14 },
-        { x: 1160, y: 115, w: 75, h: 14 },
-        { x: 1800, y: 115, w: 75, h: 14 },
-        { x: 2460, y: 112, w: 75, h: 14 },
-        { x: 3120, y: 112, w: 75, h: 14 }
+        { x: 540, y: 118, w: 85, h: 14, oneWay: true },
+        { x: 1160, y: 108, w: 85, h: 14, oneWay: true },
+        { x: 1820, y: 108, w: 85, h: 14, oneWay: true },
+        { x: 2500, y: 106, w: 85, h: 14, oneWay: true },
+        { x: 3160, y: 106, w: 85, h: 14, oneWay: true }
+      ],
+      ladders: [
+        { x: 900, topY: 108, bottomY: 192 },
+        { x: 1560, topY: 108, bottomY: 192 },
+        { x: 2240, topY: 106, bottomY: 192 }
+      ],
+      lifts: [
+        { x: 1420, y: 135, w: 60, h: 12, minY: 88, maxY: 175, vy: 2.0 },
+        { x: 2100, y: 135, w: 60, h: 12, minY: 88, maxY: 175, vy: -2.0 },
+        { x: 2790, y: 135, w: 60, h: 12, minY: 88, maxY: 175, vy: 2.0 }
+      ],
+      qBlocks: [
+        { x: 570, y: 68, hit: false, effect: "boost" },
+        { x: 1190, y: 58, hit: false, effect: "heal" },
+        { x: 1850, y: 58, hit: false, effect: "boost" },
+        { x: 2530, y: 56, hit: false, effect: "heal" }
+      ],
+      barrels: [
+        { spawnX: 1240, y: 92, vx: -3.2, active: true },
+        { spawnX: 1900, y: 92, vx: -3.4, active: true },
+        { spawnX: 2580, y: 90, vx: -3.5, active: true },
+        { spawnX: 3240, y: 90, vx: -3.6, active: true }
       ],
       enemies: [
-        { x: 840, minX: 740, maxX: 1020, speed: 3.0 },
-        { x: 1500, minX: 1380, maxX: 1660, speed: 3.2 },
-        { x: 2160, minX: 2030, maxX: 2320, speed: 3.4 },
-        { x: 2820, minX: 2700, maxX: 2980, speed: 3.5 }
+        { x: 840, minX: 740, maxX: 1040, speed: 3.1 },
+        { x: 1620, minX: 1500, maxX: 1710, speed: 3.3 },
+        { x: 2320, minX: 2200, maxX: 2400, speed: 3.5 }
       ]
     }
   ];
@@ -790,11 +854,7 @@
     selectedStage: 1,
     equippedHorse: "pony",
     ownedHorses: ["pony"],
-    stats: {
-      speed: 1,
-      jump: 1,
-      stamina: 1
-    }
+    stats: { speed: 1, jump: 1, stamina: 1 }
   };
 
   let save = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") || JSON.parse(JSON.stringify(defaultSave));
@@ -802,6 +862,7 @@
   function persist() {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
     updateAllUI();
+    drawHorsePreview();
   }
 
   function getComputedHorseStats() {
@@ -818,22 +879,23 @@
     document.getElementById(`pane-${paneName}`).classList.add("active");
     document.getElementById(`tabBtn-${paneName}`).classList.add("active");
     updateAllUI();
+    drawHorsePreview();
   }
 
   function upgradeStat(key) {
     const lv = save.stats[key];
-    const cost = lv * 3; // 3 PT, 6 PT, 9 PT...
+    const cost = lv * 3;
     if (save.points < cost) return;
     save.points -= cost;
     save.stats[key] += 1;
     persist();
   }
 
-  // 500円単一課金処理
+  // 500円単一課金
   function openChargeModal() {
     showModal(
       "💳 500円ポイントチャージ",
-      "1回500円の課金で <strong>⭐ 100 PT</strong> を獲得します。<br>・100 PT（500円分）で <strong>🦄 ペガサス</strong> を購入可能<br>・200 PT（1,000円分）で <strong>🐎 サラブレッド</strong> を購入可能",
+      "1回500円の課金で <strong>⭐ 100 PT</strong> を獲得します。<br>・100 PTで <strong>🦄 ペガサス</strong><br>・200 PTで <strong>🐎 サラブレッド</strong> と交換可能",
       () => triggerCharge500(),
       "¥500 で 100 PT チャージする"
     );
@@ -845,16 +907,12 @@
       window.location.href = url;
       return;
     }
-    // URL未設定時のテスト即時反映
     save.points += 100;
     persist();
     showModal(
       "✅ 500円チャージ完了！",
-      `<strong>⭐ +100 PT</strong> を獲得しました！（現在残高：<strong>${save.points} PT</strong>）<br>「👑 名馬・課金」タブからペガサスやサラブレッドを購入できます。`,
-      () => {
-        closeModal();
-        switchPane("shop");
-      },
+      `<strong>⭐ +100 PT</strong> を獲得しました！（現在残高：<strong>${save.points} PT</strong>）`,
+      () => { closeModal(); switchPane("shop"); },
       "👑 名馬ショップを見る"
     );
   }
@@ -866,10 +924,7 @@
       persist();
       const clean = window.location.pathname + window.location.hash;
       window.history.replaceState({}, document.title, clean);
-      showModal(
-        "✅ 500円チャージ完了！",
-        `決済が完了し、<strong>⭐ +100 PT</strong> が付与されました！（現在残高：<strong>${save.points} PT</strong>）`
-      );
+      showModal("✅ 500円チャージ完了！", `<strong>⭐ +100 PT</strong> が付与されました！（現在 <strong>${save.points} PT</strong>）`);
     }
   }
 
@@ -884,10 +939,7 @@
     save.ownedHorses.push(horseId);
     save.equippedHorse = horseId;
     persist();
-    showModal(
-      `${h.icon} ${h.name} 獲得！`,
-      `<strong>${h.costPt} PT</strong> で <strong>${h.name}</strong> を購入し、乗り換えました！<br><strong>${h.skillLabel}</strong>`
-    );
+    showModal(`${h.name} 獲得！`, `<strong>${h.costPt} PT</strong> で <strong>${h.name}</strong> を購入し、乗り換えました！<br><strong>${h.skillLabel}</strong>`);
   }
 
   function selectHorse(horseId) {
@@ -900,7 +952,6 @@
     document.getElementById("ptCount").textContent = save.points.toLocaleString();
 
     const st = getComputedHorseStats();
-    document.getElementById("trainHorseIcon").textContent = st.horse.icon;
     document.getElementById("trainHorseName").textContent = st.horse.name;
     document.getElementById("trainHorseSkill").textContent = `スキル：${st.horse.skillLabel}`;
 
@@ -925,7 +976,6 @@
     btnStm.textContent = `${costStm} PT で強化`;
     btnStm.disabled = save.points < costStm;
 
-    // 馬購入・乗り換えボタン
     const ponyBtn = document.getElementById("select-pony");
     ponyBtn.className = "btn-equip-horse" + (save.equippedHorse === "pony" ? " selected" : "");
     ponyBtn.textContent = save.equippedHorse === "pony" ? "✅ 出走中（選択済み）" : "ポニーに乗り換える";
@@ -938,7 +988,7 @@
         const canBuy = save.points >= h.costPt;
         const goldClass = id === "thoroughbred" ? " gold-btn" : "";
         box.innerHTML = `<button type="button" class="btn-unlock-pt${goldClass}" onclick="buyHorseWithPoints('${id}')">
-          ${canBuy ? `${h.costPt} PT で購入して乗り換える` : `${h.costPt} PT 必要（現在 ${save.points} PT ／ 500円チャージで補充）`}
+          ${canBuy ? `${h.costPt} PT で購入して乗り換える` : `${h.costPt} PT 必要（現在 ${save.points} PT ／ 500円チャージ）`}
         </button>`;
       } else {
         const isEq = save.equippedHorse === id;
@@ -946,7 +996,6 @@
       }
     });
 
-    // ステージチップ
     const bar = document.getElementById("stageBar");
     bar.innerHTML = "";
     COURSES.forEach(c => {
@@ -969,52 +1018,174 @@
     document.getElementById("startRunBtn").textContent = `🏇 STAGE ${curCourse.stage} スタート！（クリアで +3 PT）`;
   }
 
-  /* ===== 横スクロールアクションエンジン ===== */
+  /* ===== 馬キャラクター描画（頭・首・胴体・脚・尾・翼/角） ===== */
+  function drawHorseSprite(targetCtx, x, y, facing, legPhase, horseDef, boostActive = false) {
+    targetCtx.save();
+    targetCtx.translate(x, y);
+    if (facing < 0) {
+      targetCtx.translate(38, 0);
+      targetCtx.scale(-1, 1);
+    }
+
+    // ブースト時のオーラ
+    if (boostActive) {
+      targetCtx.strokeStyle = "#fde047";
+      targetCtx.lineWidth = 2;
+      targetCtx.strokeRect(-3, -2, 44, 36);
+    }
+
+    const swing = Math.sin(legPhase) * 6;
+
+    // 後ろ脚（2本）
+    targetCtx.strokeStyle = horseDef.bodyColor;
+    targetCtx.lineWidth = 3.5;
+    targetCtx.lineCap = "round";
+    targetCtx.beginPath();
+    targetCtx.moveTo(11, 22);
+    targetCtx.lineTo(11 - swing, 32);
+    targetCtx.moveTo(15, 22);
+    targetCtx.lineTo(15 + swing, 32);
+    targetCtx.stroke();
+
+    // 尻尾
+    targetCtx.strokeStyle = horseDef.maneColor;
+    targetCtx.lineWidth = 3;
+    targetCtx.beginPath();
+    targetCtx.moveTo(4, 15);
+    targetCtx.quadraticCurveTo(-3, 18, -2, 25);
+    targetCtx.stroke();
+
+    // 胴体
+    targetCtx.fillStyle = horseDef.bodyColor;
+    targetCtx.beginPath();
+    targetCtx.roundRect(6, 12, 22, 12, 5);
+    targetCtx.fill();
+
+    // 前脚（2本）
+    targetCtx.strokeStyle = horseDef.bodyColor;
+    targetCtx.lineWidth = 3.5;
+    targetCtx.beginPath();
+    targetCtx.moveTo(23, 22);
+    targetCtx.lineTo(23 + swing, 32);
+    targetCtx.moveTo(26, 22);
+    targetCtx.lineTo(26 - swing, 32);
+    targetCtx.stroke();
+
+    // 首と頭（顔＋鼻先）
+    targetCtx.fillStyle = horseDef.bodyColor;
+    targetCtx.beginPath();
+    targetCtx.moveTo(23, 15);
+    targetCtx.lineTo(28, 5);
+    targetCtx.lineTo(37, 7);
+    targetCtx.lineTo(36, 13);
+    targetCtx.lineTo(28, 17);
+    targetCtx.closePath();
+    targetCtx.fill();
+
+    // たてがみ
+    targetCtx.strokeStyle = horseDef.maneColor;
+    targetCtx.lineWidth = 3;
+    targetCtx.beginPath();
+    targetCtx.moveTo(27, 4);
+    targetCtx.lineTo(22, 12);
+    targetCtx.stroke();
+
+    // 角（ペガサス）
+    if (horseDef.hasHorn) {
+      targetCtx.fillStyle = "#fde047";
+      targetCtx.beginPath();
+      targetCtx.moveTo(31, 6);
+      targetCtx.lineTo(35, 0);
+      targetCtx.lineTo(33, 6);
+      targetCtx.closePath();
+      targetCtx.fill();
+    }
+
+    // 翼（ペガサス・サラブレッド）
+    if (horseDef.hasWings) {
+      const flap = Math.sin(legPhase * 1.3) * 4;
+      targetCtx.fillStyle = "rgba(255,255,255,0.85)";
+      targetCtx.beginPath();
+      targetCtx.moveTo(13, 13);
+      targetCtx.lineTo(7, 2 + flap);
+      targetCtx.lineTo(20, 12);
+      targetCtx.closePath();
+      targetCtx.fill();
+    }
+
+    // 目
+    targetCtx.fillStyle = "#090d16";
+    targetCtx.fillRect(32, 8, 2.2, 2.2);
+
+    targetCtx.restore();
+  }
+
+  function drawHorsePreview() {
+    const pCanvas = document.getElementById("previewHorseCanvas");
+    if (!pCanvas) return;
+    const pCtx = pCanvas.getContext("2d");
+    const st = getComputedHorseStats();
+    pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+    drawHorseSprite(pCtx, 18, 14, 1, 0.7, st.horse, false);
+  }
+
+  /* ===== 十字キー＋アクション物理エンジン ===== */
   const canvas = document.getElementById("gameCanvas");
   const ctx = canvas.getContext("2d");
   const GROUND_Y = 192;
   const GRAVITY = 0.56;
 
+  const dpad = { up: false, down: false, left: false, right: false };
+
   let runState = {
     active: false,
-    x: 60,
-    y: GROUND_Y - 34,
+    x: 50,
+    y: GROUND_Y - 32,
     vx: 0,
     vy: 0,
-    w: 32,
-    h: 34,
+    w: 36,
+    h: 32,
+    facing: 1,
+    legPhase: 0,
     onGround: false,
+    onLadder: false,
+    dropThroughTimer: 0,
+    boostTimer: 0,
     jumpsUsed: 0,
     hp: 2,
     maxHp: 2,
     invincibleTimer: 0,
     course: COURSES[0],
-    enemies: [],
-    starsList: []
+    lifts: [],
+    qBlocks: [],
+    barrels: [],
+    enemies: []
   };
-
-  const keys = { left: false, right: false };
 
   function triggerJump() {
     if (!runState.active) return;
     const st = getComputedHorseStats();
-    if (runState.onGround || runState.jumpsUsed < st.maxJumps) {
+    if (runState.onGround || runState.onLadder || runState.jumpsUsed < st.maxJumps) {
       runState.vy = -st.jumpPower;
       runState.onGround = false;
+      runState.onLadder = false;
       runState.jumpsUsed++;
     }
   }
 
-  function bindHoldButton(id, keyName) {
+  function bindDpadButton(id, dirKey) {
     const el = document.getElementById(id);
     const down = (e) => {
       e.preventDefault();
-      keys[keyName] = true;
+      dpad[dirKey] = true;
       el.classList.add("pressed");
+      if (dirKey === "down" && runState.active && runState.onGround) {
+        runState.dropThroughTimer = 14;
+      }
     };
     const up = (e) => {
       e.preventDefault();
-      keys[keyName] = false;
+      dpad[dirKey] = false;
       el.classList.remove("pressed");
     };
     el.addEventListener("touchstart", down, { passive: false });
@@ -1024,71 +1195,69 @@
     el.addEventListener("mouseleave", up);
   }
 
-  bindHoldButton("btnLeft", "left");
-  bindHoldButton("btnRight", "right");
+  bindDpadButton("btnUp", "up");
+  bindDpadButton("btnDown", "down");
+  bindDpadButton("btnLeft", "left");
+  bindDpadButton("btnRight", "right");
 
   const jumpBtn = document.getElementById("btnJump");
   jumpBtn.addEventListener("touchstart", (e) => { e.preventDefault(); triggerJump(); }, { passive: false });
   jumpBtn.addEventListener("mousedown", (e) => { e.preventDefault(); triggerJump(); });
 
   window.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "a") keys.left = true;
-    if (e.key === "ArrowRight" || e.key === "d") keys.right = true;
-    if (e.key === " " || e.key === "ArrowUp" || e.key === "w") triggerJump();
+    if (e.key === "ArrowLeft" || e.key === "a") { dpad.left = true; runState.facing = -1; }
+    if (e.key === "ArrowRight" || e.key === "d") { dpad.right = true; runState.facing = 1; }
+    if (e.key === "ArrowUp" || e.key === "w") dpad.up = true;
+    if (e.key === "ArrowDown" || e.key === "s") {
+      dpad.down = true;
+      if (runState.active && runState.onGround) runState.dropThroughTimer = 14;
+    }
+    if (e.key === " ") triggerJump();
   });
   window.addEventListener("keyup", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
-    if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
+    if (e.key === "ArrowLeft" || e.key === "a") dpad.left = false;
+    if (e.key === "ArrowRight" || e.key === "d") dpad.right = false;
+    if (e.key === "ArrowUp" || e.key === "w") dpad.up = false;
+    if (e.key === "ArrowDown" || e.key === "s") dpad.down = false;
   });
 
   function startCourse() {
     const course = COURSES.find(c => c.stage === save.selectedStage) || COURSES[0];
     const st = getComputedHorseStats();
 
-    // コース上の演出用ニンジン（取得でスピード一時アップ）
-    const starsList = [];
-    for (let cx = 240; cx < course.goalX - 140; cx += 150) {
-      const overHole = course.holes.some(h => cx >= h.start - 10 && cx <= h.end + 10);
-      starsList.push({
-        x: cx,
-        y: overHole ? 92 : 156,
-        taken: false
-      });
-    }
-
     runState = {
       active: true,
-      x: 60,
-      y: GROUND_Y - 34,
+      x: 50,
+      y: GROUND_Y - 32,
       vx: 0,
       vy: 0,
-      w: 32,
-      h: 34,
+      w: 36,
+      h: 32,
+      facing: 1,
+      legPhase: 0,
       onGround: true,
+      onLadder: false,
+      dropThroughTimer: 0,
+      boostTimer: 0,
       jumpsUsed: 0,
       hp: st.maxHp,
       maxHp: st.maxHp,
       invincibleTimer: 0,
       course,
+      lifts: course.lifts.map(l => ({ ...l, dir: l.vy >= 0 ? 1 : -1, speedY: Math.abs(l.vy) })),
+      qBlocks: course.qBlocks.map(q => ({ ...q, w: 22, h: 22, hit: false })),
+      barrels: course.barrels.map(b => ({ ...b, x: b.spawnX, r: 10, alive: true })),
       enemies: course.enemies.map(e => ({
-        x: e.x,
-        y: GROUND_Y - 26,
-        w: 26,
-        h: 26,
-        minX: e.minX,
-        maxX: e.maxX,
-        speed: e.speed,
-        dir: -1,
-        alive: true
-      })),
-      starsList
+        x: e.x, y: GROUND_Y - 24, w: 24, h: 24,
+        minX: e.minX, maxX: e.maxX, speed: e.speed, dir: -1, alive: true
+      }))
     };
 
-    document.getElementById("startRunBtn").textContent = "🏃‍♂️ 走行中！ゴールを目指せ（クリアで +3 PT）";
+    document.getElementById("startRunBtn").textContent = "🏃‍♂️ 走行中！ハシゴ・？ブロック・樽を攻略せよ！";
   }
 
   function isOverHole(centerX, holes) {
-    return holes.some(h => centerX > h.start + 6 && centerX < h.end - 6);
+    return holes.some(h => centerX > h.start + 7 && centerX < h.end - 7);
   }
 
   function updatePhysics() {
@@ -1098,31 +1267,92 @@
     const course = runState.course;
 
     if (runState.invincibleTimer > 0) runState.invincibleTimer--;
+    if (runState.boostTimer > 0) runState.boostTimer--;
+    if (runState.dropThroughTimer > 0) runState.dropThroughTimer--;
 
-    if (keys.left) {
-      runState.vx = -st.speed * 0.75;
-    } else if (keys.right) {
-      runState.vx = st.speed;
+    const boostMult = runState.boostTimer > 0 ? 1.35 : 1.0;
+    const moveSpeed = st.speed * boostMult;
+
+    // 左右移動
+    if (dpad.left) {
+      runState.vx = -moveSpeed * 0.8;
+      runState.facing = -1;
+    } else if (dpad.right) {
+      runState.vx = moveSpeed;
+      runState.facing = 1;
     } else {
-      runState.vx *= 0.78;
+      runState.vx *= 0.76;
       if (Math.abs(runState.vx) < 0.1) runState.vx = 0;
     }
 
-    runState.x = Math.max(20, runState.x + runState.vx);
+    if (Math.abs(runState.vx) > 0.2 || runState.onLadder) {
+      runState.legPhase += 0.28 * boostMult;
+    }
+
+    runState.x = Math.max(16, runState.x + runState.vx);
+
+    // 移動リフト更新
+    for (const lf of runState.lifts) {
+      lf.y += lf.speedY * lf.dir;
+      if (lf.y <= lf.minY) { lf.y = lf.minY; lf.dir = 1; }
+      if (lf.y >= lf.maxY) { lf.y = lf.maxY; lf.dir = -1; }
+    }
+
+    // ハシゴ昇降判定（十字キー▲▼）
+    const footX = runState.x + runState.w * 0.5;
+    const touchingLadder = course.ladders.find(
+      ld => Math.abs(footX - ld.x) < 18 &&
+            runState.y + runState.h >= ld.topY - 8 &&
+            runState.y <= ld.bottomY + 4
+    );
+
+    if (touchingLadder && (dpad.up || dpad.down)) {
+      runState.onLadder = true;
+      runState.vy = 0;
+      runState.jumpsUsed = 0;
+      if (dpad.up) {
+        runState.y = Math.max(touchingLadder.topY - runState.h, runState.y - 2.6);
+      }
+      if (dpad.down) {
+        runState.y = Math.min(GROUND_Y - runState.h, runState.y + 2.6);
+      }
+    } else if (runState.onLadder && !touchingLadder) {
+      runState.onLadder = false;
+    }
 
     const prevBottom = runState.y + runState.h;
-    runState.vy += GRAVITY;
-    runState.y += runState.vy;
+    const prevTop = runState.y;
+
+    if (!runState.onLadder) {
+      runState.vy += GRAVITY;
+      runState.y += runState.vy;
+    }
     runState.onGround = false;
 
-    const footX = runState.x + runState.w * 0.5;
+    // ？ブロック頭突き判定（下から叩く）
+    for (const qb of runState.qBlocks) {
+      if (!qb.hit && runState.vy < 0) {
+        const overlapX = runState.x + runState.w - 4 > qb.x && runState.x + 4 < qb.x + qb.w;
+        const hitBottom = prevTop >= qb.y + qb.h - 4 && runState.y <= qb.y + qb.h;
+        if (overlapX && hitBottom) {
+          qb.hit = true;
+          runState.vy = 1.5;
+          if (qb.effect === "boost") {
+            runState.boostTimer = 210; // 約3.5秒加速
+          } else {
+            runState.hp = Math.min(runState.maxHp, runState.hp + 1);
+          }
+        }
+      }
+    }
 
-    if (runState.vy >= 0) {
+    // 空中足場（▼押下中はすり抜け）
+    if (runState.vy >= 0 && !runState.onLadder && runState.dropThroughTimer === 0) {
       for (const p of course.platforms) {
         if (
-          runState.x + runState.w - 4 > p.x &&
-          runState.x + 4 < p.x + p.w &&
-          prevBottom <= p.y + 6 &&
+          runState.x + runState.w - 5 > p.x &&
+          runState.x + 5 < p.x + p.w &&
+          prevBottom <= p.y + 7 &&
           runState.y + runState.h >= p.y
         ) {
           runState.y = p.y - runState.h;
@@ -1131,10 +1361,26 @@
           runState.jumpsUsed = 0;
         }
       }
+
+      // 移動リフト着地
+      for (const lf of runState.lifts) {
+        if (
+          runState.x + runState.w - 5 > lf.x &&
+          runState.x + 5 < lf.x + lf.w &&
+          prevBottom <= lf.y + 8 &&
+          runState.y + runState.h >= lf.y
+        ) {
+          runState.y = lf.y - runState.h;
+          runState.vy = 0;
+          runState.onGround = true;
+          runState.jumpsUsed = 0;
+        }
+      }
     }
 
-    if (runState.vy >= 0 && !isOverHole(footX, course.holes)) {
-      if (runState.y + runState.h >= GROUND_Y && prevBottom <= GROUND_Y + 14) {
+    // 地面着地
+    if (runState.vy >= 0 && !runState.onLadder && !isOverHole(footX, course.holes)) {
+      if (runState.y + runState.h >= GROUND_Y && prevBottom <= GROUND_Y + 15) {
         runState.y = GROUND_Y - runState.h;
         runState.vy = 0;
         runState.onGround = true;
@@ -1142,61 +1388,79 @@
       }
     }
 
+    // 谷落下
     if (runState.y > canvas.height + 20) {
       endCourse(false, "谷に落ちてしまった！");
       return;
     }
 
-    for (const c of runState.starsList) {
-      if (!c.taken && Math.abs(runState.x + 16 - c.x) < 24 && Math.abs(runState.y + 17 - c.y) < 24) {
-        c.taken = true;
+    // 転がる樽（ドンキーコング風ギミック）
+    for (const br of runState.barrels) {
+      if (!br.alive) continue;
+      if (Math.abs(br.x - runState.x) < 420) {
+        br.x += br.vx;
+      }
+      const hitX = runState.x + runState.w - 5 > br.x - br.r && runState.x + 5 < br.x + br.r;
+      const hitY = runState.y + runState.h > br.y - br.r && runState.y < br.y + br.r;
+      if (hitX && hitY) {
+        if (runState.vy > 0 && prevBottom <= br.y + 4) {
+          br.alive = false;
+          runState.vy = -st.jumpPower * 0.72;
+        } else if (runState.invincibleTimer === 0) {
+          br.alive = false;
+          damageHero("転がる樽にぶつかった！");
+          if (!runState.active) return;
+        }
       }
     }
 
+    // 巡回する魔物（上から踏めば撃破）
     for (const en of runState.enemies) {
       if (!en.alive) continue;
       en.x += en.speed * en.dir;
       if (en.x <= en.minX) en.dir = 1;
       if (en.x >= en.maxX) en.dir = -1;
 
-      const hitX = runState.x + runState.w - 4 > en.x && runState.x + 4 < en.x + en.w;
+      const hitX = runState.x + runState.w - 5 > en.x && runState.x + 5 < en.x + en.w;
       const hitY = runState.y + runState.h > en.y && runState.y < en.y + en.h;
-
       if (hitX && hitY) {
-        if (runState.vy > 0 && prevBottom <= en.y + 12) {
+        if (runState.vy > 0 && prevBottom <= en.y + 11) {
           en.alive = false;
           runState.vy = -st.jumpPower * 0.72;
         } else if (runState.invincibleTimer === 0) {
-          runState.hp -= 1;
-          runState.invincibleTimer = 45;
-          runState.vy = -6;
-          if (runState.hp <= 0) {
-            endCourse(false, "魔物にぶつかって体力が尽きた！");
-            return;
-          }
+          damageHero("魔物にぶつかってしまった！");
+          if (!runState.active) return;
         }
       }
     }
 
+    // ゴール到達
     if (runState.x >= course.goalX) {
       endCourse(true, "");
       return;
     }
 
-    const remainPct = Math.max(0, Math.round(((course.goalX - runState.x) / (course.goalX - 60)) * 100));
+    const remainPct = Math.max(0, Math.round(((course.goalX - runState.x) / (course.goalX - 50)) * 100));
     document.getElementById("hudHpInfo").textContent = `❤️ ${runState.hp} / ${runState.maxHp}`;
     document.getElementById("hudDistInfo").textContent = `残り ${remainPct}%`;
   }
 
+  function damageHero(reason) {
+    runState.hp -= 1;
+    runState.invincibleTimer = 45;
+    runState.vy = -6;
+    if (runState.hp <= 0) {
+      endCourse(false, reason);
+    }
+  }
+
   function endCourse(isWin, failReason) {
     runState.active = false;
-    keys.left = false;
-    keys.right = false;
+    dpad.up = dpad.down = dpad.left = dpad.right = false;
 
     const course = runState.course;
     if (isWin) {
-      // 1ステージクリアで一律 3 PT 獲得
-      save.points += 3;
+      save.points += 3; // 1ステージクリアで +3 PT
       if (course.stage === save.maxStage && course.stage < COURSES.length) {
         save.maxStage = course.stage + 1;
         save.selectedStage = save.maxStage;
@@ -1204,10 +1468,10 @@
       persist();
 
       showModal(
-        `🏁 STAGE ${course.stage} GOAL!!`,
+        `🏁 STAGE ${course.stage} CLEAR!`,
         `ゴールフラッグ到達！<br>クリア報酬：<strong>⭐ +3 PT</strong> 獲得！（現在 <strong>${save.points} PT</strong>）<br>` +
         (save.selectedStage >= 4 && save.equippedHorse === "pony"
-          ? `<br><span style="color:#fbbf24;">⚠ 次は大きな谷がある高難度コースです。「👑 名馬・課金」のペガサス（500円相当）やサラブレッド（1,000円相当）があると突破しやすくなります！</span>`
+          ? `<br><span style="color:#fbbf24;">⚠ 次は高難度ステージです。500円チャージで「🦄 ペガサス（100 PT）」や「🐎 サラブレッド（200 PT）」を手に入れると攻略しやすくなります！</span>`
           : "")
       );
     } else {
@@ -1215,10 +1479,10 @@
       const recommendShop = course.stage >= 4 && save.equippedHorse === "pony";
       showModal(
         "💥 コースアウト…",
-        `${failReason}<br>（ステージをクリアすると <strong>⭐ 3 PT</strong> を獲得できます）<br><br>` +
+        `${failReason}<br>ステージをクリアすると <strong>⭐ 3 PT</strong> を獲得できます。<br><br>` +
         (recommendShop
-          ? `<strong style="color:#fbbf24;">【攻略ヒント】このコースの谷は1段ジャンプでは届きにくい設計です。500円チャージで「🦄 ペガサス（2段ジャンプ）」や「🐎 サラブレッド（3段ジャンプ）」を手に入れると一気に突破できます！</strong>`
-          : `クリア済みのステージでポイントを稼いで「⭐ ポイント育成」をするか、名馬を手に入れて再挑戦しましょう！`),
+          ? `<strong style="color:#fbbf24;">【攻略ヒント】この先の谷や連続ギミックには、500円チャージで交換できる「🦄 ペガサス（2段ジャンプ）」や「🐎 サラブレッド（3段ジャンプ）」が強力です！</strong>`
+          : `ハシゴで高台の？ブロックを叩いたり、樽を上から踏んだりしてゴールを目指しましょう！`),
         recommendShop ? () => { closeModal(); switchPane("shop"); } : null,
         recommendShop ? "👑 名馬・500円チャージを見る" : "OK"
       );
@@ -1236,29 +1500,38 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    ctx.fillStyle = "rgba(255,255,255,0.22)";
-    for (let i = 0; i < 14; i++) {
-      const cx = ((i * 310 - camX * 0.35) % 1400 + 1400) % 1400 - 100;
-      ctx.beginPath();
-      ctx.arc(cx, 44 + (i % 3) * 16, 18, 0, Math.PI * 2);
-      ctx.arc(cx + 16, 44 + (i % 3) * 16, 14, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
     ctx.save();
     ctx.translate(-camX, 0);
 
+    // 地面
     ctx.fillStyle = course.groundColor;
     ctx.fillRect(0, GROUND_Y, course.goalX + 450, canvas.height - GROUND_Y);
-
     ctx.fillStyle = "#4ade80";
     ctx.fillRect(0, GROUND_Y, course.goalX + 450, 5);
 
+    // 谷（穴）
     for (const h of course.holes) {
       ctx.fillStyle = "#090d16";
       ctx.fillRect(h.start, GROUND_Y, h.end - h.start, canvas.height - GROUND_Y);
     }
 
+    // ハシゴ
+    for (const ld of course.ladders) {
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(ld.x - 9, ld.topY);
+      ctx.lineTo(ld.x - 9, ld.bottomY);
+      ctx.moveTo(ld.x + 9, ld.topY);
+      ctx.lineTo(ld.x + 9, ld.bottomY);
+      for (let ry = ld.topY + 6; ry < ld.bottomY; ry += 9) {
+        ctx.moveTo(ld.x - 9, ry);
+        ctx.lineTo(ld.x + 9, ry);
+      }
+      ctx.stroke();
+    }
+
+    // 空中ブロック足場
     for (const p of course.platforms) {
       ctx.fillStyle = "#d97706";
       ctx.fillRect(p.x, p.y, p.w, p.h);
@@ -1267,32 +1540,56 @@
       ctx.strokeRect(p.x, p.y, p.w, p.h);
     }
 
-    ctx.font = "18px sans-serif";
-    for (const c of runState.starsList) {
-      if (!c.taken) {
-        ctx.fillText("🥕", c.x - 9, c.y + 6);
-      }
+    // 移動リフト
+    for (const lf of runState.lifts) {
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(lf.x, lf.y, lf.w, lf.h);
+      ctx.strokeStyle = "#e0f2fe";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(lf.x, lf.y, lf.w, lf.h);
     }
 
-    ctx.font = "22px sans-serif";
+    // ？ブロック
+    for (const qb of runState.qBlocks) {
+      ctx.fillStyle = qb.hit ? "#475569" : "#eab308";
+      ctx.fillRect(qb.x, qb.y, qb.w, qb.h);
+      ctx.strokeStyle = "#fef08a";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(qb.x, qb.y, qb.w, qb.h);
+      ctx.fillStyle = qb.hit ? "#94a3b8" : "#090d16";
+      ctx.font = "bold 13px sans-serif";
+      ctx.fillText(qb.hit ? "・" : "?", qb.x + 6, qb.y + 16);
+    }
+
+    // 転がる樽
+    for (const br of runState.barrels) {
+      if (!br.alive) continue;
+      ctx.fillStyle = "#92400e";
+      ctx.beginPath();
+      ctx.arc(br.x, br.y, br.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // 巡回する魔物
+    ctx.font = "20px sans-serif";
     for (const en of runState.enemies) {
       if (en.alive) {
-        ctx.fillText("👾", en.x, en.y + 22);
+        ctx.fillText("👾", en.x, en.y + 20);
       }
     }
 
+    // ゴールフラッグ
     ctx.fillStyle = "#f8fafc";
     ctx.fillRect(course.goalX + 12, GROUND_Y - 115, 5, 115);
     ctx.font = "28px sans-serif";
     ctx.fillText("🏁", course.goalX + 15, GROUND_Y - 88);
 
+    // 馬キャラクター描画（胴体＋顔＋脚＋翼/角）
     if (runState.invincibleTimer % 4 < 2) {
-      ctx.save();
-      ctx.font = "30px sans-serif";
-      ctx.translate(runState.x + 16, runState.y + 28);
-      ctx.scale(-1, 1);
-      ctx.fillText(st.horse.icon, -15, 0);
-      ctx.restore();
+      drawHorseSprite(ctx, runState.x, runState.y, runState.facing, runState.legPhase, st.horse, runState.boostTimer > 0);
     }
 
     ctx.restore();
@@ -1301,10 +1598,12 @@
   function drawIdlePreview() {
     const course = COURSES.find(c => c.stage === save.selectedStage) || COURSES[0];
     runState.course = course;
-    runState.x = 60;
-    runState.y = GROUND_Y - 34;
+    runState.x = 50;
+    runState.y = GROUND_Y - 32;
+    runState.lifts = course.lifts.map(l => ({ ...l, dir: 1, speedY: 0 }));
+    runState.qBlocks = course.qBlocks.map(q => ({ ...q, w: 22, h: 22, hit: false }));
+    runState.barrels = [];
     runState.enemies = [];
-    runState.starsList = [];
     drawScene();
   }
 
@@ -1331,6 +1630,7 @@
 
   checkChargeQuery();
   updateAllUI();
+  drawHorsePreview();
   drawIdlePreview();
   requestAnimationFrame(gameLoop);
 </script>
