@@ -248,17 +248,30 @@
   }
   .rank-left { font-weight: 800; color: #f8fafc; }
   .rank-right { font-weight: 900; color: var(--gold); white-space: nowrap; }
+
+  /* 大きくわかりやすくしたスタートボタン */
   .btn-start-game {
     width: 100%;
-    padding: 12px;
-    border-radius: 14px;
-    border: none;
-    background: linear-gradient(90deg, #22c55e, #0284c7);
-    color: #fff;
-    font-size: 14px;
+    min-height: 58px;
+    padding: 17px 14px;
+    border-radius: 18px;
+    border: 2.5px solid #fde047;
+    background: linear-gradient(90deg, #16a34a 0%, #22c55e 48%, #0284c7 100%);
+    color: #ffffff;
+    font-size: 17px;
     font-weight: 900;
+    letter-spacing: 0.04em;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.45), 0 0 0 2px rgba(253, 224, 71, 0.25);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .btn-start-game:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+  .btn-start-game:active {
+    transform: scale(0.98);
   }
 
   /* メインゲーム画面 */
@@ -368,70 +381,72 @@
     cursor: pointer;
   }
 
-  /* コントローラー（左：十字キー ／ 右：JUMP） */
+  /* コントローラー（左：大きく押しやすい十字キー ／ 右：JUMP） */
   .controller-area {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(15, 23, 42, 0.88);
+    background: rgba(15, 23, 42, 0.92);
     border: 1px solid #334155;
-    border-radius: 16px;
-    padding: 8px 12px;
-    gap: 10px;
+    border-radius: 18px;
+    padding: 10px 10px;
+    gap: 12px;
   }
   .dpad {
     display: grid;
-    grid-template-columns: repeat(3, 46px);
-    grid-template-rows: repeat(3, 42px);
-    gap: 3px;
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 52px);
+    gap: 5px;
+    flex-shrink: 0;
   }
   .dpad-btn {
-    border-radius: 10px;
-    background: #1e293b;
-    border: 1.5px solid #475569;
-    color: #f8fafc;
-    font-size: 15px;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #273549 0%, #1e293b 100%);
+    border: 2px solid #64748b;
+    color: #ffffff;
+    font-size: 20px;
     font-weight: 900;
     cursor: pointer;
     touch-action: manipulation;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
   }
   .dpad-btn:active, .dpad-btn.pressed {
-    background: rgba(56, 189, 248, 0.38);
+    background: rgba(56, 189, 248, 0.48);
     border-color: var(--accent);
     transform: scale(0.95);
   }
   .dpad-center {
-    border-radius: 8px;
-    background: rgba(30, 41, 59, 0.45);
-    border: 1px dashed #334155;
+    border-radius: 10px;
+    background: rgba(30, 41, 59, 0.55);
+    border: 1px dashed #475569;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 9px;
-    color: var(--muted);
-    font-weight: 800;
+    font-size: 10.5px;
+    color: #cbd5e1;
+    font-weight: 900;
   }
   .action-pad {
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 7px;
   }
   .btn-jump-big {
     width: 100%;
-    height: 86px;
-    border-radius: 18px;
-    border: 2px solid #7dd3fc;
+    height: 112px;
+    border-radius: 20px;
+    border: 2.5px solid #7dd3fc;
     background: linear-gradient(145deg, #0284c7, #4f46e5);
     color: #fff;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 900;
     cursor: pointer;
     touch-action: manipulation;
-    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+    box-shadow: 0 6px 18px rgba(79, 70, 229, 0.4);
   }
   .btn-jump-big:active, .btn-jump-big.pressed {
     transform: scale(0.96);
@@ -844,14 +859,14 @@
 
 <script>
   // ===== ここにGASのウェブアプリURLを貼り付け =====
-  const SHARED_RANKING_GAS_URL = "https://script.google.com/macros/s/AKfycbxJc31O_8i82i_cBXyhUyZgFkd0vm2q-dwGnqCEQ0HQPcbvroOIPiacvZ6OzIRy7mwO-Q/exec";
+  const SHARED_RANKING_GAS_URL = "https://script.google.com/macros/s/YOUR_DEPLOY_ID/exec";
 
   // 公開URL（HTTP/HTTPSで公開時はそのURLを自動使用）
   const GAME_SHARE_URL = window.location.href.startsWith("http")
     ? window.location.href.split("?")[0]
     : "https://example.com/horse-dash-ex20";
 
-  const STRIPE_CHARGE_500_URL = "https://buy.stripe.com/00w9ASaB4erd1UD88A2Nq02";
+  const STRIPE_CHARGE_500_URL = "https://script.google.com/macros/s/AKfycbxJc31O_8i82i_cBXyhUyZgFkd0vm2q-dwGnqCEQ0HQPcbvroOIPiacvZ6OzIRy7mwO-Q/exec";
   const SAVE_KEY = "horse_dash_ex20_save_v1";
   const SHARED_RANK_KEY = "horse_dash_ex20_shared_rank_v1";
 
@@ -931,7 +946,7 @@
   function buildCourses() {
     const list = [];
     for (let s = 1; s <= 20; s++) {
-      const pRatio = (s - 1) / 19; // ST.1 = 0.0 -> ST.20 = 1.0 の連続難易度カーブ
+      const pRatio = (s - 1) / 19;
       const theme = s >= 15 ? "extra" : (s >= 8 ? "boss" : (s >= 4 ? "sunset" : "grass"));
 
       let bossType = null;
@@ -944,10 +959,8 @@
       else if (s === 15) { bossType = "MID"; bossName = "アビス・ナイト"; bossHp = 26; bossColor = "#0ea5e9"; }
       else if (s === 20) { bossType = "BIG"; bossName = "天頂のカイザードラゴEX"; bossHp = 36; bossColor = "#eab308"; }
 
-      // 距離もST.1(2000)からST.20(4280)まで毎ステージ延長
       const goalX = 2000 + (s - 1) * 120;
 
-      // 落とし穴（ST.1は2個〜ST.20は9個、間隔と幅もステージごとに変化）
       const holeCount = Math.min(9, 2 + Math.floor((s + 1) / 3));
       const holes = [];
       const holeStep = Math.floor((goalX - 750) / holeCount);
@@ -958,7 +971,6 @@
         holes.push({ start, end: start + width });
       }
 
-      // 上ルート足場＆下ルート（谷底回避用）ハシゴ分岐（ST.1〜20まで毎ステージ増設・高度化）
       const branchCount = Math.min(8, 1 + Math.ceil(s / 2.5));
       const platforms = [];
       const ladders = [];
@@ -966,15 +978,11 @@
       for (let b = 0; b < branchCount; b++) {
         const bx = 310 + b * branchStep + ((s * 29 + b * 41) % 45);
         const topY = Math.max(76, 134 - s * 2 - (b % 2) * 14);
-        const midY = Math.min(162, 146 + (b % 2) * 10);
         const platW = Math.max(66, 114 - s * 2);
 
-        // 上ルート足場
         platforms.push({ x: bx, y: topY, w: platW, h: 13, oneWay: true });
-        // 上へ登るハシゴ
         ladders.push({ x: bx + Math.floor(platW * 0.45), topY, bottomY: GROUND_Y });
 
-        // ST.2以降：上ルートからさらに高所へ繋ぐ2段目足場
         if (s >= 2) {
           platforms.push({
             x: bx + platW + 28,
@@ -985,7 +993,6 @@
           });
         }
 
-        // ST.3以降：下ルート（地面から下へ降りる地下足場＆ハシゴ、または穴上の空中足場）
         if (s >= 3) {
           const lowerY = 160;
           platforms.push({ x: bx + 95, y: lowerY, w: 84, h: 12, oneWay: true });
@@ -993,7 +1000,6 @@
         }
       }
 
-      // 縦移動リフト＆横移動リフト（ST.1は1基〜ST.20は8基まで段階的に増加＆高速化）
       const lifts = [];
       const liftCount = Math.min(8, 1 + Math.floor(s / 2.5));
       const liftStep = Math.floor((goalX - 720) / liftCount);
@@ -1003,7 +1009,6 @@
         const liftW = Math.max(42, 66 - s);
 
         if (s >= 2 && (l + s) % 2 === 1) {
-          // 横移動リフト（ステージが進むほど移動幅が広く速い）
           const span = 44 + Math.min(60, s * 3);
           lifts.push({
             mode: "H",
@@ -1019,7 +1024,6 @@
             vy: 0
           });
         } else {
-          // 縦移動リフト（ステージが進むほど上下ストロークが大きく速い）
           lifts.push({
             mode: "V",
             x: lx,
@@ -1036,14 +1040,12 @@
         }
       }
 
-      // ？ブロック（ステージごとに配置位置が変化）
       const qBlocks = [
         { x: 340 + (s % 4) * 35, y: 74, hit: false, effect: "boost" },
         { x: Math.floor(goalX * 0.45), y: 68, hit: false, effect: "heal" },
         { x: Math.floor(goalX * 0.74), y: 72, hit: false, effect: "boost" }
       ];
 
-      // 転がる樽（ST.1は1個〜ST.20は8個、速度も毎ステージ上昇）
       const barrelCount = Math.min(8, 1 + Math.floor(s / 2.5));
       const barrels = [];
       const barrelStep = Math.floor((goalX - 650) / barrelCount);
@@ -1056,13 +1058,11 @@
         });
       }
 
-      // ザコ敵＆弾を撃つ敵（ST.1は1体〜ST.20は10体、射撃頻度と弾速も上昇）
       const enemyCount = Math.min(10, 1 + Math.floor(s / 2));
       const enemies = [];
       const enemyStep = Math.floor((goalX - 620) / enemyCount);
       for (let e = 0; e < enemyCount; e++) {
         const ex = 620 + e * enemyStep + ((s * 31 + e * 17) % 45);
-        // ST.2から射撃敵が出現し、高ステージほど射撃敵の割合が増加
         const shoots = s >= 2 && ((e + s) % 2 === 0 || s >= 12);
         enemies.push({
           x: ex,
@@ -1931,7 +1931,6 @@
 
     runState.x = Math.max(16, runState.x + runState.vx);
 
-    // 縦・横移動リフト更新
     for (const lf of runState.lifts) {
       if (lf.mode === "H") {
         lf.x += lf.speedX * lf.dirX;
@@ -1944,7 +1943,6 @@
       }
     }
 
-    // 上ルート・下ルート分岐ハシゴ昇降
     const footX = runState.x + runState.w * 0.5;
     const touchingLadder = course.ladders.find(
       ld => Math.abs(footX - ld.x) < 18 &&
@@ -1971,7 +1969,6 @@
     }
     runState.onGround = false;
 
-    // ？ボックスから人参出現
     for (const qb of runState.qBlocks) {
       if (!qb.hit && runState.vy < 0) {
         const overlapX = runState.x + runState.w - 4 > qb.x && runState.x + 4 < qb.x + qb.w;
@@ -2051,7 +2048,6 @@
       return;
     }
 
-    // 樽
     for (const br of runState.barrels) {
       if (!br.alive) continue;
       if (Math.abs(br.x - runState.x) < 460) br.x += br.vx;
@@ -2071,7 +2067,6 @@
       }
     }
 
-    // ザコ敵
     for (const en of runState.enemies) {
       if (!en.alive) continue;
       en.x += en.speed * en.dir;
@@ -2108,7 +2103,6 @@
       }
     }
 
-    // ボス
     const b = runState.boss;
     if (b && b.alive) {
       if (b.hitCooldown > 0) b.hitCooldown--;
@@ -2166,7 +2160,6 @@
       }
     }
 
-    // 敵弾
     for (const pr of runState.projectiles) {
       if (!pr.alive) continue;
       pr.x += pr.vx;
@@ -2310,19 +2303,16 @@
     ctx.save();
     ctx.translate(-camX, 0);
 
-    // 地面
     ctx.fillStyle = course.groundColor;
     ctx.fillRect(0, GROUND_Y, course.goalX + 450, canvas.height - GROUND_Y);
     ctx.fillStyle = course.theme === "extra" ? "#67e8f9" : "#4ade80";
     ctx.fillRect(0, GROUND_Y, course.goalX + 450, 5);
 
-    // 谷
     for (const h of course.holes) {
       ctx.fillStyle = "#090d16";
       ctx.fillRect(h.start, GROUND_Y, h.end - h.start, canvas.height - GROUND_Y);
     }
 
-    // ハシゴ
     for (const ld of course.ladders) {
       ctx.strokeStyle = "#facc15";
       ctx.lineWidth = 3;
@@ -2338,7 +2328,6 @@
       ctx.stroke();
     }
 
-    // 足場
     for (const p of course.platforms) {
       ctx.fillStyle = "#d97706";
       ctx.fillRect(p.x, p.y, p.w, p.h);
@@ -2347,7 +2336,6 @@
       ctx.strokeRect(p.x, p.y, p.w, p.h);
     }
 
-    // 縦・横移動リフト
     for (const lf of runState.lifts) {
       ctx.fillStyle = lf.mode === "H" ? "#f472b6" : "#38bdf8";
       ctx.fillRect(lf.x, lf.y, lf.w, lf.h);
@@ -2356,7 +2344,6 @@
       ctx.strokeRect(lf.x, lf.y, lf.w, lf.h);
     }
 
-    // ？ブロック
     for (const qb of runState.qBlocks) {
       ctx.fillStyle = qb.hit ? "#475569" : "#eab308";
       ctx.fillRect(qb.x, qb.y, qb.w, qb.h);
@@ -2368,13 +2355,11 @@
       ctx.fillText(qb.hit ? "・" : "?", qb.x + 6, qb.y + 16);
     }
 
-    // 人参
     ctx.font = "16px sans-serif";
     for (const c of runState.carrots) {
       if (!c.collected) ctx.fillText("🥕", c.x, c.y + 15);
     }
 
-    // 樽
     for (const br of runState.barrels) {
       if (!br.alive) continue;
       ctx.fillStyle = "#92400e";
@@ -2386,13 +2371,11 @@
       ctx.stroke();
     }
 
-    // ザコ敵
     ctx.font = "20px sans-serif";
     for (const en of runState.enemies) {
       if (en.alive) ctx.fillText(en.shoots ? "👺" : "👾", en.x, en.y + 20);
     }
 
-    // ボス
     const b = runState.boss;
     if (b && b.alive) {
       ctx.fillStyle = b.hitCooldown > 0 ? "#fca5a5" : b.color;
@@ -2423,7 +2406,6 @@
       ctx.fillRect(b.x - 5, b.y - 10, (b.w + 10) * hpRatio, 4);
     }
 
-    // 敵弾
     for (const pr of runState.projectiles) {
       if (!pr.alive) continue;
       ctx.fillStyle = "#f97316";
@@ -2435,13 +2417,11 @@
       ctx.stroke();
     }
 
-    // ゴールフラッグ
     ctx.fillStyle = "#f8fafc";
     ctx.fillRect(course.goalX + 12, GROUND_Y - 115, 5, 115);
     ctx.font = "28px sans-serif";
     ctx.fillText("🏁", course.goalX + 15, GROUND_Y - 88);
 
-    // 馬
     if (runState.invincibleTimer % 4 < 2) {
       drawHorseSprite(ctx, runState.x, runState.y, runState.facing, runState.legPhase, st.horse, runState.boostTimer > 0);
     }
