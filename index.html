@@ -685,7 +685,7 @@
   <section class="start-screen" id="startScreen">
     <div class="start-banner">
       <h1 class="start-h1">🐎 HORSE DASH EX20</h1>
-      <div class="start-sub">全20ステージ・縦横リフト＆上下ハシゴ分岐・全員共有タイムアタック</div>
+      <div class="start-sub">全20ステージ・タイムアタック</div>
     </div>
 
     <div class="name-box">
@@ -701,7 +701,7 @@
       <ul class="rule-list">
         <li><strong>操作：</strong>十字キー（◀▶で移動、▲▼でハシゴ昇降・足場すり抜け）と <strong>JUMP</strong> で走破。</li>
         <li><strong>人参（🥕）：</strong>？ブロックを叩くと人参が出現し、スピードアップまたはHP回復。</li>
-        <li><strong>ギミック＆ボス：</strong>ステージ1〜20まで徐々に縦横リフト・上下ハシゴ分岐・敵弾・穴が強化！8小ボス・9中ボス・10/20大ボスは防御シールドを避けて上から踏みつけ！</li>
+        <li><strong>ギミック＆ボス：</strong>ステージ1〜20まで徐々に縦横リフト・上下ハシゴ分岐・敵弾・穴が強化！8小ボス・9中ボス・10/20大ボスは防御シールドを避けて上から踏みつろ！</li>
         <li><strong>ポイント＆名馬：</strong>1クリアで <strong>+0.3 PT</strong>。全11頭コレクションや500円チャージ（100 PT）で名馬を獲得可能。</li>
       </ul>
     </div>
@@ -714,7 +714,7 @@
           <select id="rankStageSelect" class="rank-stage-select"></select>
         </div>
       </div>
-      <div class="rank-status" id="rankSyncStatus">スプレッドシート共有ランキング待機中</div>
+      <div class="rank-status" id="rankSyncStatus">共有ランキング待機中</div>
       <div class="rank-list" id="rankingList"></div>
     </div>
 
@@ -1163,7 +1163,7 @@
       return;
     }
 
-    if (statusEl) statusEl.textContent = "⏳ 共有スプレッドシートから最新ランキング読込中...";
+    if (statusEl) statusEl.textContent = "⏳ 共有シートから最新ランキング読込中...";
     const cbName = "horseRankCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
     const script = document.createElement("script");
     const timeoutId = setTimeout(() => {
