@@ -718,7 +718,7 @@
           <select id="rankStageSelect" class="rank-stage-select"></select>
         </div>
       </div>
-      <div class="rank-status" id="rankSyncStatus">スプレッドシート共有ランキング待機中</div>
+      <div class="rank-status" id="rankSyncStatus">共有ランキング待機中</div>
       <div class="rank-list" id="rankingList"></div>
     </div>
 
@@ -1167,7 +1167,7 @@
       return;
     }
 
-    if (statusEl) statusEl.textContent = "⏳ 共有スプレッドシートから最新ランキング読込中...";
+    if (statusEl) statusEl.textContent = "⏳ 最新ランキング読込中...";
     const cbName = "horseRankCb_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
     const script = document.createElement("script");
     const timeoutId = setTimeout(() => {
